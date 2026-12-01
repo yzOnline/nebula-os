@@ -1,0 +1,11 @@
+--- buildozer.spec.bak	2026-11-29 22:26:06.513418000 +0800
++++ buildozer.spec	2026-11-29 22:26:06.571926000 +0800
+@@ -6,7 +6,7 @@
+ source.include_exts = py,png,jpg,ttf,txt
+ source.exclude_dirs = bin, .buildozer
+ version = 0.1.0
+-requirements = python3,kivy==2.3.0,pyjnius==1.9.0
++requirements = python3==3.13.7,hostpython3==3.13.7,kivy==2.3.1,pyjnius==1.9.0
+ orientation = all
+ fullscreen = 1
+ icon.filename = %(source.dir)s/assets/icon.png

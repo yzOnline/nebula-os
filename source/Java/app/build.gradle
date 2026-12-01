@@ -1,0 +1,61 @@
+apply plugin: 'com.android.application'
+
+def nebulaProps = new Properties()
+def nebulaPropsFile = rootProject.file("keystore.properties")
+if (nebulaPropsFile.exists()) {
+    nebulaProps.load(new FileInputStream(nebulaPropsFile))
+}
+
+
+android {
+    namespace 'com.nebula.nebulaos'
+    ndkVersion '25.1.8937393'
+    compileSdk 33
+    buildToolsVersion "37.0.0"
+    defaultConfig {
+        applicationId "com.nebula.nebulaos"
+        minSdk 24
+        targetSdk 33
+        versionCode 30
+        versionName "0.13.3-beta"
+        ndk {
+            abiFilters "arm64-v8a", "armeabi-v7a"
+        }
+        externalNativeBuild {
+            ndkBuild {
+                arguments "NDK_APPLICATION_MK:=src/main/jni/Application.mk"
+            }
+        }
+    }
+    externalNativeBuild {
+        ndkBuild {
+            path "src/main/jni/Android.mk"
+        }
+    }
+    signingConfigs {
+        release {
+            // 仓库不提交 keystore 和密码；构建前设置环境变量，或使用本地 keystore.properties
+            storeFile rootProject.file(System.getenv("NEBULA_KEYSTORE") ?: nebulaProps.getProperty("storeFile", "../keystore/nebula-release.jks"))
+            storePassword System.getenv("NEBULA_STORE_PASSWORD") ?: nebulaProps.getProperty("storePassword", "")
+            keyAlias System.getenv("NEBULA_KEY_ALIAS") ?: nebulaProps.getProperty("keyAlias", "nebula")
+            keyPassword System.getenv("NEBULA_KEY_PASSWORD") ?: nebulaProps.getProperty("keyPassword", "")
+            enableV1Signing true
+            enableV2Signing true
+            enableV3Signing true
+        }
+    }
+    buildTypes {
+        debug { minifyEnabled false }
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { abortOnError false; checkReleaseBuilds false }
+}

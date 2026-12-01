@@ -1,0 +1,731 @@
+# Ensure build layout
+# Check configuration tokens
+# Preparing build
+# Check requirements for android
+# Search for Git (git)
+#  -> found at /usr/bin/git
+# Search for Cython (cython)
+#  -> found at /home/user/.local/bin/cython
+# Search for Java compiler (javac)
+#  -> found at /home/user/jdk/jdk-17.0.21.1+2/bin/javac
+# Search for Java keytool (keytool)
+#  -> found at /home/user/jdk/jdk-17.0.21.1+2/bin/keytool
+# Install platform
+# Run 'git config --get remote.origin.url' ...
+# Cwd /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android
+https://github.com/kivy/python-for-android.git
+# Run 'git branch -vv' ...
+# Cwd /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android
+* develop da1e1b20 [origin/develop] Fix shared mutable class attributes and per-arch arg accumulation in recipes (#3417)
+# Run '/opt/python3.12/bin/python -m pip install -q --user appdirs colorama>=0.3.3 jinja2 sh>=2, <3.0; sys_platform!="win32" meson ninja build toml packaging setuptools wheel>=0.43,<0.49' ...
+# Cwd None
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+# Apache ANT found at /home/user/.buildozer/android/platform/apache-ant-1.9.4
+# Android SDK found at /home/user/.buildozer/android/platform/android-sdk
+# Recommended android's NDK version by p4a is: 28c
+# Android NDK found at /home/user/.buildozer/android/platform/android-ndk-r25b
+# Run '/opt/python3.12/bin/python -m pythonforandroid.toolchain aab -h --color=always --storage-dir=/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a --ndk-api=24 --ignore-setup-py --debug' ...
+# Cwd /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android
+# Check application requirements
+# Compile platform
+# Run '/opt/python3.12/bin/python -m pythonforandroid.toolchain create --dist_name=nebulaos --bootstrap=sdl2 --requirements=python3==3.12.8,hostpython3==3.12.8,kivy==2.3.1,pyjnius==1.9.0 --arch=arm64-v8a --copy-libs --color=always --storage-dir=/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a --ndk-api=24 --ignore-setup-py --debug' ...
+# Cwd /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android
+[WARNING]: prerequisites.py is experimental and does not support all prerequisites yet.
+[WARNING]: Please report any issues to the python-for-android issue tracker.
+[WARNING]: prerequisites.py is experimental and does not support all prerequisites yet.
+[WARNING]: Please report any issues to the python-for-android issue tracker.
+[1m[INFO][0m:    Recipe python3: version "3.12.8" requested
+[1m[INFO][0m:    Recipe hostpython3: version "3.12.8" requested
+[1m[INFO][0m:    Recipe kivy: version "2.3.1" requested
+[1m[INFO][0m:    Recipe pyjnius: version "1.9.0" requested
+[1m[INFO][0m:    Will compile for the following archs: arm64-v8a
+[1m[INFO][0m:    Found Android API target in $ANDROIDAPI: 33
+[1m[INFO][0m:    Available Android APIs are (33)
+[1m[INFO][0m:    Requested API target 33 is available, continuing.
+[1m[INFO][0m:    Found NDK dir in $ANDROIDNDK: /home/user/.buildozer/android/platform/android-ndk-r25b
+[1m[INFO][0m:    Found NDK version 25b
+[1m[INFO][0m:    Getting NDK API version (i.e. minimum supported API) from user argument
+[1m[INFO][0m:    ccache is missing, the build will not be optimized in the future.
+[1m[90m[DEBUG][39m[0m:   All possible dists: []
+[1m[90m[DEBUG][39m[0m:   Dist matching name and arch: []
+[1m[90m[DEBUG][39m[0m:   Dist matching ndk_api and recipe: []
+[1m[INFO][0m:    No existing dists meet the given requirements!
+[1m[90m[DEBUG][39m[0m:   Remove directory and subdirectory /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/dists/nebulaos
+[1m[INFO][0m:    [1m[94mNo dist exists that meets your requirements, so one will be built.[0m
+[1m[INFO][0m:    Found a single valid recipe set: ['hostpython3', 'jpeg', 'libffi', 'libwebp', 'openssl', 'png', 'sdl2_image', 'sdl2_mixer', 'sdl2_ttf', 'sqlite3', 'python3', 'sdl2', 'libthorvg', 'pyjnius', 'android', 'kivy']
+[1m[INFO][0m:    The selected bootstrap is sdl2
+[1m[INFO][0m:    [1m[32m# Creating dist with sdl2 bootstrap[0m[39m
+[1m[INFO][0m:    [1m[94mDist will have name nebulaos and requirements (python3, hostpython3, kivy, pyjnius)[0m
+[1m[INFO][0m:    Dist contains the following requirements as recipes: ['hostpython3', 'jpeg', 'libffi', 'libwebp', 'openssl', 'png', 'sdl2_image', 'sdl2_mixer', 'sdl2_ttf', 'sqlite3', 'python3', 'sdl2', 'libthorvg', 'pyjnius', 'android', 'kivy']
+[1m[INFO][0m:    Dist will also contain modules (certifi, urllib3, idna, chardet, filetype, requests) installed from pip
+[1m[INFO][0m:    Dist will be build in mode debug
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/bootstrap_builds/sdl2[39m
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[90m[DEBUG][39m[0m:   Create directory /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/dists/nebulaos
+[1m[INFO][0m:    [1m[94mRecipe build order is ['hostpython3', 'jpeg', 'libffi', 'libwebp', 'openssl', 'png', 'sdl2_image', 'sdl2_mixer', 'sdl2_ttf', 'sqlite3', 'python3', 'sdl2', 'libthorvg', 'pyjnius', 'android', 'kivy'][0m
+[1m[INFO][0m:    [1m[94mThe requirements (certifi, chardet, filetype, idna, requests, urllib3) were not found as recipes, they will be installed with pip.[0m
+[1m[INFO][0m:    [1m[32m# Downloading recipes [0m[39m
+[1m[INFO][0m:    [1m[32mDownloading hostpython3[0m[39m
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/packages/hostpython3[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/python/cpython/archive/refs/tags/v3.12.8.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	v3.12.8.tar.gz
+[1m[INFO][0m:    hostpython3 download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading jpeg[0m[39m
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/packages/jpeg[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libjpeg-turbo/libjpeg-turbo/archive/2.0.1.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	2.0.1.tar.gz
+[1m[INFO][0m:    jpeg download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading libffi[0m[39m
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/packages/libffi[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libffi/libffi/archive/v3.4.2.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	v3.4.2.tar.gz
+[1m[INFO][0m:    libffi download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading libwebp[0m[39m
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/packages/libwebp[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.1.0.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	libwebp-1.1.0.tar.gz
+[1m[INFO][0m:    libwebp download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading openssl[0m[39m
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/packages/openssl[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://www.openssl.org/source/openssl-3.3.1.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	openssl-3.3.1.tar.gz
+[1m[INFO][0m:    openssl download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading png[0m[39m
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/packages/png[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/glennrp/libpng/archive/v1.6.37.zip[0m
+[1m[90m[DEBUG][39m[0m:   	v1.6.37.zip
+[1m[INFO][0m:    png download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading sdl2_image[0m[39m
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/packages/sdl2_image[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libsdl-org/SDL_image/releases/download/release-2.8.2/SDL2_image-2.8.2.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	SDL2_image-2.8.2.tar.gz
+[1m[INFO][0m:    sdl2_image download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading sdl2_mixer[0m[39m
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/packages/sdl2_mixer[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libsdl-org/SDL_mixer/releases/download/release-2.6.3/SDL2_mixer-2.6.3.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	SDL2_mixer-2.6.3.tar.gz
+[1m[INFO][0m:    sdl2_mixer download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading sdl2_ttf[0m[39m
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/packages/sdl2_ttf[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libsdl-org/SDL_ttf/releases/download/release-2.22.0/SDL2_ttf-2.22.0.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	SDL2_ttf-2.22.0.tar.gz
+[1m[INFO][0m:    sdl2_ttf download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading sqlite3[0m[39m
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/packages/sqlite3[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/sqlite/sqlite/archive/refs/tags/version-3.50.4.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	version-3.50.4.tar.gz
+[1m[INFO][0m:    sqlite3 download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading python3[0m[39m
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/packages/python3[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/python/cpython/archive/refs/tags/v3.12.8.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	v3.12.8.tar.gz
+[1m[INFO][0m:    python3 download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading sdl2[0m[39m
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/packages/sdl2[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libsdl-org/SDL/releases/download/release-2.30.11/SDL2-2.30.11.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	SDL2-2.30.11.tar.gz
+[1m[INFO][0m:    sdl2 download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading libthorvg[0m[39m
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/packages/libthorvg[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/thorvg/thorvg/archive/refs/tags/v1.0.5.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	v1.0.5.tar.gz
+[1m[INFO][0m:    libthorvg download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading pyjnius[0m[39m
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/packages/pyjnius[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/kivy/pyjnius/archive/1.9.0.zip[0m
+[1m[90m[DEBUG][39m[0m:   	1.9.0.zip
+[1m[INFO][0m:    pyjnius download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading android[0m[39m
+[1m[INFO][0m:    Skipping android download as no URL is set
+[1m[INFO][0m:    [1m[32mDownloading kivy[0m[39m
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/packages/kivy[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/kivy/kivy/archive/2.3.1.zip[0m
+[1m[90m[DEBUG][39m[0m:   	2.3.1.zip
+[1m[INFO][0m:    kivy download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32m# Building all recipes for arch arm64-v8a[0m[39m
+[1m[INFO][0m:    [1m[32m# Unpacking recipes[0m[39m
+[1m[INFO][0m:    [1m[32mUnpacking hostpython3 for arm64-v8a[0m[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/python/cpython/archive/refs/tags/v3.12.8.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	v3.12.8.tar.gz
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/hostpython3/desktop[39m
+[1m[INFO][0m:    hostpython3 is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking jpeg for arm64-v8a[0m[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libjpeg-turbo/libjpeg-turbo/archive/2.0.1.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	2.0.1.tar.gz
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/jpeg/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    jpeg is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking libffi for arm64-v8a[0m[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libffi/libffi/archive/v3.4.2.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	v3.4.2.tar.gz
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/libffi/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    libffi is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking libwebp for arm64-v8a[0m[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.1.0.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	libwebp-1.1.0.tar.gz
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/libwebp/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    libwebp is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking openssl for arm64-v8a[0m[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://www.openssl.org/source/openssl-3.3.1.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	openssl-3.3.1.tar.gz
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/openssl/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    openssl is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking png for arm64-v8a[0m[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/glennrp/libpng/archive/v1.6.37.zip[0m
+[1m[90m[DEBUG][39m[0m:   	v1.6.37.zip
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    png is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking sdl2_image for arm64-v8a[0m[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libsdl-org/SDL_image/releases/download/release-2.8.2/SDL2_image-2.8.2.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	SDL2_image-2.8.2.tar.gz
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/bootstrap_builds/sdl2/jni[39m
+[1m[INFO][0m:    sdl2_image is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking sdl2_mixer for arm64-v8a[0m[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libsdl-org/SDL_mixer/releases/download/release-2.6.3/SDL2_mixer-2.6.3.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	SDL2_mixer-2.6.3.tar.gz
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/bootstrap_builds/sdl2/jni[39m
+[1m[INFO][0m:    sdl2_mixer is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking sdl2_ttf for arm64-v8a[0m[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libsdl-org/SDL_ttf/releases/download/release-2.22.0/SDL2_ttf-2.22.0.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	SDL2_ttf-2.22.0.tar.gz
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/bootstrap_builds/sdl2/jni[39m
+[1m[INFO][0m:    sdl2_ttf is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking sqlite3 for arm64-v8a[0m[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/sqlite/sqlite/archive/refs/tags/version-3.50.4.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	version-3.50.4.tar.gz
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/sqlite3/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    sqlite3 is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking python3 for arm64-v8a[0m[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/python/cpython/archive/refs/tags/v3.12.8.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	v3.12.8.tar.gz
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/python3/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    python3 is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking sdl2 for arm64-v8a[0m[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libsdl-org/SDL/releases/download/release-2.30.11/SDL2-2.30.11.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	SDL2-2.30.11.tar.gz
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/bootstrap_builds/sdl2/jni[39m
+[1m[INFO][0m:    sdl2 is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking libthorvg for arm64-v8a[0m[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/thorvg/thorvg/archive/refs/tags/v1.0.5.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	v1.0.5.tar.gz
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/libthorvg/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    libthorvg is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking pyjnius for arm64-v8a[0m[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/kivy/pyjnius/archive/1.9.0.zip[0m
+[1m[90m[DEBUG][39m[0m:   	1.9.0.zip
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/pyjnius-sdl2/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    pyjnius is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[90m[DEBUG][39m[0m:   Remove directory and subdirectory /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/android-sdl2/arm64-v8a__ndk_target_24/android
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running cp -a /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android/pythonforandroid/recipes/android/src /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/android-sdl2/arm64-v8a__ndk_target_24/android[0m
+[1m[INFO][0m:    [1m[32mUnpacking kivy for arm64-v8a[0m[39m
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/kivy/kivy/archive/2.3.1.zip[0m
+[1m[90m[DEBUG][39m[0m:   	2.3.1.zip
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/kivy-sdl2/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    kivy is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32m# Prebuilding recipes[0m[39m
+[1m[INFO][0m:    python3 has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mPrebuilding hostpython3 for arm64-v8a[0m[39m
+[1m[INFO][0m:    hostpython3 has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mApplying patches for hostpython3[arm64-v8a][0m[39m
+[1m[INFO][0m:    [1m[32mhostpython3 already patched, skipping[0m[39m
+[1m[INFO][0m:    [1m[32mPrebuilding jpeg for arm64-v8a[0m[39m
+[1m[INFO][0m:    jpeg has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mPrebuilding libffi for arm64-v8a[0m[39m
+[1m[INFO][0m:    libffi has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mApplying patches for libffi[arm64-v8a][0m[39m
+[1m[INFO][0m:    [1m[32mlibffi already patched, skipping[0m[39m
+[1m[INFO][0m:    [1m[32mPrebuilding libwebp for arm64-v8a[0m[39m
+[1m[INFO][0m:    libwebp has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mPrebuilding openssl for arm64-v8a[0m[39m
+[1m[INFO][0m:    openssl has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mPrebuilding png for arm64-v8a[0m[39m
+[1m[INFO][0m:    png has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mPrebuilding sdl2_image for arm64-v8a[0m[39m
+[1m[INFO][0m:    sdl2_image has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mApplying patches for sdl2_image[arm64-v8a][0m[39m
+[1m[INFO][0m:    [1m[32msdl2_image already patched, skipping[0m[39m
+[1m[INFO][0m:    [1m[32mPrebuilding sdl2_mixer for arm64-v8a[0m[39m
+[1m[INFO][0m:    sdl2_mixer has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mPrebuilding sdl2_ttf for arm64-v8a[0m[39m
+[1m[INFO][0m:    sdl2_ttf has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mPrebuilding sqlite3 for arm64-v8a[0m[39m
+[1m[INFO][0m:    sqlite3 has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mPrebuilding python3 for arm64-v8a[0m[39m
+[1m[INFO][0m:    python3 has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mApplying patches for python3[arm64-v8a][0m[39m
+[1m[INFO][0m:    [1m[32mpython3 already patched, skipping[0m[39m
+[1m[INFO][0m:    [1m[32mPrebuilding sdl2 for arm64-v8a[0m[39m
+[1m[INFO][0m:    sdl2 has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mPrebuilding libthorvg for arm64-v8a[0m[39m
+[1m[INFO][0m:    libthorvg has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mApplying patches for libthorvg[arm64-v8a][0m[39m
+[1m[INFO][0m:    [1m[32mlibthorvg already patched, skipping[0m[39m
+[1m[INFO][0m:    [1m[32mPrebuilding pyjnius for arm64-v8a[0m[39m
+[1m[INFO][0m:    pyjnius has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mApplying patches for pyjnius[arm64-v8a][0m[39m
+[1m[INFO][0m:    [1m[32mpyjnius already patched, skipping[0m[39m
+[1m[INFO][0m:    [1m[32mPrebuilding android for arm64-v8a[0m[39m
+[1m[INFO][0m:    android has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [36m-> directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/android-sdl2/arm64-v8a__ndk_target_24/android[39m
+[1m[INFO][0m:    [36m<- directory context /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mPrebuilding kivy for arm64-v8a[0m[39m
+[1m[INFO][0m:    kivy has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mApplying patches for kivy[arm64-v8a][0m[39m
+[1m[INFO][0m:    [1m[32mkivy already patched, skipping[0m[39m
+[1m[INFO][0m:    [1m[32m# Building recipes[0m[39m
+[1m[INFO][0m:    [1m[32mBuilding hostpython3 for arm64-v8a[0m[39m
+[1m[INFO][0m:    hostpython3 said it is already built, skipping
+[1m[INFO][0m:    [1m[32mBuilding jpeg for arm64-v8a[0m[39m
+[1m[INFO][0m:    jpeg said it is already built, skipping
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running cp /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/jpeg/arm64-v8a__ndk_target_24/jpeg/libjpeg.so /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/jpeg/arm64-v8a__ndk_target_24/jpeg/libturbojpeg.so /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/libs_collections/nebulaos/arm64-v8a[0m
+[1m[INFO][0m:    [1m[32mBuilding libffi for arm64-v8a[0m[39m
+[1m[INFO][0m:    libffi said it is already built, skipping
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running cp /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/libffi/arm64-v8a__ndk_target_24/libffi/.libs/libffi.so /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/libs_collections/nebulaos/arm64-v8a[0m
+[1m[INFO][0m:    [1m[32mBuilding libwebp for arm64-v8a[0m[39m
+[1m[INFO][0m:    libwebp said it is already built, skipping
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running cp /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/libwebp/arm64-v8a__ndk_target_24/libwebp/installation/lib/libwebpmux.so /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/libwebp/arm64-v8a__ndk_target_24/libwebp/installation/lib/libwebpdecoder.so /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/libwebp/arm64-v8a__ndk_target_24/libwebp/installation/lib/libwebpdemux.so /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/libwebp/arm64-v8a__ndk_target_24/libwebp/installation/lib/libwebp.so /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/libs_collections/nebulaos/arm64-v8a[0m
+[1m[INFO][0m:    [1m[32mBuilding openssl for arm64-v8a[0m[39m
+[1m[INFO][0m:    openssl said it is already built, skipping
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running cp /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/openssl/arm64-v8a__ndk_target_24/openssl3/libssl.so /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/openssl/arm64-v8a__ndk_target_24/openssl3/libcrypto.so /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/libs_collections/nebulaos/arm64-v8a[0m
+[1m[INFO][0m:    [1m[32mBuilding png for arm64-v8a[0m[39m
+[1m[INFO][0m:    png said it is already built, skipping
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running cp /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_24/png/.libs/libpng16.so /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/libs_collections/nebulaos/arm64-v8a[0m
+[1m[INFO][0m:    [1m[32mBuilding sdl2_image for arm64-v8a[0m[39m
+[1m[INFO][0m:    [1m[32mBuilding sdl2_mixer for arm64-v8a[0m[39m
+[1m[INFO][0m:    [1m[32mBuilding sdl2_ttf for arm64-v8a[0m[39m
+[1m[INFO][0m:    [1m[32mBuilding sqlite3 for arm64-v8a[0m[39m
+[1m[INFO][0m:    sqlite3 said it is already built, skipping
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running cp /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/sqlite3/arm64-v8a__ndk_target_24/sqlite3/libsqlite3.so /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/libs_collections/nebulaos/arm64-v8a[0m
+[1m[INFO][0m:    [1m[32mBuilding python3 for arm64-v8a[0m[39m
+[1m[INFO][0m:    python3 said it is already built, skipping
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running cp /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/./android-build/libpythonbin.so /home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/libs_collections/nebulaos/arm64-v8a[0m
+[1m[90m[DEBUG][39m[0m:   	/usr/bin/cp: cannot stat '/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/./android-build/libpythonbin.so': No such file or directory
+Exception in thread background thread for pid 52373:
+Traceback (most recent call last):
+  File "/opt/python3.12/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "/opt/python3.12/lib/python3.12/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/user/.local/lib/python3.12/site-packages/sh/__init__.py", line 1709, in wrap
+    fn(*rgs, **kwargs)
+  File "/home/user/.local/lib/python3.12/site-packages/sh/__init__.py", line 2720, in background_thread
+    handle_exit_code(exit_code)
+  File "/home/user/.local/lib/python3.12/site-packages/sh/__init__.py", line 2411, in fn
+    return self.command.handle_command_exit_code(exit_code)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/.local/lib/python3.12/site-packages/sh/__init__.py", line 820, in handle_command_exit_code
+    raise exc
+sh.ErrorReturnCode_1: 
+
+  RAN: /usr/bin/cp '/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/./android-build/libpythonbin.so' '/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/libs_collections/nebulaos/arm64-v8a'
+
+  STDOUT:
+/usr/bin/cp: cannot stat '/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/./android-build/libpythonbin.so': No such file or directory
+
+
+  STDERR:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android/pythonforandroid/toolchain.py", line 1277, in <module>
+    main()
+  File "/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android/pythonforandroid/entrypoints.py", line 18, in main
+    ToolchainCL()
+  File "/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android/pythonforandroid/toolchain.py", line 708, in __init__
+    getattr(self, command)(args)
+  File "/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android/pythonforandroid/toolchain.py", line 104, in wrapper_func
+    build_dist_from_args(ctx, dist, args)
+  File "/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android/pythonforandroid/toolchain.py", line 163, in build_dist_from_args
+    build_recipes(build_order, python_modules, ctx,
+  File "/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android/pythonforandroid/build.py", line 532, in build_recipes
+    recipe.install_libraries(arch)
+  File "/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android/pythonforandroid/recipe.py", line 623, in install_libraries
+    self.install_libs(arch, *shared_libs)
+  File "/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android/pythonforandroid/recipe.py", line 683, in install_libs
+    shprint(sh.cp, *args)
+  File "/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android/pythonforandroid/logger.py", line 174, in shprint
+    for line in output:
+                ^^^^^^
+  File "/home/user/.local/lib/python3.12/site-packages/sh/__init__.py", line 876, in __next__
+    self.wait()
+  File "/home/user/.local/lib/python3.12/site-packages/sh/__init__.py", line 793, in wait
+    self.handle_command_exit_code(exit_code)
+  File "/home/user/.local/lib/python3.12/site-packages/sh/__init__.py", line 820, in handle_command_exit_code
+    raise exc
+sh.ErrorReturnCode_1: 
+
+  RAN: /usr/bin/cp '/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/./android-build/libpythonbin.so' '/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/libs_collections/nebulaos/arm64-v8a'
+
+  STDOUT:
+/usr/bin/cp: cannot stat '/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/./android-build/libpythonbin.so': No such file or directory
+
+
+  STDERR:
+
+# Command failed: ('/opt/python3.12/bin/python', '-m', 'pythonforandroid.toolchain', 'create', '--dist_name=nebulaos', '--bootstrap=sdl2', '--requirements=python3==3.12.8,hostpython3==3.12.8,kivy==2.3.1,pyjnius==1.9.0', '--arch=arm64-v8a', '--copy-libs', '--color=always', '--storage-dir=/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/build-arm64-v8a', '--ndk-api=24', '--ignore-setup-py', '--debug')
+# Error code: 1
+# ENVIRONMENT:
+#     PYTHON312_BIN = '/opt/python3.12/bin'
+#     DISABLE_CODE_SERVER = 'true'
+#     LARK_CLI_NO_PROXY = '1'
+#     UV_CACHE_DIR = '/runtime/cache/uv'
+#     NODEJS_REPL_PORT = ''
+#     SUPERVISOR_GROUP_NAME = 'vm_server'
+#     UNSET_PROXY = 'false'
+#     EXPERIENCE_BUNDLE_MANIFEST_SHA256 = 'bee68b253af926cb35e020803fbfb6959d5a510d41523325f67dfb485e04eb91'
+#     MCP_VM_STARTUP_PATH = '/runtime/official-cli/bin:/opt/python3.12/bin:/opt/vm/preinstall/npm-global/bin:/opt/go/bin:/opt/nodejs/22/bin:/opt/nodejs/20/bin:/opt/nodejs/24/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
+#     PYTHONUNBUFFERED = 'True'
+#     no_proxy = 'localhost,127.0.0.1,::1,notion.com,notion.site,notion.so,notionusercontent.com,notion-static.com,*.notionusercontent.com,*.notion-static.com,*.notion.com,*.notion.site,*.notion.so,*.github.com,github.com,www.github.com,*.npmjs.org,npmjs.org,maven.apache.org,repo1.maven.org,gradle.org,maven.google.com,storage.googleapis.com,sonatype.org,rubygems.org,packagist.org,nuget.org,pub.dev,docker.io,docker.com,ghcr.io,quay.io,gcr.io,githubusercontent.com,huggingface.co,hf.co,brew.sh,ubuntu.com,launchpad.net,debian.org,alpinelinux.org,fedoraproject.org,centos.org,rockylinux.org,almalinux.org,opensuse.org,k8s.io,jenkins.io,mongodb.org,postgresql.org,mariadb.com,clickhouse.com,zabbix.com,hashicorp.com,pypi.org,pythonhosted.org,pypa.io,anaconda.com,anaconda.org,astral.sh,npmjs.com,yarnpkg.com,pnpm.io,nodejs.org,bun.sh,golang.org,go.dev,crates.io,rust-lang.org,rustup.rs,*.sonatype.org,*.rubygems.org,*.packagist.org,*.nuget.org,*.pub.dev,*.docker.io,*.docker.com,*.ghcr.io,*.quay.io,*.gcr.io,*.githubusercontent.com,*.huggingface.co,*.hf.co,*.brew.sh,*.ubuntu.com,*.launchpad.net,*.debian.org,*.alpinelinux.org,*.fedoraproject.org,*.centos.org,*.rockylinux.org,*.almalinux.org,*.opensuse.org,*.k8s.io,*.jenkins.io,*.mongodb.org,*.postgresql.org,*.mariadb.com,*.clickhouse.com,*.zabbix.com,*.hashicorp.com,*.pypi.org,*.pythonhosted.org,*.pypa.io,*.anaconda.com,*.anaconda.org,*.astral.sh,*.npmjs.com,*.yarnpkg.com,*.pnpm.io,*.nodejs.org,*.bun.sh,*.golang.org,*.go.dev,*.crates.io,*.rust-lang.org,*.rustup.rs,.larkoffice.com,.feishu.cn,meegle.com,mediakit.cn-beijing.volces.com,*.byteimg.com,*.doubao.com,byteimg.com,doubao.com,lf-flow-web-cdn.doubao.com,mcp.doubaocdn.com,openapi-fxg.jinritemai.com,lark-doubao-agentchannel.byted.org'
+#     RUN_HOOK_PRE_SERVICES = ''
+#     PROXY_BYPASS_LIST = ''
+#     VM_SERVER_PORT = '10000'
+#     USER_UID = '1234'
+#     WAIT_FILES = ''
+#     BROWSER_ALLOW_FILE_SELECTION_DIALOGS = ''
+#     BROWSER_REMOTE_DEBUGGING_PORT = '9222'
+#     MCP_VM_GATEWAY = 'caddy'
+#     SUPERVISOR_SERVER_URL = 'unix:///runtime/vm_supervisor/supervisor.sock'
+#     SANDBOX_SRV_PORT = '8091'
+#     LANGUAGE = 'en_US:en'
+#     MCP_VM_STARTUP_NODE_PATH = '/opt/vm/preinstall/npm-global/lib/node_modules:/usr/local/lib/node_modules'
+#     NPM_CONFIG_CACHE = '/runtime/cache/npm'
+#     DOUBAO_SANDBOX_TYPE = 'SaaS'
+#     EXPERIENCE_LOAD_MODE = 'zip'
+#     HIJACK_PROXY_ENABLE = '1'
+#     DOUBAO_CANVAS_API_HOST = 'api5-normal-lq.doubao.com'
+#     DOUBAO_OFFICE_NO_PROXY = '1'
+#     DOUBAO_OFFICE_CLI_CITATION = '1'
+#     MCP_VM_PROFILE = 'all'
+#     PUBLIC_PORT = '8080'
+#     JAVA_HOME = '/home/user/jdk/jdk-17.0.21.1+2'
+#     MCP_VM_AIO_AUTH = 'false'
+#     SANDBOX_SHUTDOWN_HOOKS_TIMEOUT = '30'
+#     EXPERIENCE_BUNDLE_SHA256 = '8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85'
+#     CODE_INTERPRETER_TIMEOUT = '45'
+#     CHROME_UI_LANG = ''
+#     BROWSER_EXECUTABLE_PATH = '/usr/local/bin/browser'
+#     NODE_EXTRA_CA_CERTS = '/etc/ssl/certs/ca-certificates.crt'
+#     VM_INIT_ON_CREATE = 'true'
+#     XDG_CONFIG_HOME = '/home/user/.config'
+#     HIJACK_DNS_HOSTS = 'open.feishu.cn,accounts.feishu.cn,applink.feishu.cn,meego.larkoffice.com,project.feishu.cn,mediakit.cn-beijing.volces.com,openapi-fxg.jinritemai.com,open.feishu-pre.cn,accounts.feishu-pre.cn,open.larksuite.com,accounts.larksuite.com,applink.larksuite.com,meegle.com,api5-normal-lq.doubao.com,open.doubao.com,developer.doubao.com,nera.byteintl.net,lark-doubao-agentchannel.byted.org'
+#     _FAAS_INSTANCE_NAME = 'vefaas-rwn9r6jk-2m1ij0dz5r-dc63pcg1fa13sfqee3n0-sandbox'
+#     MCP_VM_WORKSPACE_BRAND = ''
+#     NODEJS_DIR = '/opt/nodejs'
+#     DOWNLOADS_PATH = '/home/user/Downloads'
+#     SANDBOX_SHUTDOWN_HOOKS = ''
+#     BROWSER_DOWNLOAD_DIR = '/home/user/Downloads'
+#     DOUBAO_AGENT_VM_BIZ_TAG = 'work'
+#     MCP_VM_LOG_LEVEL = 'debug'
+#     _FAAS_RUN_COMMAND = './entrypoint.sh'
+#     NPM_CONFIG_REGISTRY = 'https://registry.npmmirror.com'
+#     DNS_OVER_HTTPS_TEMPLATES = ''
+#     PLAYWRIGHT_DRIVER_PATH = '/opt/vm/preinstall/ms-playwright-go/1.52.0'
+#     UV_TOOL_DIR = '/home/user/.local/share/uv/tools'
+#     PUPPETEER_EXECUTABLE_PATH = '/usr/local/bin/browser'
+#     HIJACK_PROXY_LOG_RESPONSE_BODY = '0'
+#     MCP_VM_STARTUP_BROWSER_HOTLOAD_COMMANDLINE_ARGS = ('--disable-backgrounding-occluded-windows     '
+ '--disable-background-timer-throttling     '
+ '--disable-blink-features=AutomationControlled     '
+ '--disable-dev-shm-usage     --disable-external-intent-requests     '
+ '--disable-features=IPH_DesktopCustomizeChrome,IsolateOrigins,site-per-proces,Translate,AutofillServerCommunication,AimServerRequestOnIdentityChangeEnabled,AimServerRequestOnStartupEnabled,OptimizationGuideOnDeviceModel,TranslateAllowRequestLanguageList,SigninFetchListAccounts,GCMDesktopServiceEnabled,NetworkTimeServiceQuerying     '
+ '--enable-features=CDPScreenshotNewSurface,AgentToolCdp,WebMCP     '
+ '--disable-focus-on-load     --disable-gpu     --disable-infobars     '
+ '--disable-popup-blocking     --disable-prompt-on-repost     '
+ '--disable-renderer-backgrounding     --disable-site-isolation-trials     '
+ '--disable-window-activation     --mute-audio     '
+ '--no-default-browser-check     --no-first-run     --noerrdialogs     '
+ '--remote-debugging-port=9222     --suppress-message-center-popups     '
+ '--start-maximized')
+#     AIO_RUNTIME_DIR = '/runtime/aio'
+#     PWD = '/home/user/Doubao/chats/4474747487238658/星云OS-APK'
+#     MCP_VM_STANDBY = '0'
+#     LARKSUITE_CLI_AGENT_NAME = 'doubao_moa'
+#     SESSION_ID = '4474747487238658'
+#     HIJACK_PROXY_KEYCHAIN_KEY = 'lark_cli_bootstrap:open:v2:9deab078bd30dc617f7b7917eea532e538ec28e578c303e05e85603a2954423a'
+#     RUNTIME_PATH = '/runtime/mcp_vm_server'
+#     AGENT_BROWSER_EXECUTABLE_PATH = '/usr/local/bin/browser'
+#     MCP_VM_OFFICIAL_NPM_CLI_INSTALL_CONFIG_B64 = 'eyJlbmFibGVkIjp0cnVlLCJpdGVtX3RpbWVvdXRfc2Vjb25kcyI6MzAsIm1heF9wYXJhbGxlbGlzbSI6NCwibGF6eV9yZWFkeV90aW1lb3V0X3NlY29uZHMiOjYwMCwiaXRlbXMiOlt7Im5hbWUiOiJqaW1lbmctbm92ZWwiLCJjb21tYW5kIjoibnBtIGluc3RhbGwgLWcgaHR0cHM6Ly9sZjMtc3RhdGljLmJ5dGVkbnNkb2MuY29tL29iai9lZGVuLWNuL3Bzal9zbGN2dV9odXB0aGx5ay9samh3WnRobGF1a2psa3VsemxwL2ppbWVuZy1ub3ZlbC92ZXJzaW9ucy8xLjAuMTIvc2NtLTUwMS9kb3ViYW8vamltZW5nLW5vdmVsLTEuMC4xMi50Z3oiLCJleGVjX25hbWUiOiJqaW1lbmctbm92ZWwiLCJucG0iOnsibW9kZSI6ImxhenkiLCJwYWNrYWdlX25hbWUiOiJqaW1lbmctbm92ZWwiLCJyZXF1ZXN0ZWRfdmVyc2lvbiI6IjEuMC4xMiIsInRhcmdldF92ZXJzaW9uIjoiMS4wLjEyIiwidGFyYmFsbF91cmwiOiJodHRwczovL2xmMy1zdGF0aWMuYnl0ZWRuc2RvYy5jb20vb2JqL2VkZW4tY24vcHNqX3NsY3Z1X2h1cHRobHlrL2xqaHdadGhsYXVramxrdWx6bHAvamltZW5nLW5vdmVsL3ZlcnNpb25zLzEuMC4xMi9zY20tNTAxL2RvdWJhby9qaW1lbmctbm92ZWwtMS4wLjEyLnRneiIsImluc3RhbGxfYXJndiI6WyJodHRwczovL2xmMy1zdGF0aWMuYnl0ZWRuc2RvYy5jb20vb2JqL2VkZW4tY24vcHNqX3NsY3Z1X2h1cHRobHlrL2xqaHdadGhsYXVramxrdWx6bHAvamltZW5nLW5vdmVsL3ZlcnNpb25zLzEuMC4xMi9zY20tNTAxL2RvdWJhby9qaW1lbmctbm92ZWwtMS4wLjEyLnRneiJdLCJiaW5fbmFtZXMiOlsiamltZW5nLW5vdmVsIl19LCJraW5kIjoib2ZmaWNpYWwiLCJpbnN0YWxsX3JvdXRlIjoic3RhcnR1cCJ9XX0='
+#     WEBSOCKET_PROXY_PORT = '6080'
+#     CXX = 'g++'
+#     DOUBAO_OFFICE_AGENT_NAME = 'doubao_moa'
+#     NODE_CODE_EXEC_VERSION = 'node22'
+#     _FAAS_RUNTIME_PORT = '8080'
+#     _FAAS_FUNC_NAME = 'super_25_super-25-general-agent-efs_15'
+#     GO_PATH = '/usr/local/go'
+#     MCP_VM_RUNTIME_CONFIG_PATH = '/runtime/vm_state/workspace_config.json'
+#     RESOURCE_LOADER_OVERRIDE_ENABLED = 'true'
+#     TZ = 'Asia/Singapore'
+#     MCP_VM_LOG_LIFECYCLE = 'bootstrap'
+#     OTEL_PYTHON_DISABLED_INSTRUMENTATIONS = 'redis'
+#     OPENCODE_PORT = '4096'
+#     DISABLE_MCP_BROWSER = 'true'
+#     USER_GID = '1234'
+#     MCP_VM_STARTUP_BROWSER_HOTLOAD_EXTRA_ARGS = ('--cookie-key-version=1 --cookie-key-value=36573507891ba4e33503a8556207b651 '
+ '--cookie-file-path=/runtime/aio/app-data/browser/Default/customCookie/Cookie_4474747487238658 '
+ '--cookie-persistent '
+ '--disable-features=IPH_DesktopCustomizeChrome,IsolateOrigins,site-per-proces,Translate,AutofillServerCommunication,AimServerRequestOnIdentityChangeEnabled,AimServerRequestOnStartupEnabled,OptimizationGuideOnDeviceModel,TranslateAllowRequestLanguageList,SigninFetchListAccounts,GCMDesktopServiceEnabled,NetworkTimeServiceQuerying,LocalNetworkAccessChecks '
+ '--disable-sync --disable-component-update')
+#     RUNTIME_LOGDIR = '/tmp'
+#     LOG_STDOUT_SERVER = 'false'
+#     SHELL_SESSION_TIMEOUT = '86400'
+#     PROXY_EXCLUDE = 'notion.com,notion.site,notion.so,notionusercontent.com,notion-static.com,*.notionusercontent.com,*.notion-static.com,*.notion.com,*.notion.site,*.notion.so,*.github.com,github.com,www.github.com,*.npmjs.org,npmjs.org,maven.apache.org,repo1.maven.org,gradle.org,maven.google.com,storage.googleapis.com,sonatype.org,rubygems.org,packagist.org,nuget.org,pub.dev,docker.io,docker.com,ghcr.io,quay.io,gcr.io,githubusercontent.com,huggingface.co,hf.co,brew.sh,ubuntu.com,launchpad.net,debian.org,alpinelinux.org,fedoraproject.org,centos.org,rockylinux.org,almalinux.org,opensuse.org,k8s.io,jenkins.io,mongodb.org,postgresql.org,mariadb.com,clickhouse.com,zabbix.com,hashicorp.com,pypi.org,pythonhosted.org,pypa.io,anaconda.com,anaconda.org,astral.sh,npmjs.com,yarnpkg.com,pnpm.io,nodejs.org,bun.sh,golang.org,go.dev,crates.io,rust-lang.org,rustup.rs,*.sonatype.org,*.rubygems.org,*.packagist.org,*.nuget.org,*.pub.dev,*.docker.io,*.docker.com,*.ghcr.io,*.quay.io,*.gcr.io,*.githubusercontent.com,*.huggingface.co,*.hf.co,*.brew.sh,*.ubuntu.com,*.launchpad.net,*.debian.org,*.alpinelinux.org,*.fedoraproject.org,*.centos.org,*.rockylinux.org,*.almalinux.org,*.opensuse.org,*.k8s.io,*.jenkins.io,*.mongodb.org,*.postgresql.org,*.mariadb.com,*.clickhouse.com,*.zabbix.com,*.hashicorp.com,*.pypi.org,*.pythonhosted.org,*.pypa.io,*.anaconda.com,*.anaconda.org,*.astral.sh,*.npmjs.com,*.yarnpkg.com,*.pnpm.io,*.nodejs.org,*.bun.sh,*.golang.org,*.go.dev,*.crates.io,*.rust-lang.org,*.rustup.rs,.larkoffice.com,.feishu.cn,meegle.com,mediakit.cn-beijing.volces.com,*.byteimg.com,*.doubao.com,byteimg.com,doubao.com,lf-flow-web-cdn.doubao.com,mcp.doubaocdn.com,openapi-fxg.jinritemai.com,lark-doubao-agentchannel.byted.org'
+#     _FAAS_MAX_CONCURRENCY = '1000'
+#     DOUBAO_OFFICE_ANSWER_MESSAGE_ID = '63424082928474626'
+#     HOME = '/home/user'
+#     TINYPROXY_PORT = '8118'
+#     LANG = 'en_US.UTF-8'
+#     DOUBAO_OFFICE_MARKET = 'cn'
+#     GITHUB_TOKEN = ''
+#     EXPERIENCE_LATEST_FILE_VERSION = '0'
+#     RUN_HOOK_POST_READY = ''
+#     DOUBAO_VERSION = 'PE'
+#     MCP_VM_OFFICIAL_SKILLS_STRONG_DEPENDENCY = 'true'
+#     BROWSER_INIT_COOKIES = ''
+#     JUPYTER_LAB_PORT = '8888'
+#     MAX_SHELL_SESSIONS = '10'
+#     DOUBAO_SANDBOX_CONTEXT_TOKEN = 'lark_cli_short_lived_token:v2:32e7609795d09e4a4db9366bae8fac3a'
+#     BROWSER_GROUP_ID = '4474747487238658'
+#     ENABLE_CI_SERVER = 'false'
+#     UV_TOOL_BIN_DIR = '/home/user/.local/bin'
+#     DOUBAO_OFFICE_PLATFORM_APP_ID = '482431'
+#     _FAAS_ASYNC_MODE = 'false'
+#     MATPLOTLIBRC = '/usr/share/matplotlibrc'
+#     DOUBAO_TENANT_ID = '1'
+#     ENABLE_CJK_IME = 'true'
+#     PLAYWRIGHT_BROWSERS_PATH = '/opt/vm/preinstall/ms-playwright'
+#     RUN_HOOK_INIT = ''
+#     _BYTEFAAS_FAST_SHUTDOWN = 'True'
+#     WAIT_PORTS = '8091'
+#     JWT_PUBLIC_KEY = ''
+#     BROWSER_COMMANDLINE_ARGS = ('--disable-backgrounding-occluded-windows     '
+ '--disable-background-timer-throttling     '
+ '--disable-blink-features=AutomationControlled     '
+ '--disable-dev-shm-usage     --disable-external-intent-requests     '
+ '--disable-features=IPH_DesktopCustomizeChrome,IsolateOrigins,site-per-proces,Translate,AutofillServerCommunication,AimServerRequestOnIdentityChangeEnabled,AimServerRequestOnStartupEnabled,OptimizationGuideOnDeviceModel,TranslateAllowRequestLanguageList,SigninFetchListAccounts,GCMDesktopServiceEnabled,NetworkTimeServiceQuerying     '
+ '--enable-features=CDPScreenshotNewSurface,AgentToolCdp,WebMCP     '
+ '--disable-focus-on-load     --disable-gpu     --disable-infobars     '
+ '--disable-popup-blocking     --disable-prompt-on-repost     '
+ '--disable-renderer-backgrounding     --disable-site-isolation-trials     '
+ '--disable-window-activation     --mute-audio     '
+ '--no-default-browser-check     --no-first-run     --noerrdialogs     '
+ '--remote-debugging-port=9222     --suppress-message-center-popups     '
+ '--start-maximized')
+#     PIP_CACHE_DIR = '/runtime/cache/pip'
+#     EXTRA_MCP_SERVERS = ''
+#     PROXY = 'http://proxy-sid-96781956:@vortex-3e0s8vctxbmdc6uqpftnfzswr.vortexip.cn-beijing2.volces.com:8080'
+#     MCP_SERVER_BROWSER_PORT = '8100'
+#     DISABLE_NODEJS_REPL = 'true'
+#     _FAAS_ASYNC_JOB_MODE = 'false'
+#     HIJACK_PROXY_TARGET_URL = 'https://mcp.doubaocdn.com/vm/hijack'
+#     RUN_HOOKS_STRICT = 'false'
+#     DISPLAY_WIDTH = '1920'
+#     XDG_CACHE_HOME = '/runtime/cache/user'
+#     _FAAS_INSTANCE_MEMORY = '4096'
+#     DOUBAO_OFFICE_PLAN = 'personal'
+#     CODE_SERVER_PORT = '8200'
+#     DOUBAO_OFFICE_USER_OPEN_ID = 'ou_ce97881a6a5ae5b9d53e63a8f1e2ff6d'
+#     NPM_CONFIG_PREFIX = '/home/user/.npm-global'
+#     ORIGINS = 'http://127.0.0.1'
+#     PYTHONPATH = ''
+#     BROWSER_URL_BLOCKLIST = ''
+#     EXPERIENCE_BUNDLE_MANIFEST_KEY = 'experience/bundles/0-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/bundle_manifest.json'
+#     MCP_VM_BROWSER_PROXY_PROBE_URL = ''
+#     BROWSER_USER_AGENT = ('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) '
+ 'Chrome/146.0.0.0 Safari/537.36 DoubaoWorkVM')
+#     USER = 'user'
+#     NO_PROXY = 'localhost,127.0.0.1,::1,notion.com,notion.site,notion.so,notionusercontent.com,notion-static.com,*.notionusercontent.com,*.notion-static.com,*.notion.com,*.notion.site,*.notion.so,*.github.com,github.com,www.github.com,*.npmjs.org,npmjs.org,maven.apache.org,repo1.maven.org,gradle.org,maven.google.com,storage.googleapis.com,sonatype.org,rubygems.org,packagist.org,nuget.org,pub.dev,docker.io,docker.com,ghcr.io,quay.io,gcr.io,githubusercontent.com,huggingface.co,hf.co,brew.sh,ubuntu.com,launchpad.net,debian.org,alpinelinux.org,fedoraproject.org,centos.org,rockylinux.org,almalinux.org,opensuse.org,k8s.io,jenkins.io,mongodb.org,postgresql.org,mariadb.com,clickhouse.com,zabbix.com,hashicorp.com,pypi.org,pythonhosted.org,pypa.io,anaconda.com,anaconda.org,astral.sh,npmjs.com,yarnpkg.com,pnpm.io,nodejs.org,bun.sh,golang.org,go.dev,crates.io,rust-lang.org,rustup.rs,*.sonatype.org,*.rubygems.org,*.packagist.org,*.nuget.org,*.pub.dev,*.docker.io,*.docker.com,*.ghcr.io,*.quay.io,*.gcr.io,*.githubusercontent.com,*.huggingface.co,*.hf.co,*.brew.sh,*.ubuntu.com,*.launchpad.net,*.debian.org,*.alpinelinux.org,*.fedoraproject.org,*.centos.org,*.rockylinux.org,*.almalinux.org,*.opensuse.org,*.k8s.io,*.jenkins.io,*.mongodb.org,*.postgresql.org,*.mariadb.com,*.clickhouse.com,*.zabbix.com,*.hashicorp.com,*.pypi.org,*.pythonhosted.org,*.pypa.io,*.anaconda.com,*.anaconda.org,*.astral.sh,*.npmjs.com,*.yarnpkg.com,*.pnpm.io,*.nodejs.org,*.bun.sh,*.golang.org,*.go.dev,*.crates.io,*.rust-lang.org,*.rustup.rs,.larkoffice.com,.feishu.cn,meegle.com,mediakit.cn-beijing.volces.com,*.byteimg.com,*.doubao.com,byteimg.com,doubao.com,lf-flow-web-cdn.doubao.com,mcp.doubaocdn.com,openapi-fxg.jinritemai.com,lark-doubao-agentchannel.byted.org'
+#     CURL_CA_BUNDLE = '/etc/ssl/certs/ca-certificates.crt'
+#     PYTHONIOENCODING = 'utf-8'
+#     DISABLE_BROWSER = 'false'
+#     NODEJS_REPL_PORT_22 = '8092'
+#     MCP_VM_INIT_SANDBOX_CONCURRENCY = '8'
+#     NODEJS_REPL_PORT_20 = '8192'
+#     NODEJS_REPL_PORT_24 = '8392'
+#     PIP_INDEX_URL = 'https://pypi.org/simple'
+#     VM_RUNTIME_HOOK_INTERNAL_TOKEN = '718b74dd61fc6ca8f04019443cf768631e119290e58e07c1cd6cd5d9fe6d6da9'
+#     GOPROXY = 'https://goproxy.cn,direct'
+#     DISPLAY = ':99.0'
+#     GOMAXPROCS = '2'
+#     DISPLAY_DEPTH = '24'
+#     DISPLAY_HEIGHT = '1080'
+#     SHLVL = '1'
+#     MCP_VM_SSO_COOKIE_BOOTSTRAP_B64 = ''
+#     UV_DEFAULT_INDEX = 'https://pypi.org/simple'
+#     MY_POD_NAME = 'vefaas-rwn9r6jk-2m1ij0dz5r-dc63pcg1fa13sfqee3n0-sandbox'
+#     PROXY_SERVER = 'http://proxy-sid-96781956:@vortex-3e0s8vctxbmdc6uqpftnfzswr.vortexip.cn-beijing2.volces.com:8080'
+#     VM_NPM_PREINSTALL_PREFIX = '/opt/vm/preinstall/npm-global'
+#     VNC_SERVER_PORT = '5900'
+#     MPLCONFIGDIR = '/runtime/cache/matplotlib'
+#     _BYTEFAAS_RUNTIME_PORT = '8080'
+#     BROWSER_EXTRA_ARGS = ('--cookie-key-version=1 --cookie-key-value=36573507891ba4e33503a8556207b651 '
+ '--cookie-file-path=/runtime/aio/app-data/browser/Default/customCookie/Cookie_4474747487238658 '
+ '--cookie-persistent '
+ '--disable-features=IPH_DesktopCustomizeChrome,IsolateOrigins,site-per-proces,Translate,AutofillServerCommunication,AimServerRequestOnIdentityChangeEnabled,AimServerRequestOnStartupEnabled,OptimizationGuideOnDeviceModel,TranslateAllowRequestLanguageList,SigninFetchListAccounts,GCMDesktopServiceEnabled,NetworkTimeServiceQuerying,LocalNetworkAccessChecks '
+ '--disable-sync --disable-component-update')
+#     DOUBAO_CANVAS_NO_PROXY = '1'
+#     AUTH_BACKEND_PORT = '8081'
+#     MCP_VM_RESOURCE_INIT_MANIFEST_PATH = '/sandboxdata/workspace/resource-init/manifest_LN0BoAuTT62rvfmx0I-5YA.json'
+#     GOCACHE = '/runtime/cache/go-build'
+#     _FAAS_INSTANCE_VCPU = '2000'
+#     RUNTIME_CACHE_ROOT = '/runtime/cache'
+#     MPLBACKEND = 'Agg'
+#     PLAYWRIGHT_NODEJS_PATH = 'node'
+#     XDG_RUNTIME_DIR = '/run/user/1234'
+#     SSL_CERT_FILE = '/etc/ssl/certs/ca-certificates.crt'
+#     BUILD_IMAGE_DIR_PREFIX = './docker_build'
+#     MCP_VM_BROWSER_PROXY_HOTLOAD_MODE = 'apply_enforce'
+#     GO111MODULE = 'on'
+#     NODE_PATH = '/home/user/.npm-global/lib/node_modules:/opt/vm/preinstall/npm-global/lib/node_modules:/usr/local/lib/node_modules'
+#     DOUBAO_OFFICE_EDITION = 'public'
+#     REQUESTS_CA_BUNDLE = '/etc/ssl/certs/ca-certificates.crt'
+#     SRV_PYTHONPATH = '/otel-auto-instrumentation-python/opentelemetry/instrumentation/auto_instrumentation:/otel-auto-instrumentation-python'
+#     HIJACK_PROXY_LOG_STDOUT = '0'
+#     ACTION_HUB_SKILLS_DOWNLOAD_URL = 'https://mcp.doubaocdn.com/mcp/proxy/download_skill_snapshot?object_key=skill-bundles%2Fv1%2F346059264258%2F424f71e3b11caa33596de9be328b536934e4b203e229c7469d8eac13850da140%2F3b5dcaddf73ccaacaf5ec8d19a86d2263a3061eb80a8270e33d05e346f76bbdb.zip&snapshot_token=C8EE3808A3414DCD8D3133E353C2EBAB'
+#     BROWSER_LANG = 'zh-CN'
+#     MCP_VM_STARTUP_BROWSER_EXTRA_ARGS = ('--cookie-key-version=1 --cookie-key-value=36573507891ba4e33503a8556207b651 '
+ '--cookie-file-path=/runtime/aio/app-data/browser/Default/customCookie/Cookie_4474747487238658 '
+ '--cookie-persistent')
+#     PYTHON_CODE_EXEC_VERSION = 'python3'
+#     DOUBAO_OFFICE_CLIENT_INFO = '{"schema_version":2,"app_id":"482431","update_version_code":"15090006","pc_version":"","doubao_device_platform":"android","doubao_update_version_code":"15090040","doubao_pc_version":""}'
+#     AIO_SKILLS_PATH = ''
+#     SUPERVISOR_PROCESS_NAME = 'vm_server'
+#     LC_ALL = 'en_US.UTF-8'
+#     BROWSER_LOCAL_NETWORK_ACCESS_ALLOWED_FOR_URLS = ''
+#     FAAS_SANDBOX_RUNTIME_INJECTION_ENABLE_SANDBOXD = 'false'
+#     JUPYTER_POOL_SIZE = '0'
+#     _FAAS_FUNC_ID = 'rwn9r6jk'
+#     PATH = '/home/user/.buildozer/android/platform/apache-ant-1.9.4/bin:/home/user/jdk/jdk-17.0.21.1+2/bin:/home/user/local/bin:/runtime/official-cli/bin:/home/user/vm/resource-loader/bin:/home/user/.npm-global/bin:/home/user/.local/bin:/opt/python3.12/bin:/opt/vm/preinstall/npm-global/bin:/opt/go/bin:/opt/nodejs/22/bin:/opt/nodejs/20/bin:/opt/nodejs/24/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
+#     EXPERIENCE_BUNDLE_KEY = 'experience/bundles/0-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/experience.zip'
+#     RESOURCE_LOADER_BIN_PATH = '/home/user/vm/resource-loader/bin'
+#     AIO_SAVE_TRUNCATED_OUTPUT_FILE_ENABLED = 'false'
+#     CC = 'gcc'
+#     MCP_VM_MULTI_AGENT_ENABLED = 'true'
+#     PYTHONUSERBASE = '/home/user/.local'
+#     MCP_VM_MULTI_AGENT_MAX_BROWSER_GROUPS = '7'
+#     LOG_DIR = '/var/log/gem'
+#     DOUBAO_OFFICE_LOG_ID = '202611292302164FFC3B597345F177BBB3'
+#     WAIT_INTERVAL = '0.04'
+#     CI_PYTHON_SERVER_PORT = '9999'
+#     VM_GENERATION = 'v2'
+#     _FAAS_CREATE_SANDBOX_PARAMS = 'ENCv1|v-Cq4MMZHRSOhvcs-lXXEpMumMW_hqZbYafB-4eNOeWBaAI5rdVNCvofSiCpFdX5ap0a2xjxjKIqBpbQjWRZfF9AiNQs1aT22Uy3SsDd39pAMtRN1ZvOnyFDzBAHEXa35f6gH9SRrGsGDt1KbmuNg2XxWm2zJmh4psBaIt6SOnNfIxk9NSdcw0NqTPjI7Xs1pf5Z_qZ4CaHXKsNf03cMi72FA6Egpz_-r9_6pahp-K02HCr_Ku8Tfr3kBkIDckeNJjSC3e_NBfZE2UuhmHVVo0DY76IWQtNqVA59VQMf5DsDhUkyDesPt-PeMTQxQPqjeR2dvZQJJEps_cl5G8ETFfEWfUd-PzT_xXUxPylzleWAHj1yVYsiXNIluDXJr13ZHkJbNkNeZ0VryN_J_2XnfzTq3vY_ezoQLBwhozI1c8N9mzqOWBCQcBFWRHDKHZcPi3WeJAc0M9h6nozI6QyR918frnnN8dMqUeK0QPQSAkpuR8KDDr3phZQ_jGCkHVXj3ibdh_R7y4XS-4_2Cs3RbSthpIHuqKzq8DDEpUxoRRosq_PZvffeM6lbbPD5WVysiatsKDq728NPxu0mX5qlrXkLXWLNdQflfbOJi-9RACBUh7ehYHCiitrG1N7pTW2kX-gW7OUw1lI8qPaQfzIPiyOjDAhrRsDn3GAjr4ba5qtScu22kM_at6GEaYFHPM-dVqOUF2Hit2K3pLLnFIr_7-40SDnL7v9gKU5yFnAPWP7rr2Ns8-jb0-aPjaetvAcH_xwSrewMx7EDZDO6KKXl9f6oCbVp2mqJZ8PuNfg8q31Gl5EHKcxc5HmWqCF9YvAbgsPLUSRPEKlUtrD1wN0uwK1f2dZU6XJU8kXHEyvYABRHAj6soOIT0rZj9-zmHdsAJV2wW47oGQJR1aszSduV2dineFzfwoQRTQWUDa7kN4onqtRXDun32flGnaj-g3DbImQf5gkHerBAOTW-QaM64r3RWm0cW_or3yI1W7CE_tLZ9qrb3QnK4e6X_5FVtPoiJESJPgbPFhvpanMJrTJJ6CbM2HdQjqG1rU-GEk0ZhlQ_OYPUkQ-LY0iiNLsYekzAtDLbUdP7lCg2TErEzlVWaHZExiLc62iwqCIHaqWIQjfIPRSHAVhJaDH0hP58w5UyJTCHQrDBJ_Moqn5JGgc8PdPMaOUP9iPo2HwGrDfKAlFLKG-pgbTL8grUUM4aDrTwDLP1TeSWhSZ6uJqOJXXWEPpFms-HohuQweeHzm2Pzb7dEAKQ-r5MiY98FT0iUAIQJdjw6Tk6SIHuoPoV0eWfDWPfJPNoF-Hsyt1Xb11urCNN2bFmujkECdFI0NQtnyFgl0e71E3br_jTpOElBUaknk2tY9JZGEJzpOlxrfc0B3rSCEcTTX_HELOsP1A9bKfzo8nRgG3z564FpiRyVGwguEEl6zoJGpTX1C5vEglvahWXeobpPhKM0BlAmfuOL7qburbfPiluxRJIVZBKkOLF9KVwa5xetYAhBg82ZnzOWXNQ6s-9lQvuuJYlhPdaJK3rWXOcEBnOU1EiRuqvg56DUMzDGYAcYbft_Bm259J0q5aeHbQ_VYEwx40uLwLd06ULoNOus3hCfy_pAOtUPL7H4qseTIavTJT62QvDAAvPrUUrJ85kpyPQECzThUp5RvWhGVY6csL5TtnLfQIZgaG-AWVmLCGYFh8ugD9N5mxUqvU5M9dRz1F_2o5bnqBqbj1qk58dAbbGUGYeAYHxxVZ7_7u0C8PyIbiyLvKChimJrIvDiQMFR_N9sh9K86_cT0FX46ddqdqmUurHKpT8TCICu9HxNahvTEZgWIzyhcPnF3zhRvdLqkW9BygZ8IMGkbpO09inn7BtHaSl1anIBNGHdhEqTDxylWUcUZCNJaG4JRA2_gKb3TPdFDfQ8dPmDzPQ1p3wdmFLRSbOkueSXK6MMZMYGAArkpP1FroSOW2RZfmi6BqPgfOUw9_mQrEuzUc9lUYB7L9zOATvz761RRaaI2bHHd-kxJckZw5MoxETjFJUsrhGqtFCOFNYLpM9pk0fkuom4E2Rqhiy0Ge50MTf0u_a7pOY5PcuMRzezpm82XZPwe1HiRLc83IhF4IyvY_LdZVRuWRaHCYlSfzihZcmUQZ-x6ZMjJe5pCuiSYJ_oRPcFL_mPKpTGA7zVFdZLMP9XkMUqj8poPio2QUTioAy_ZWpXvOFbT9P7QWbkmP33MfVue4bcLUWjDOYX1vuiqqUrLJ6Wj2hkMmrxiZPUPL1oiTy6oXnMzhG-7wN9ly3MYp0BoHeCYa3dsqD8ZlJMxwhVatQpq_sKYUZ43nUWen_P13iuHP0WWpdXg2nCiR9DTEHs2MLooglhKfKsJZCvzHnb1hSDDwcfeoGOEiF0k3enXdZyPOktmTRLZqxjsYh5f_39f1YaXR0-Q3N2R760EQ0X1xkQynidSLMDuob3LO9taI-MCNIuQhhGC46HuaJtsjs59NADvcE-JW8LmWADIoxjrsYJ5ByjMy3j11Bmljt2Fv2obZCNNvBYk8uXZfkt0oulFsX6_sYuNh2xxX2tONIbg1TKMCOH4VlpfSCkUjj3ogSWec_0TIuzEz2305F9HP3pNczqX77oIqvykzf2jSLJx9qmIO-_BbBRgiAE3NC1fXrdQu8q49nJwPqU52msuRWOSmBE7feMzgTHYKMBRFxNtOb991ViInO1LMW3OqMEsCdUSS0YbfrfclM5yhMrFiEW9e6-ZZMUFmyGWrYm7r7FEhswpxMNoTjnYyJ9HsIJq4oYHwkGtKZuolAe80vklycdjccinsX90bxn6ie66vY-iKIo9VdT3bGvkK7OqbqOiqOUf8wgfPL_aKhquCaRRHOFu78S3D2AfWvfRaq7qkIITqJMbGqP1Y9FrpZbF24eXXiT2zW5e3sH1qyKmQV1OqvgMltPTV0EintHvN7pQXaWbbT6EUo1Iro3fEtzEfVfV3N_mjGe5s4t9A_zjZLicK42snxXhqM8wqwJ9kYKUkXNUy4iuQUtLhdFK05uYuaPZOy1Sd206f_cly3zV_SNVD1SBosotkIuUCV5_6_eOMtMtl6KkE0cvPFfKWK1rrNhaSMBjEw3M3GSqNRHoAkhdQ_hTLlDfegvVCwSxuKq9NHD6ubQdi1h9ufydLA6ePNPV-dUngDHMRchFbERvr3hKx2EHzbag8dOc8c7vYKzyaUkdb9oftW-WdKHE4ZVxLSrNt5GmV9p1tSA6rBeGTYOoYxvTsqlRyOsMH7LOG2ulauXir_BI8nQnOZyCcX-gE_9F4Vp5bV-aojTSXyGHCE-SG2UhsIHP__4YTQhMXm_8ZMnoD_RoYW0PFwRxK6Xlvu-3GdoooYJy9DJwn3G7NOibGKBerVO3TvpPdq1HC46yuQlzc-nz1ywCEEXEP2Z8HIw53HezIJLU5W6q42hMXGjQNCgpEbCiO3T6quHWSuqDbpbW6OanzzKLOW7TisKXzg7T-nqYcLM-y_-IWjaIK7BGP2Z0lm3uF_iCuJGLx_14_MrrDiKipfol0KxAKY9kPtavey-uC9un8PgntdFwgLpkQs19MGURFQO7wIjUa9ZMHurNk8d6PyNz1l9nFvpXWgiWNllOBVD3-qzZWnxHkQelvxyKDR0c1sWu3PY7fe9EaU-ZSY3SImBHC2P166KlvLNLPWffJ8c7kY55DibXVdqgi80VVLknwHSZiZ2IkYBFdSiRYljn9-UTBRSdliqgdxWzhnya9SJlvaZb-3lsAAJpNpepqu-0KOhLSDfTvW0ZfhEC2VKtKfCkYMX5qmcsnJbV4tIk6bTZ7harMU-DsFuyzwjWvZEx3iohkPUixaMkU-ltQoOx-6e1NbOEK_erCst1ww-seG2SknSPIGePH1K8jlkOAVslYeoeoNuLAvF7rEZMNylrpMoTN-rSAtGDFrscPSj3UOV0G9iH5-umCTxALOy4HX1DvipnXkXpMlKt5x1d-DQJ7HajiIMAQ-65QuylDZqG8q0YxTE92Q0oaM0d7Ziy7WMcut8wG_UgeC-JiUsbGT-EYHCKVhRX0OUZ65ZBN6uw65MDKURnr7sDjClIGaZxZT3RqpeQpuEkO8I22-YPjE3aK0nBBWEAZo_XAISuX3dTubWfFydswd1Mj-jYADHSsFebnd3h6HBKxUXVydqRDgul4r3iIH3Ozx58Z0eucZKjMRojeCL-Vtu7ManceArhxB0Degj4UwBjdhInUa0AljhnK4PxzUagTOHGnQG7M_YYxKMJ8upNvbIi0igFjBO-S-TeHD3GgdPMX-B_bG7aLbHhpoEmdjh3nS5WOokovETdmRBCN2dfQsI-pKimYrGU4bJIaZgkdjPrE5Hta9Voy6Qsf0WEgVseu4ZIO4BdkTHzOatVnc6GgOKhPcZN8IgE_dsL7Odkl0VfDipkgui5UJRc9-qK53LHaa-SKOy9Jw5262pNn2hjsbShrd6mVDh9qThaJGh7WxlRb8FKywyKg8t2cWwIlEYANZub4ZJzn1tn1naFeb2pgv4ZPMX2WhIj4zSX6wCrXTiIOgKSeX4CkLIl5F6Cf4x-VE5X2gmFUYeU7t96xvV1N3lfbCyJCArU0oxyewtpIve0j7anfSSFeoShm6lMnUfWBd-6pvTudH1XTKEtXK2hO0U5pM1Z-0MVpjaWxS8EOXeIVI5V21Y1UnvxnkgocbIVWskxv33NBYv0PLmOSRQQeH8l-2NdJzx4qEMI1PYuZOTepFlhj9AHbhAC8l17MLYv7N6bjcI9XL1IHWUwVnWCF7voCWbhTlHZWxQrVvMRuJNZDEf14aH85NfR1yr1jrHsQYCl2gn0uHbLs0YOQnp_Idru_Qspd-NCIDr9uWceZntzIGmt6AtWAncRdvd6w8hGfW932b2U0_8nuO5s4zZnoLrqUywMMswyBfRXSQY0zVa7hcaDxHf9ud6FlOxK95wLV13MbhJW82xrPnqpVUfRwMsG5IIrSr4PcjBSmIyIkeNvG98cIYobBa1ldzjSgh3fr4UtWiYpTyRD3bqr8AC-HkqmWhyvgNrbAmz2wUtCJqz7E023QjJgTe4co-kCcUf51oJm9CKcxF7pw6BZvQRqlKFmAIoKVHkCBcRIBirMnI-LUh5QcpcOQmwNt8DEIwIO2sPgndvBTvtI3SJtq_4is2aIcgF7J1WF0-1lofHcjfSYvhcMbs-mVH4432Coj1ZBWYdnwauykgbHLU1Y_nAq1dI5-OqTM6Ru-ix_fXVoRUs3RCsochrHVGW9cSpAM1JVZN5W9apczo-gC86E9Jx2GuCv61Q5OI617PDi5wqGq-x_oBER5t8vVkYh6zCyVHeD15Yd5HbAs8-xNw6byTkENEuktl48UDf5GhQRTC7FCftqmHCHK9TRk9yHEvX22Mdph3W_M94TuGaqBsG3APN9eeiKpbtmir5XaWiHtnTTMw2MpXZ9icoCcZhLYT9KhOiISOuz-zUPZJT9i3Uf34Nh3uCsICqujib8OWSguz58uEWXAPjG6ZjXFLEQ3zo8t222WQ9D42-tB6oat8Wzuvt7JiYZDDQtTR6KFSxs4nEAcz1-Iogg9B6yQrTGreAiYW8KspObdD4kSSi_jtBwqpwy7GUnOBYw9Fa4IeAoZ9Ful_vnH5zz7zkqMLyld5EK0fkPlT81AFP9qX1C0z1HZotnDv8g6Lx1EG7z-45XOeqysiy57Q5A7X6ziMTazY4vm7tdTs3pHCgkGmtRw5Vzt2yQOcSs8ZPfUnl1KMaJ825m7GaC1tybuTJZ2sqk1L29UmdQREsnKYSV_gqkI74C3S6y9GsNTRJsBazDJ-KkjJKXiMcVGlUCBlTJTt55E7yR_PYKaMgJGWB8xcZOkkFAnURw7eK7NpGTwtKqUjeqXW6AF4I0Xwkhj42Jb9GRk0M3Gh9G4s6YGDRLnpsntGaBG3vz7OkUgTc3QHdQmwTEkjwoFajajHIFWpW8UA6nSzsEbbBaxmeLE0X_voz6NC8gHJrnQmSl_B9GhpyI8s_KVaDF5GnQtoePat73NPAzd2hGHiX5jniFuuduPc5ToBj3gqatIIEKrKDj40NDnASWw2DnZEbOEBkd1Z63bNOIdQkf_oGQI4YUlz6iyR6_AC9Tu_eG-HUxQeywFZQRBu7-yiRzHiU0ir6RYcE4m2B18JmH7QFsdGq6ZM0s-lzpHO7-5QPdeyn6tvomHlfa0uE1IU3tSiDwklzFs75zmgGLWnGOU_JKG6FbpL2FRSfk1jJSZfYFhtxG8MrbwDe9Uu2FtfEYQ-BU0fUdlNOev17QLV509QYwvH6cgWfDTn3MAXRj3ijn1DWBLuij2WYo1gQrMeKicgab1eNbC2tXbBxSHLibIyaOVp7cpBetL6wOFhHsUCl_ps5sxwJb-PoxakJnAcjLQwogfN0pw22XB775bs9ftAucNnu5pri-qVaxCT4BwGSKzpPLqG-0sR_HMwqreoVqSGAeoucHAAfY6zsyKpdfDrFikebfJPtJKOC9CShgVI40sV6XBy8UVnvZ3BPMM49Tv6-HZoKHTuRJZGsf1DYj7sda9nWdJxiu-FhOfeMbBpZXKJ3EhfnXX_9iNa5nyUMh-kh6l4r-3JNhGZYm_r8RBbTJzyh5nqLETo5zmTsScb-3K3kCOllVqqyE7acMwj0forhbnMsaHlNWkVcBv_folaQ3q2OW-OFg14cqS5mNvwPOQad4mqZtbacxwdAYZte2lS1zRx9LxXIykkZRsseHoCUm7ET7KLrVy9Fj6uVXBDikParaJ8DG7m2cuXSCLw8shuH0cj7xcYSnJXKFIW6RXjD948xoE9uO07CgWZORhxGAi5Thn1oNAT3BJrNmaoxbeIooqsNwpF_LjsdNmp9_arbGX3L-lUDbRXxaN_sjJpsWDQObRJf0rBK27oHJZbhsuBuD1MnxPpkQ6RfoGB9NqmfDfoZexEke8eUj9_QKr-o4pzn1Bqz-QuOfL3kwVWZW_NRI1d3HhZyLr7N0J1lGnDXEOzdF5PaoscFwS_D2c7y-j_K8DgOG7aCethvdjHdQosM5b0u5pZR1pGMJQ2h7zM4xFO3Eqkpb5AeGW49vcLRMzQYnU97vH5OelT6WXT28-SovvpfsI2TrD4u85si6OlquyFGYNi76m5wHKl388bt2mTPJEtAVk58ROqD-sCiCiTc6pB490MpA0kRC8vSeIQEqHnTUciI94gtWPd5ALaGvG5h2wSIWcYaFwlKG6pOPVauSCfgONlgIRX7GKt6qjK_pACdzpllr6iLmk19471qQOSxmhoVJY9p0Y5c8P6gr-TW-moojvt530CK5h89WkKizN170bWl1kRYkJkqvFToF_gqkBqu4MbIEfSsbfyRuHIRLn61rejzxpO4DGtBm4H_RUrSK_r3ZELm5a4_cggEen47eufuRX3Q3yfP_pGnLymV-dAWI53I3vhjPHmUaUSyVA1P8RkM8u7BLRrm1oA_XBoicCZECHaWUSg5_gfOpRKbhgXxGbbAsfzKT9pdOClloDAIAGIVf6jjIXBdkmItwx18bRFYFbkNUYNAjPhIjY23Lbj1l3XyHZPMRZswXSm0y1JEbPf3FyDIkIvtpqDse9FLNu-ExrHHPdc-Zd90_HnJ7ubt36sXeFbhJ_VQTG0zOV5cJ0S0d8AD62Ub-V9iVnOxHw86I1OfaagxTwPQuJbv76YVan1GBV6kwtDC6XEenFxDS9AXosx-U55GdxL-FAfiAwR4yNgOfxU_nY1DM_2EocRkLvAdpsL7NoGgMv2m33WCes1x3Rki9sjGPPTEreSWEwTqThDtAWRs5jrPTLNHoKKqEpcrHEmXswR7yPYXX4y0SCFcp6GGKK9j-NmoDtYcuZAEd9PDsoIYBd1MyKUpxgYDtkn6QVx7LcfJp87dXXwSamqJRrzdhL9t3rvXkblHhZz4Pbl6vvHseT0WhypwDSuE0NmBPCZskylWqyBk6iqVy1HQ4n1Ee02_cLIsTw6lixVZNojUP9dGeqHf_yRzuvTRrzZcfIM4JKEtZLxK_A97p21ZLaiPvExcvSti4Cw50Gd7Cq9gYYBAjn-JU0JVrt4dQm-QGcnsvDY5AvQi9UeIGBrV8seaYPypV9Mjr8cC6Yy-qxSNkPn1-1XW8IN4VcCbsKwGYmXayzDZFHnxfHTo-PAA4Qe7k8RkfTJbBFyvmovsADYYPlTeXTWBcj7oi3F0k-fefU-oWF7Q9-5iquMhpe8a1QNsI5MM-MOgH3enLX3DD6_HfNBNDH86WPRRKO_2QPZATQymDUssnSGL6B5X3Z14ksihXkTORlbzZJWZchtZcFiuQCWelh5DtuHRMACwDoLjXw0n4D4hJFr5IhV4jDKAKH5X3WgObenxfGBaEWDrDWWHg0TOPM63lnMPNALi9kow_EytcFf63JACOK2wQd4S6MQyyJH9fZPNuP09cw3lS8lBpAxf7asrxYRG7q6Itrs7TWlQAbcGjb_T9M9TA-mBhqOI45acIyj_0UldRURsdKMjri2Q5duGm1xWXBYJiD-tgiDA3bJb8KvDng4wJrCFMwGcEjP_xVsm7vstHdDNKiMncEFt4EJG1PCrnFAs5Q8efiI-VYPAErSMsH3B-d92pbis-8BHL5s8kf6i5JSzYKPSUr4mAjL-BXtRsEkTWlV3VhcwBY973cFHI3gp7_jpRggdZN9-83lnVTucMuFusUMdMRpIn2iOTlIugDjYctc4tawI4o_4VjdsmiRj4jOFHT68K7R7Ub7-jt1_09zROZumIA22RNYTl-ICwqkj9gzvovZhYAbxop6UlzrTiM9-RY9t-xMkZ9XfiPT0X8lfOXpejMN2DHWYQDd2JHX-I85ByRO53nFh5CZ81YtIdkXt52IB8uhoCA2V7YL0jiiLsO5MZIWZnjp6QgkKNtuC9ZPTFGHI66AkWWQSQUBzQa71H5TVHmywdJ1l49Ky8IxzZ83mYmRd1qI0QkcA4Wred3lhkvklNs1SrtnqZIYIQOqZp-8KaDmtmuxqLU47TzbJS4NEaO2294h1Ex03ni399vcPWiQmiAYlFkcYcQOd4HDm4ENLaHc2VFIILFFUMpBDnr9VhMZqvM_TG1Wv-3G5Slj1a0NVzMNdRlMblyuhw-8gKcf9BWJ92WaUelrjxrhUw9tp19Vz7vQ5rcioWdFY14hREnW-P71Lr_AUSlTnJhZgGOKsGShP5WyhQmShWRDct1arRhutxNKuizNbqqP86XqDRGTaMvvxGm-bVWLT_GsA9txLQOb-yAGTdQ7vE1ycrMVVpJDFJmXy1oF584KJywAFClEgQT7zbPCI7mlXrnsYxZcHlmSYPabqvEQ-4yibkaRLCBCWxPd85KjoYeckPvMJ7DIB-DYy4dshdVsTyeS8b0VxrwDG-z1yVuhfrpQqM3ks31VBAbQHXmAEZ7VeTS3JJnPkVaWcZU1TYAH6s0C-jUsDB7tz_GgfazFfhCNIXtb_y3oRwno0pNqDLA3JqLmpdTnu-VZmO1MtOR45PkMVB6ZyY4aXmZHTvKBZPjwmFtPabi8DyyQSkTFMr1kkVzTADKCyodrcYcarPlmnHygpTAMekCDq8SxaQfmD6wwTo8P9x3Jg9PQC2LWEJpSrMGzZqMZUH3moKobzaK3aRO36e4p7htHBrcgRVXjXkDWJhwZsIU9AeXIFgu9SU2UdKSNEY54YbD26bG63iJhhp7xvn6sNBmFZZR-HTiYehq0mZo607D597nvs9gdzYFWwX52piu8KD7CY12vmfl8hzYlpRtfE9B0qS4WQdNcu0eidMH_IwvYFLkmJ0TpF6RupII2JDVVGenEE6EMSeHBlxcLbumBebpXNnkI5G7zbLorrRnMamCDjfbTnAtEoiNgE6OpWciKqxf7xYdKEUNycUGdVOYAjTSL7vKi5yaf7ovFSe5EN0I9CZz3niHlmPzSD2w9T9e2MG98g10JS78TLWwWajehY6cCldpaaDB8G9KBWqpvhuHDOE8DpMYAXx_hqytcM9D3zzk3Eh6SNbfZsH0kr4plu8kyzqwTC8VGWfK0k0oR6phyw4AZJl61XciSj_11Ez5jmZSEZHMrUxU1FJdEl_iAYC6z1mTDn4Q5V3yeP8DbSTjmEC2v_w-2vVNqcILpaVKqqlyWlE7iZpN2AQDY5KACHqs7HJwkb7nXgTtjWPARfJYGovtuVYZ8FaqhDEDHfkIbMiWu9o-Dx9TKfS-qNrMJoyZOoLcL7StyfapyYCdkLEkjGGcDGDCKwfYC2Ol8CO8HU2YWRJA9onTrZ7MArTmYYXeKCmZwkDoGvrYnyT9ly99akFRKjjiQOSRucc8CS31wj6yUi2m4GaB-mvExWnixVa9hCZm69_yr4LPfZhO9FPPYdOMSGATslFRjYERb1Vd9Gr5gwZlOWSZcZXbWdkOxk5aksyj1-95eBYYJgJJd2iO-T2ckuQP9jjrEpXMJ0-_du0OLqyzzpJusf8JwPazNLh_juwDuqGxbm1SV7VjCnyQxHb-WjEAw0D7i_kKl7qOf6nxU43S_4MxofcBFbjxK7waOXmHf4h8b6DtHSVsQk1wZPa_kWrOpz1g5HkOKozZncsr2ddk2LrI2NkY-ctGrSTkFvIbkkmyVPPwfAxK7xXsi3holfDDBZpmwPecZjpL6guZb--Mkf0HlggZEBrInkuWynJRAiZVkJJSY1PA1HkqRWCDB6enYRpC23NMauhXwmeW3jvtyc9DY-eTHI4SlnIJ_VpOdOg-cxncquTlMbqv5YAQCzq7gqCMs0jmEErrVb_OavK3-RxxHhgSzm-nu5CKSEcoE_5lyktTCvtM_zjprPuIN2aWmy_vO6r7eyhAfKWRSfBgHbQnhaEF7X92_i__Zz4kpltigq6qff7U6tuA_qlgO1F4_4fMZZn62LXFbKxFd0qAA-SuMz94PTb7YA976C7szFQopRAMm8X4mrolMXNUHMURf43XzLBpsqAf4iCu2k6e_A-0UY7QykTozlbgbev1nHKqm5vP3PnXLCWZkLqhQe1IfybMOMCipLxavIEBzX4M7HBHpKi9rPs0LrQd0kV9dJUCtDJEzZvgxRVQGG4JWq9TWJCsvEhFSVsaXAdEOS7_ggNFnEmIYMPw9-ODLP-PaPipKZfWa0rTzTO1TuL-d-pZduoWnkjurJT8mF5fqAc_YBmLO8dvWUcL9R5MHKHzxGBlXeCKoOcKbvMymDwD30nXqTwbjz07wYNpHywm4BMsQXvdYpAfg8BsaSottckjO7NSxe2N_vGsi4V4vSfJgiEFnewSNGRMw44GTTnAyxH9XX8_6AHn6NjVMd6HGj_OcMXot2NohZSO2WAmnuc_q3KQBdumJJT84G03Wq1Ia_6hPImzfmFj6A9NcVcXxqgNs2FDG5s_WneSoBoGCyP4JF_x-hwyyPPRI4S1v9JD8MSYcKR5Cga5xP8CdQeVIPHsBhQQG3pZBoFDXWexPmsbmRQIjnxKmc_Xew_B4zWrhgsKqjJ9q1yrahE4BmouoJhNb9fsfJ29wyWR9fuHsBi4Pa5frmIV-U2WnL__Q3F8agG0hYMegjjr8_TbjmnspAFtOwP_nnCrBHRqHwIbLj1-4VXUn77fPVOqXGBByW5dPI9b8NpL1FUX_cVF940limzJXB7Vwwsk9AjRtzatpFTIF8JvSoYkBRucG4iaWsW5pSbRov9pHBSN8ieHv-du6eQQZjneY395-PHJdDd1k8R5Nyim4hHyHY2WYxHl2uEG1xy2oi_j7988m067VSLxP7jiKFeBucawt6OW2Yu3w2qKjBgkf-eKC1fH5Z71J44YKsGcr6-qetkm1IR4z026dzP4PX1Nv3ZolZnAwmng0B5O6dwHL9r_PwgAZ7ftxamuPZmCXLsTQSZ2dZ-nXijjSOKn26e30mqxxMDmi3oQaP2ht4A_f9z0dqPbsidwE3Z8vihmSxVH3RixZbCEX9Siy-DsQKZg0gQfvpmTcql0qlmOqf5dK0RWQKMwl6hnN9uYHLdew5reyXcpPNNxcHc49NqydSC2yzRoE5iXY-oAbydejnyhBhVsPKwBSFhZeJUoyNt15C2fFoBX8U7WYlKBHSHSBJMVDZnIQ081Y8sBVdCRMFFwfzitSPYWgEgqMRFxkpP5C6C5jqHe-_2K5-T9PS8IR94cUFN5QnlxTBLIM2Z4T2HtilaLHQ8y5P30uLR86ADetBGbiGQkMIZMutuaCdIDe1ljt_t7lUfKlm1A2TxC2QO3pjB7N7uEJktLZ5PM_Mw1ttUroxa5B-BXVpYXzv2VNmP90FCvz-YK3A3EZ7-lRnYsPjVvGq63bDeGf7-25T8GLKHwnfF_gwhIwzNhK8GvHFEAbr0mvCmV1IjT1flCIrJNEpgk1xjL8JOEgTKpi7erMvWUFHtYngIeLqSEAnG2-Cc4Nim_JFys9PZY7cD4qoTV6nu3RdoIzLBUvsc9tLVjBuHpXBeJobY5y4Bo2Zn3Eh46LmIzHTrJgbkgr5zuTx7dWD50jaWwke860gdp9vODSKe9FxW78laWz7VITFptxIpGKeulVqNZbeg1pmjRz1D09Z3-LeY6MyvtM5ktNyUJRTloFquZr3i7wsP1SHdCEbS4BnKCsUKV_kvdG9wMZPYxB73xySlB5fhz_45AMGa53lRmRhvFySAJHwDcqx2uDLXyoDXUGen0i_bg9FBUKdWOOeO5Qz7bOHyFgVAUDsJ4IFFmwSWxtM2fKdZMmszrZ_OFpsGE0TQSaD2aJEb86l6xYKYE_xN2xnOLAmszMzTaO3inmPMcLJt4M_xooOyrg-rMD_6g='
+#     FNM_DIR = '/opt/fnm'
+#     MCP_VM_SANDBOX_INIT_DEPENDENCY_CONFIG = '{}'
+#     WAIT_TIMEOUT = '300'
+#     BROWSER_URL_ALLOWLIST = ''
+#     UID = '1234'
+#     DISABLE_JUPYTER = 'true'
+#     DOUBAO_OFFICE_APP_ID = 'MCP_VM_TOOL'
+#     BROWSER_DATA_DIR = '/runtime/aio/app-data/browser'
+#     NO_PROXY_DOMAINS = 'notion.com,notion.site,notion.so,notionusercontent.com,notion-static.com,*.notionusercontent.com,*.notion-static.com,*.notion.com,*.notion.site,*.notion.so,*.github.com,github.com,www.github.com,*.npmjs.org,npmjs.org,maven.apache.org,repo1.maven.org,gradle.org,maven.google.com,storage.googleapis.com,sonatype.org,rubygems.org,packagist.org,nuget.org,pub.dev,docker.io,docker.com,ghcr.io,quay.io,gcr.io,githubusercontent.com,huggingface.co,hf.co,brew.sh,ubuntu.com,launchpad.net,debian.org,alpinelinux.org,fedoraproject.org,centos.org,rockylinux.org,almalinux.org,opensuse.org,k8s.io,jenkins.io,mongodb.org,postgresql.org,mariadb.com,clickhouse.com,zabbix.com,hashicorp.com,pypi.org,pythonhosted.org,pypa.io,anaconda.com,anaconda.org,astral.sh,npmjs.com,yarnpkg.com,pnpm.io,nodejs.org,bun.sh,golang.org,go.dev,crates.io,rust-lang.org,rustup.rs,*.sonatype.org,*.rubygems.org,*.packagist.org,*.nuget.org,*.pub.dev,*.docker.io,*.docker.com,*.ghcr.io,*.quay.io,*.gcr.io,*.githubusercontent.com,*.huggingface.co,*.hf.co,*.brew.sh,*.ubuntu.com,*.launchpad.net,*.debian.org,*.alpinelinux.org,*.fedoraproject.org,*.centos.org,*.rockylinux.org,*.almalinux.org,*.opensuse.org,*.k8s.io,*.jenkins.io,*.mongodb.org,*.postgresql.org,*.mariadb.com,*.clickhouse.com,*.zabbix.com,*.hashicorp.com,*.pypi.org,*.pythonhosted.org,*.pypa.io,*.anaconda.com,*.anaconda.org,*.astral.sh,*.npmjs.com,*.yarnpkg.com,*.pnpm.io,*.nodejs.org,*.bun.sh,*.golang.org,*.go.dev,*.crates.io,*.rust-lang.org,*.rustup.rs,.larkoffice.com,.feishu.cn,meegle.com,mediakit.cn-beijing.volces.com,*.byteimg.com,*.doubao.com,byteimg.com,doubao.com,lf-flow-web-cdn.doubao.com,mcp.doubaocdn.com,openapi-fxg.jinritemai.com,lark-doubao-agentchannel.byted.org'
+#     DISABLE_AGENT_BROWSER = 'true'
+#     OTEL_SDK_DISABLED = 'false'
+#     DEBIAN_FRONTEND = 'noninteractive'
+#     _FAAS_FUNC_TIMEOUT = '315'
+#     DOUBAO_OFFICE_USER_ACCESS_TOKEN = 'lark_cli_short_lived_token:v2:32e7609795d09e4a4db9366bae8fac3a'
+#     PUPPETEER_SKIP_CHROMIUM_DOWNLOAD = 'true'
+#     _FAAS_REVISION_NUMBER = '29'
+#     AIO_BASE_URL = 'http://127.0.0.1:8091'
+#     BROWSER_NO_SANDBOX = ''
+#     DISABLE_VNC = 'false'
+#     MCP_VM_PROXY_LOG_FD = '3:13:4998'
+#     OLDPWD = '/home/user/Doubao/chats/4474747487238658/星云OS-APK/.buildozer/android/platform/python-for-android'
+#     GOPATH = '/home/user/gopath'
+#     DISABLE_BROWSER_FEATURES = 'AutofillServerCommunication,AimServerRequestOnIdentityChangeEnabled,AimServerRequestOnStartupEnabled,OptimizationGuideOnDeviceModel,TranslateAllowRequestLanguageList,SigninFetchListAccounts,GCMDesktopServiceEnabled,NetworkTimeServiceQuerying'
+#     SUPERVISOR_ENABLED = '1'
+#     HOMEPAGE = 'about:blank'
+#     MCP_VM_STARTUP_BROWSER_COMMANDLINE_ARGS = ('--disable-backgrounding-occluded-windows     '
+ '--disable-background-timer-throttling     '
+ '--disable-blink-features=AutomationControlled     '
+ '--disable-dev-shm-usage     --disable-external-intent-requests     '
+ '--disable-features=IPH_DesktopCustomizeChrome,IsolateOrigins,site-per-proces,Translate     '
+ '--enable-features=CDPScreenshotNewSurface,AgentToolCdp,WebMCP     '
+ '--disable-focus-on-load     --disable-gpu     --disable-infobars     '
+ '--disable-popup-blocking     --disable-prompt-on-repost     '
+ '--disable-renderer-backgrounding     --disable-site-isolation-trials     '
+ '--disable-window-activation     --mute-audio     '
+ '--no-default-browser-check     --no-first-run     --noerrdialogs     '
+ '--remote-debugging-port=9222     --suppress-message-center-popups     '
+ '--start-maximized')
+#     MCP_VM_CONVERSATION_ID = '4474747487238658'
+#     _ = '/usr/bin/nohup'
+#     PACKAGES_PATH = '/home/user/.buildozer/android/packages'
+#     ANDROIDSDK = '/home/user/.buildozer/android/platform/android-sdk'
+#     ANDROIDNDK = '/home/user/.buildozer/android/platform/android-ndk-r25b'
+#     ANDROIDAPI = '33'
+#     ANDROIDMINAPI = '24'
+# 
+# Buildozer failed to execute the last command
+# The error might be hidden in the log above this error
+# Please read the full log, and search for it before
+# raising an issue with buildozer itself.
+# In case of a bug report, please add a full log with log_level = 2
