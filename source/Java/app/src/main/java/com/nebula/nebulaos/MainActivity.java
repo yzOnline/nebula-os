@@ -575,7 +575,7 @@ public class MainActivity extends Activity {
 
             p.setColor(mode == 0 ? 0xFF5CE1A0 : 0xFF9FB0C8);
             p.setTextSize(9 * d);
-            c.drawText((mode == 0 ? "启动中 " : "关机中 ") + Math.round(t * 100) + "%  ·  RELEASE 1.0.2",
+            c.drawText((mode == 0 ? "启动中 " : "关机中 ") + Math.round(t * 100) + "%  ·  RELEASE 1.0.3",
                     w / 2f, h - 22 * d, p);
             if (mode == 0) {
                 p.setTextAlign(Paint.Align.RIGHT);
@@ -1231,7 +1231,7 @@ public class MainActivity extends Activity {
                 c.drawText(tip, cx, by + dp(26), txt);
                 txt.setColor(0xFF5CE1A0);
                 txt.setTextSize(dp(9.5f));
-                c.drawText(Math.round(t * 100) + "%  ·  RELEASE 1.0.2", cx, by + dp(44), txt);
+                c.drawText(Math.round(t * 100) + "%  ·  RELEASE 1.0.3", cx, by + dp(44), txt);
                 txt.setTextAlign(Paint.Align.LEFT);
 
                 if (t >= 1f && el >= 6800) {
@@ -2271,7 +2271,7 @@ public class MainActivity extends Activity {
                 c.drawText("打开", w.x + w.w - dp(60), y0 + dp(216), txt);
                 txt.setTextAlign(Paint.Align.LEFT);
             }
-            label(c, "星云 OS 1.0.2 · 正式版", w.x + dp(20), w.y + w.h - dp(18), 11, 0xFF6C7A90);
+            label(c, "星云 OS 1.0.3 · 正式版", w.x + dp(20), w.y + w.h - dp(18), 11, 0xFF6C7A90);
         }
 
         void drawComputer(Canvas c, Win w) {
@@ -2342,7 +2342,7 @@ public class MainActivity extends Activity {
             }
             if ("下载".equals(explorerPath)) {
                 return new String[][]{{"星云OS-0.13.3-beta-release.apk", "11.6 MB", ""},
-                        {"星云OS-1.0.2-release.apk", "安装包 · 待生成", ""},
+                        {"星云OS-1.0.3-release.apk", "安装包 · 待生成", ""},
                         {"素材", "图标与壁纸", "D:/资料"}};
             }
             if ("图片".equals(explorerPath)) {
@@ -2430,7 +2430,7 @@ public class MainActivity extends Activity {
             txt.setColor(0xFFFFB4A9);
             c.drawText("关闭开发者模式", w.x + dp(32) + (w.w - dp(50)) / 2f + (w.w - dp(50)) / 4f, y + dp(22), txt);
             txt.setTextAlign(Paint.Align.LEFT);
-            label(c, "版本 1.0.2 · 调试构建会保留这些开关状态", w.x + dp(18), w.y + w.h - dp(16), 10, 0xFF6C7A90);
+            label(c, "版本 1.0.3 · 调试构建会保留这些开关状态", w.x + dp(18), w.y + w.h - dp(16), 10, 0xFF6C7A90);
         }
 
         static final String[] SHOP_TABS = {"应用", "主题", "扩展包"};
@@ -2661,7 +2661,7 @@ public class MainActivity extends Activity {
         void drawAbout(Canvas c, Win w) {
             float y0 = w.y + dp(50);
             drawGlyph(c, K_INFO, w.x + dp(20), y0, dp(40));
-            label(c, "星云 OS 1.0.2", w.x + dp(74), y0 + dp(18), 16, 0xFFE6EDF9);
+            label(c, "星云 OS 1.0.3", w.x + dp(74), y0 + dp(18), 16, 0xFFE6EDF9);
             label(c, "Java 原生外壳 · 自绘界面", w.x + dp(74), y0 + dp(38), 10.5f, 0xFF8FA2BC);
             p.setColor(0x265CE1A0);
             rr(c, w.x + w.w - dp(86), y0 + dp(4), dp(70), dp(20), dp(6), p);
@@ -3657,6 +3657,12 @@ public class MainActivity extends Activity {
         // ------------------------------------------------------------ touch
 
         @Override
+        public boolean performClick() {
+            super.performClick();
+            return true;
+        }
+
+        @Override
         public boolean onTouchEvent(MotionEvent e) {
             float x = e.getX(), y = e.getY();
             if (state != ST_DESK) {
@@ -3969,7 +3975,7 @@ public class MainActivity extends Activity {
                         return true;
                     }
                     if (pressed >= 0 && !ctxShown && Math.abs(x - downX) < dp(20) && Math.abs(y - downY) < dp(20)) {
-                        int i = pressed; pressed = -1; openApp(i); invalidate(); return true;
+                        int i = pressed; pressed = -1; performClick(); openApp(i); invalidate(); return true;
                     }
                     if (dragWin >= 0) {
                         Win w = wins.get(dragWin);
@@ -4071,7 +4077,7 @@ public class MainActivity extends Activity {
                 return getContext().getPackageManager()
                         .getPackageInfo(getContext().getPackageName(), 0).versionName;
             } catch (Throwable t) {
-                return "1.0.2";
+                return "1.0.3";
             }
         }
 
