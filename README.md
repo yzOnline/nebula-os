@@ -1,6 +1,6 @@
 # 星云 OS（NebulaOS）
 
-星云 OS 是一个以 Java 自绘为主、C++ 原生层做加速插件的 Android 桌面系统外壳：自绘桌面、窗口管理、登录/账户、浏览器、输入法、四款原生小游戏，以及五档 NebulaCore 引擎。当前版本 **1.0.1 / versionCode 32**。
+星云 OS 是一个以 Java 自绘为主、C++ 原生层做加速插件的 Android 桌面系统外壳：自绘桌面、窗口管理、登录/账户、浏览器、输入法、四款原生小游戏，以及五档 NebulaCore 引擎。当前版本 **1.0.2 / versionCode 33**。
 
 > 本仓库用于保存星云 OS 的源代码、更新日志和历次构建 APK。仓库中的 APK 均为测试/公测构建，正式分发前请自行确认签名和内容。
 
@@ -19,14 +19,14 @@
 - 包名：`com.nebula.nebulaos`
 - minSdk 24 / targetSdk 33 / compileSdk 33
 - ABI：`arm64-v8a`、`armeabi-v7a`
-- 当前 APK：`releases/星云OS-1.0.1-release.apk`、`releases/星云OS-1.0.1-debug.apk`
+- 当前 APK：`releases/星云OS-1.0.2-release.apk`、`releases/星云OS-1.0.2-debug.apk`
 - 签名：V1 + V2 + V3
 - Windows 安装包：`windows/NebulaOS-1.0.0-Setup.exe`（Windows 7 / 10 / 11）
 
 ## 目录
 
 ```text
-source/Java/                当前 1.0.1 Java 工程（可直接导入 Android Studio）
+source/Java/                当前 1.0.2 Java 工程（可直接导入 Android Studio）
 windows/                    Windows 桌面版与 1.0.0 安装包
 source/Java/gradlew         Gradle Wrapper（8.14.3）
 legacy/Python/              早期 Python/tkinter 桌面原型
@@ -35,7 +35,7 @@ archive/java-source/        0.2.0–0.10.0 Java 源码快照（清理签名材�
 archive/hybrid-java-native/ 0.6.0 起接入的 C++ / JNI 原生层
 archive/python-pure/        纯 Python 桌面版 v4.0–v4.4
 archive/python-android/     Python/Kivy + Buildozer 的 0.1.0 Android 工程
-releases/                   0.1 至 1.0.1 的历史 APK
+releases/                   0.1 至 1.0.2 的历史 APK
 releases/docs/              公测说明与更新日志
 releases/SHA256SUMS.txt
 third_party/                参考过的 GitHub 项目与许可证说明
@@ -69,6 +69,7 @@ export NEBULA_KEY_PASSWORD=...
 
 | 版本 | versionCode | 主要内容 |
 | --- | --- | --- |
+| 1.0.2 | 33 | GitHub Releases 新版检测、可取消更新弹窗、6 小时检查缓存 |
 | 1.0.1 | 32 | 关于系统窗口居中/不再点不开、桌面图标按压反馈、V1+V2+V3 重签 |
 | 1.0.0 | 31 | 开发者模式（关于图标三击）、此电脑 → 资源管理器层级、游戏触控/开始界面修复、Windows 桌面版 |
 | 0.13.2-beta | 29 | 引擎中心打开回到顶部、点击日志 |
@@ -91,6 +92,13 @@ export NEBULA_KEY_PASSWORD=...
 - **Java + C++ 混合版**：0.6.0 起接入 JNI；`archive/hybrid-java-native/` 单独保存了 v0.6.0 和 current 的 `Android.mk`、`Application.mk`、`nebula_native.cpp`，完整工程见同版本 `java-source/`。
 
 历史 zip 里的 keystore、`local.properties` 和明文签名密码已在上传前删除或替换，详见 `archive/README.md`。
+
+## 1.0.2 更新检测
+
+- **自动检查**：登录进入桌面 2.6 秒后，在后台访问 `https://github.com/yzOnline/nebula-os/releases/latest`，读取 302 跳转的 tag。
+- **弹窗提示**：仅当远端 tag 高于当前 `versionName` 时显示「发现新版本」，列出当前版本和最新版本。
+- **可取消**：「稍后」或标题栏关闭只取消本次提示；同一版本 24 小时内不再重复弹。点「去 GitHub 更新」跳到 Release 页面，由用户自行下载。
+- **不阻塞**：网络请求在独立线程，失败只写 `NebulaUpdate` 日志，不影响桌面；成功检查后 6 小时内不重复请求。
 
 ## 1.0.1 修复要点
 

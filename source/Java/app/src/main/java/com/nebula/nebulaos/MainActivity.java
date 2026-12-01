@@ -26,6 +26,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -573,7 +575,7 @@ public class MainActivity extends Activity {
 
             p.setColor(mode == 0 ? 0xFF5CE1A0 : 0xFF9FB0C8);
             p.setTextSize(9 * d);
-            c.drawText((mode == 0 ? "启动中 " : "关机中 ") + Math.round(t * 100) + "%  ·  RELEASE 1.0.1",
+            c.drawText((mode == 0 ? "启动中 " : "关机中 ") + Math.round(t * 100) + "%  ·  RELEASE 1.0.2",
                     w / 2f, h - 22 * d, p);
             if (mode == 0) {
                 p.setTextAlign(Paint.Align.RIGHT);
@@ -610,7 +612,7 @@ public class MainActivity extends Activity {
                 K_NOTE = 5, K_PAINT = 6, K_GEAR = 7, K_TRASH = 8, K_CAM = 9, K_WEB = 10, K_MUSIC = 11, K_VIDEO = 12, K_WEATHER = 13, K_GAME = 14, K_INFO = 15, K_DRIVE = 16, K_ACCOUNT = 17;
         static final int W_INFO = 1, W_CALC = 2, W_NOTE = 3, W_MINE = 4, W_PAINT = 5,
                 W_SETTINGS = 6, W_CAM = 7, W_WEB = 8, W_STORE = 9, W_TRASH = 10, W_APPS = 11,
-                W_COMPUTER = 12, W_SHOP = 13, W_TASKS = 14, W_GAME = 15, W_ABOUT = 16, W_MUSICAPP = 17, W_VIDEOAPP = 18, W_WEATHERAPP = 19, W_DRIVE = 20, W_DEV = 21, W_SEARCH = 22, W_ACCOUNT = 23, W_ENGINE = 24, W_EXPLORER = 25, W_DEVMODE = 26;
+                W_COMPUTER = 12, W_SHOP = 13, W_TASKS = 14, W_GAME = 15, W_ABOUT = 16, W_MUSICAPP = 17, W_VIDEOAPP = 18, W_WEATHERAPP = 19, W_DRIVE = 20, W_DEV = 21, W_SEARCH = 22, W_ACCOUNT = 23, W_ENGINE = 24, W_EXPLORER = 25, W_DEVMODE = 26, W_UPDATE = 27;
 
         final List<AppInfo> apps = new ArrayList<>();
         final List<Win> wins = new ArrayList<>();
@@ -632,6 +634,10 @@ public class MainActivity extends Activity {
         int lastTitleTapKind = -1;
         float dragDX, dragDY, downX, downY;
         long pressStart = 0L;
+        boolean updateChecked = false;
+        String updateTag = "";
+        String updateUrl = "https://github.com/yzOnline/nebula-os/releases";
+        String updateNotes = "";
         long downTime;
         EditText noteView;
         EditText searchView;
@@ -1225,7 +1231,7 @@ public class MainActivity extends Activity {
                 c.drawText(tip, cx, by + dp(26), txt);
                 txt.setColor(0xFF5CE1A0);
                 txt.setTextSize(dp(9.5f));
-                c.drawText(Math.round(t * 100) + "%  ·  RELEASE 1.0.1", cx, by + dp(44), txt);
+                c.drawText(Math.round(t * 100) + "%  ·  RELEASE 1.0.2", cx, by + dp(44), txt);
                 txt.setTextAlign(Paint.Align.LEFT);
 
                 if (t >= 1f && el >= 6800) {
@@ -1952,7 +1958,7 @@ public class MainActivity extends Activity {
             // 原生控件（记事本、网页）由控件自身滚动；账户/搜索窗口已加高到一屏内
             if (kind == W_NOTE || kind == W_WEB || kind == W_ACCOUNT || kind == W_SEARCH
                     || kind == W_ENGINE || kind == W_EXPLORER || kind == W_DEVMODE
-                    || kind == W_GAME) return false;
+                    || kind == W_GAME || kind == W_UPDATE) return false;
             return true;
         }
 
@@ -1964,6 +1970,7 @@ public class MainActivity extends Activity {
                 case W_COMPUTER: return dp(50) + dp(18) + 3 * dp(50) + dp(14) + dp(18) + 5 * dp(42) + dp(8);
                 case W_EXPLORER: return dp(430);
                 case W_DEVMODE: return dp(360);
+                case W_UPDATE: return dp(360);
                 case W_TRASH: return dp(52) + Math.max(1, trashApps.size()) * dp(46) + dp(8);
                 case W_DEV: return dp(58) + 78 * dp(22) + dp(8);
                 case W_ABOUT: return dp(500);
@@ -2029,6 +2036,7 @@ public class MainActivity extends Activity {
                 case W_COMPUTER: drawComputer(c, w); break;
                 case W_EXPLORER: drawExplorer(c, w); break;
                 case W_DEVMODE: drawDevMode(c, w); break;
+                case W_UPDATE: drawUpdate(c, w); break;
                 case W_STORE: drawStore(c, w); break;
                 case W_SHOP: drawShop(c, w); break;
                 case W_TASKS: drawTasks(c, w); break;
@@ -2263,7 +2271,7 @@ public class MainActivity extends Activity {
                 c.drawText("打开", w.x + w.w - dp(60), y0 + dp(216), txt);
                 txt.setTextAlign(Paint.Align.LEFT);
             }
-            label(c, "星云 OS 1.0.1 · 正式版", w.x + dp(20), w.y + w.h - dp(18), 11, 0xFF6C7A90);
+            label(c, "星云 OS 1.0.2 · 正式版", w.x + dp(20), w.y + w.h - dp(18), 11, 0xFF6C7A90);
         }
 
         void drawComputer(Canvas c, Win w) {
@@ -2334,7 +2342,7 @@ public class MainActivity extends Activity {
             }
             if ("下载".equals(explorerPath)) {
                 return new String[][]{{"星云OS-0.13.3-beta-release.apk", "11.6 MB", ""},
-                        {"星云OS-1.0.1-release.apk", "安装包 · 待生成", ""},
+                        {"星云OS-1.0.2-release.apk", "安装包 · 待生成", ""},
                         {"素材", "图标与壁纸", "D:/资料"}};
             }
             if ("图片".equals(explorerPath)) {
@@ -2422,7 +2430,7 @@ public class MainActivity extends Activity {
             txt.setColor(0xFFFFB4A9);
             c.drawText("关闭开发者模式", w.x + dp(32) + (w.w - dp(50)) / 2f + (w.w - dp(50)) / 4f, y + dp(22), txt);
             txt.setTextAlign(Paint.Align.LEFT);
-            label(c, "版本 1.0.1 · 调试构建会保留这些开关状态", w.x + dp(18), w.y + w.h - dp(16), 10, 0xFF6C7A90);
+            label(c, "版本 1.0.2 · 调试构建会保留这些开关状态", w.x + dp(18), w.y + w.h - dp(16), 10, 0xFF6C7A90);
         }
 
         static final String[] SHOP_TABS = {"应用", "主题", "扩展包"};
@@ -2653,7 +2661,7 @@ public class MainActivity extends Activity {
         void drawAbout(Canvas c, Win w) {
             float y0 = w.y + dp(50);
             drawGlyph(c, K_INFO, w.x + dp(20), y0, dp(40));
-            label(c, "星云 OS 1.0.1", w.x + dp(74), y0 + dp(18), 16, 0xFFE6EDF9);
+            label(c, "星云 OS 1.0.2", w.x + dp(74), y0 + dp(18), 16, 0xFFE6EDF9);
             label(c, "Java 原生外壳 · 自绘界面", w.x + dp(74), y0 + dp(38), 10.5f, 0xFF8FA2BC);
             p.setColor(0x265CE1A0);
             rr(c, w.x + w.w - dp(86), y0 + dp(4), dp(70), dp(20), dp(6), p);
@@ -4051,10 +4059,134 @@ public class MainActivity extends Activity {
             }
             state = ST_DESK; stateAt = System.currentTimeMillis();
             menuOpen = false; wins.clear();
+            maybeCheckUpdates();
             if (pwView != null) pwView.setText("");
             syncChildren();
             if (deskEntered != null) deskEntered.run();
             invalidate();
+        }
+
+        String appVersionName() {
+            try {
+                return getContext().getPackageManager()
+                        .getPackageInfo(getContext().getPackageName(), 0).versionName;
+            } catch (Throwable t) {
+                return "1.0.2";
+            }
+        }
+
+        void maybeCheckUpdates() {
+            if (updateChecked) return;
+            updateChecked = true;
+            long last = prefs.getLong("update_check_at", 0L);
+            if (System.currentTimeMillis() - last < 6L * 60 * 60 * 1000) return;
+            postDelayed(this::checkForUpdates, 2600);
+        }
+
+        void checkForUpdates() {
+            new Thread(() -> {
+                HttpURLConnection conn = null;
+                try {
+                    // 用 Releases 的 302 跳转直接拿 tag，避免 GitHub API 的匿名限流（60 次/小时）。
+                    URL url = new URL("https://github.com/yzOnline/nebula-os/releases/latest");
+                    conn = (HttpURLConnection) url.openConnection();
+                    conn.setInstanceFollowRedirects(true);
+                    conn.setConnectTimeout(8000);
+                    conn.setReadTimeout(8000);
+                    conn.setRequestProperty("User-Agent", "NebulaOS-Android/" + appVersionName());
+                    int code = conn.getResponseCode();
+                    if (code < 200 || code >= 400) return;
+                    final String finalUrl = conn.getURL().toString();
+                    int k = finalUrl.indexOf("/tag/");
+                    if (k < 0) return;
+                    String tag = finalUrl.substring(k + 5);
+                    int q = tag.indexOf('?');
+                    if (q >= 0) tag = tag.substring(0, q);
+                    int h = tag.indexOf('#');
+                    if (h >= 0) tag = tag.substring(0, h);
+                    final String page = finalUrl;
+                    prefs.edit().putLong("update_check_at", System.currentTimeMillis()).apply();
+                    if (!isNewerVersion(tag, appVersionName())) return;
+                    final String foundTag = tag;
+                    post(() -> {
+                        String ignored = prefs.getString("ignored_update", "");
+                        long ignoredAt = prefs.getLong("ignored_update_at", 0L);
+                        if (foundTag.equals(ignored) && System.currentTimeMillis() - ignoredAt < 24L * 60 * 60 * 1000) return;
+                        updateTag = foundTag;
+                        updateUrl = page;
+                        updateNotes = "点击前往 GitHub Releases 查看完整更新说明。";
+                        newWin(W_UPDATE, "发现新版本", dp(470), dp(360));
+                        invalidate();
+                    });
+                } catch (Throwable t) {
+                    Log.d("NebulaUpdate", "check failed: " + t);
+                } finally {
+                    if (conn != null) conn.disconnect();
+                }
+            }, "nebula-update-check").start();
+        }
+
+        boolean isNewerVersion(String remote, String local) {
+            String a = remote == null ? "" : remote.replaceAll("^[vV]", "").replaceAll("[^0-9.]", "");
+            String b = local == null ? "" : local.replaceAll("^[vV]", "").replaceAll("[^0-9.]", "");
+            String[] av = a.split("\\.");
+            String[] bv = b.split("\\.");
+            int n = Math.max(av.length, bv.length);
+            for (int i = 0; i < n; i++) {
+                int x = i < av.length && !av[i].isEmpty() ? Integer.parseInt(av[i]) : 0;
+                int y = i < bv.length && !bv[i].isEmpty() ? Integer.parseInt(bv[i]) : 0;
+                if (x != y) return x > y;
+            }
+            return false;
+        }
+
+        void ignoreUpdateVersion() {
+            if (updateTag == null || updateTag.isEmpty()) return;
+            prefs.edit().putString("ignored_update", updateTag)
+                    .putLong("ignored_update_at", System.currentTimeMillis()).apply();
+        }
+
+        void openUpdateUrl() {
+            try {
+                Intent it = new Intent(Intent.ACTION_VIEW, Uri.parse(updateUrl));
+                it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                getContext().startActivity(it);
+            } catch (Throwable t) {
+                toast("打不开浏览器，请手动访问 GitHub Releases");
+            }
+        }
+
+        void drawUpdate(Canvas c, Win w) {
+            float y0 = w.y + dp(52);
+            txt.setColor(0xFF7FD3FF);
+            txt.setTextSize(dp(16));
+            txt.setTextAlign(Paint.Align.LEFT);
+            c.drawText("发现新版本", w.x + dp(20), y0 + dp(8), txt);
+            label(c, "当前 " + appVersionName() + "  →  " + updateTag,
+                    w.x + dp(20), y0 + dp(32), 11, 0xFF8FA2BC);
+            p.setColor(0x14FFFFFF);
+            rr(c, w.x + dp(16), y0 + dp(46), w.w - dp(32), dp(150), dp(10), p);
+            label(c, "更新说明", w.x + dp(28), y0 + dp(70), 10.5f, 0xFF7FD3FF);
+            String body = updateNotes == null ? "" : updateNotes.replace("\r", "").trim();
+            if (body.isEmpty()) body = "包含新功能与问题修复。";
+            int start = 0, lineCount = 0;
+            while (start < body.length() && lineCount < 4) {
+                int end = Math.min(body.length(), start + 34);
+                String line = body.substring(start, end);
+                label(c, line, w.x + dp(28), y0 + dp(90) + lineCount * dp(18), 9.8f, 0xFFB7C7E8);
+                start = end;
+                lineCount++;
+            }
+            float by = w.y + w.h - dp(58);
+            p.setColor(0x1FFFFFFF);
+            rr(c, w.x + dp(16), by, (w.w - dp(40)) / 2f, dp(40), dp(9), p);
+            txt.setColor(0xFF9FB0C8); txt.setTextSize(dp(12)); txt.setTextAlign(Paint.Align.CENTER);
+            c.drawText("稍后", w.x + dp(16) + (w.w - dp(40)) / 4f, by + dp(25), txt);
+            p.setColor(0x3D6FA8FF);
+            rr(c, w.x + dp(24) + (w.w - dp(40)) / 2f, by, (w.w - dp(40)) / 2f, dp(40), dp(9), p);
+            txt.setColor(0xFFDCE9FF);
+            c.drawText("去 GitHub 更新", w.x + dp(24) + (w.w - dp(40)) / 2f + (w.w - dp(40)) / 4f, by + dp(25), txt);
+            txt.setTextAlign(Paint.Align.LEFT);
         }
 
         void handleCardTouch(float x, float y) {
@@ -4627,6 +4759,21 @@ public class MainActivity extends Activity {
                         }
                         break;
                     }
+                case W_UPDATE: {
+                        float by = w.y + w.h - dp(58);
+                        if (y >= by && y <= by + dp(40)) {
+                            if (x < w.x + w.w / 2f) {
+                                closeWinKind(W_UPDATE);
+                                ignoreUpdateVersion();
+                                toast("已取消更新");
+                            } else {
+                                openUpdateUrl();
+                                toast("已打开 GitHub Releases");
+                            }
+                            invalidate();
+                        }
+                        break;
+                    }
                 case W_CAM: {
                     if (y >= w.y + w.h - dp(50) && cameraLauncher != null) cameraLauncher.run();
                     break;
@@ -4731,7 +4878,7 @@ public class MainActivity extends Activity {
             // 防止窗口初始 x 超出屏幕右侧；小屏上“关于系统”只露出左半边的根因就在这里。
             int xx = (int) Math.min(dp(120), Math.max(dp(8), W - ww - dp(8)));
             int yy = (int) Math.min(dp(56), Math.max(dp(8), taskY - hh - dp(8)));
-            if (kind == W_ABOUT) {
+            if (kind == W_ABOUT || kind == W_UPDATE) {
                 xx = (int) Math.max(dp(8), (W - ww) / 2f);
                 yy = (int) Math.max(dp(8), (taskY - hh) / 2f);
             }
@@ -4749,6 +4896,7 @@ public class MainActivity extends Activity {
 
         void closeWin(int i) {
             Win w = wins.remove(i);
+            if (w.kind == W_UPDATE) ignoreUpdateVersion();
             if (w.kind == W_NOTE && noteView != null) noteText = noteView.getText().toString();
             if (w.kind == W_GAME) { gameLoopToken++; gameLoop = false; }
             syncChildren();
