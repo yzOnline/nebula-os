@@ -573,7 +573,7 @@ public class MainActivity extends Activity {
 
             p.setColor(mode == 0 ? 0xFF5CE1A0 : 0xFF9FB0C8);
             p.setTextSize(9 * d);
-            c.drawText((mode == 0 ? "启动中 " : "关机中 ") + Math.round(t * 100) + "%  ·  RELEASE 1.0.0",
+            c.drawText((mode == 0 ? "启动中 " : "关机中 ") + Math.round(t * 100) + "%  ·  RELEASE 1.0.1",
                     w / 2f, h - 22 * d, p);
             if (mode == 0) {
                 p.setTextAlign(Paint.Align.RIGHT);
@@ -631,6 +631,7 @@ public class MainActivity extends Activity {
         long lastTitleTapAt = 0;
         int lastTitleTapKind = -1;
         float dragDX, dragDY, downX, downY;
+        long pressStart = 0L;
         long downTime;
         EditText noteView;
         EditText searchView;
@@ -1224,7 +1225,7 @@ public class MainActivity extends Activity {
                 c.drawText(tip, cx, by + dp(26), txt);
                 txt.setColor(0xFF5CE1A0);
                 txt.setTextSize(dp(9.5f));
-                c.drawText(Math.round(t * 100) + "%  ·  RELEASE 1.0.0", cx, by + dp(44), txt);
+                c.drawText(Math.round(t * 100) + "%  ·  RELEASE 1.0.1", cx, by + dp(44), txt);
                 txt.setTextAlign(Paint.Align.LEFT);
 
                 if (t >= 1f && el >= 6800) {
@@ -1433,29 +1434,46 @@ public class MainActivity extends Activity {
             for (int i = 0; i < apps.size(); i++) {
                 float x = iconPos[i][0], y = iconPos[i][1];
                 boolean sel = pressed == i;
+                float pressT = 0f;
+                if (sel) {
+                    pressT = Math.min(1f, (System.currentTimeMillis() - pressStart) / 110f);
+                }
+                float scale = 1f - 0.10f * pressT;
+                float cx = x + iconTile / 2f, cy = y + iconTile / 2f;
+                if (sel) {
+                    p.setStyle(Paint.Style.FILL);
+                    p.setColor(0x22000000);
+                    c.drawCircle(cx, cy + dp(3), iconTile * 0.56f, p);
+                    p.setColor(0x665CE1A0);
+                    c.drawCircle(cx, cy, iconTile * 0.60f, p);
+                }
+                c.save();
+                c.scale(scale, scale, cx, cy);
                 p.setStyle(Paint.Style.FILL);
                 if (iconArtFor(i) != null) {
-                    p.setColor(sel ? 0x33000000 : 0x22000000);
+                    p.setColor(sel ? 0x55000000 : 0x22000000);
                     rr(c, x, y, iconTile, iconTile, dp(10), p);
                 } else {
-                    p.setColor(sel ? 0x66FFFFFF : 0x24FFFFFF);
+                    p.setColor(sel ? 0x99FFFFFF : 0x24FFFFFF);
                     rr(c, x, y, iconTile, iconTile, dp(10), p);
                 }
                 drawIconArt(c, i, x, y, iconTile);
                 p.setStyle(Paint.Style.STROKE);
-                p.setStrokeWidth(dp(1));
-                p.setColor(0x44FFFFFF);
+                p.setStrokeWidth(sel ? dp(2) : dp(1));
+                p.setColor(sel ? 0xFF7FD3FF : 0x44FFFFFF);
                 rr(c, x, y, iconTile, iconTile, dp(10), p);
                 p.setStyle(Paint.Style.FILL);
                 drawGlyph(c, apps.get(i).kind, x, y, iconTile);
+                c.restore();
                 if (showLabels) {
-                    txt.setColor(0xFFF2F6FC);
+                    txt.setColor(sel ? 0xFF7FD3FF : 0xFFF2F6FC);
                     txt.setTextSize(dp(12.5f));
                     txt.setTextAlign(Paint.Align.CENTER);
                     txt.setShadowLayer(dp(3), 0, dp(1), 0xCC000000);
-                    c.drawText(apps.get(i).name, x + iconTile / 2f, y + iconTile + dp(17), txt);
+                    c.drawText(apps.get(i).name, cx, y + iconTile + dp(17) + (sel ? dp(1) : 0), txt);
                     txt.clearShadowLayer();
                 }
+                if (sel && pressT < 1f) postInvalidateOnAnimation();
             }
         }
 
@@ -2245,7 +2263,7 @@ public class MainActivity extends Activity {
                 c.drawText("打开", w.x + w.w - dp(60), y0 + dp(216), txt);
                 txt.setTextAlign(Paint.Align.LEFT);
             }
-            label(c, "星云 OS 1.0.0 · 正式版", w.x + dp(20), w.y + w.h - dp(18), 11, 0xFF6C7A90);
+            label(c, "星云 OS 1.0.1 · 正式版", w.x + dp(20), w.y + w.h - dp(18), 11, 0xFF6C7A90);
         }
 
         void drawComputer(Canvas c, Win w) {
@@ -2316,7 +2334,7 @@ public class MainActivity extends Activity {
             }
             if ("下载".equals(explorerPath)) {
                 return new String[][]{{"星云OS-0.13.3-beta-release.apk", "11.6 MB", ""},
-                        {"星云OS-1.0.0-release.apk", "安装包 · 待生成", ""},
+                        {"星云OS-1.0.1-release.apk", "安装包 · 待生成", ""},
                         {"素材", "图标与壁纸", "D:/资料"}};
             }
             if ("图片".equals(explorerPath)) {
@@ -2404,7 +2422,7 @@ public class MainActivity extends Activity {
             txt.setColor(0xFFFFB4A9);
             c.drawText("关闭开发者模式", w.x + dp(32) + (w.w - dp(50)) / 2f + (w.w - dp(50)) / 4f, y + dp(22), txt);
             txt.setTextAlign(Paint.Align.LEFT);
-            label(c, "版本 1.0.0 · 调试构建会保留这些开关状态", w.x + dp(18), w.y + w.h - dp(16), 10, 0xFF6C7A90);
+            label(c, "版本 1.0.1 · 调试构建会保留这些开关状态", w.x + dp(18), w.y + w.h - dp(16), 10, 0xFF6C7A90);
         }
 
         static final String[] SHOP_TABS = {"应用", "主题", "扩展包"};
@@ -2635,7 +2653,7 @@ public class MainActivity extends Activity {
         void drawAbout(Canvas c, Win w) {
             float y0 = w.y + dp(50);
             drawGlyph(c, K_INFO, w.x + dp(20), y0, dp(40));
-            label(c, "星云 OS 1.0.0", w.x + dp(74), y0 + dp(18), 16, 0xFFE6EDF9);
+            label(c, "星云 OS 1.0.1", w.x + dp(74), y0 + dp(18), 16, 0xFFE6EDF9);
             label(c, "Java 原生外壳 · 自绘界面", w.x + dp(74), y0 + dp(38), 10.5f, 0xFF8FA2BC);
             p.setColor(0x265CE1A0);
             rr(c, w.x + w.w - dp(86), y0 + dp(4), dp(70), dp(20), dp(6), p);
@@ -3759,6 +3777,7 @@ public class MainActivity extends Activity {
                         if (x >= iconPos[i][0] && x <= iconPos[i][0] + iconTile &&
                             y >= iconPos[i][1] && y <= iconPos[i][1] + iconTile + iconLabelH) {
                             pressed = i;
+                            pressStart = System.currentTimeMillis();
                             scheduleLong(x, y, i);
                             invalidate();
                             return true;
@@ -4707,10 +4726,17 @@ public class MainActivity extends Activity {
             for (Win e : wins) {
                 if (e.kind == kind) { wins.remove(e); e.minimized = false; wins.add(e); syncChildren(); return; }
             }
-            int ww = (int) Math.min(w, W - dp(40));
+            int ww = (int) Math.min(w, W - dp(24));
             int hh = (int) Math.min(h, taskY - dp(30));
+            // 防止窗口初始 x 超出屏幕右侧；小屏上“关于系统”只露出左半边的根因就在这里。
+            int xx = (int) Math.min(dp(120), Math.max(dp(8), W - ww - dp(8)));
+            int yy = (int) Math.min(dp(56), Math.max(dp(8), taskY - hh - dp(8)));
+            if (kind == W_ABOUT) {
+                xx = (int) Math.max(dp(8), (W - ww) / 2f);
+                yy = (int) Math.max(dp(8), (taskY - hh) / 2f);
+            }
             scroll.remove(kind);
-            wins.add(new Win((int) dp(120), (int) dp(56), ww, hh, kind, title));
+            wins.add(new Win(xx, yy, ww, hh, kind, title));
             if (kind == W_NOTE && noteView != null) noteView.setText(noteText);
             syncChildren();
         }
