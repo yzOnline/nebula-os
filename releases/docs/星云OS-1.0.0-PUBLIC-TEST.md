@@ -29,7 +29,7 @@
 | 大小 | 约 13 MB |
 | 系统 | Windows 7 SP1 / 10 / 11（32 位安装包，32/64 位系统可用） |
 | 安装位置 | `%LOCALAPPDATA%\NebulaOS`，不需要管理员权限 |
-| SHA-256 | `15022782c8aa7b5d0ac0000e4a62347cea28b8acd339d2f8273877f333359857` |
+| SHA-256 | `14299c0be8ff499045f5e19982f45301a6c8ca41a5085ffd720512394c4e4e59` |
 
 Windows 7 需要通用 C 运行库（KB2999226）；Windows 10/11 自带。
 
