@@ -573,7 +573,7 @@ public class MainActivity extends Activity {
 
             p.setColor(mode == 0 ? 0xFF5CE1A0 : 0xFF9FB0C8);
             p.setTextSize(9 * d);
-            c.drawText((mode == 0 ? "启动中 " : "关机中 ") + Math.round(t * 100) + "%  ·  PUBLIC BETA 0.13.1",
+            c.drawText((mode == 0 ? "启动中 " : "关机中 ") + Math.round(t * 100) + "%  ·  RELEASE 1.0.0",
                     w / 2f, h - 22 * d, p);
             if (mode == 0) {
                 p.setTextAlign(Paint.Align.RIGHT);
@@ -610,7 +610,7 @@ public class MainActivity extends Activity {
                 K_NOTE = 5, K_PAINT = 6, K_GEAR = 7, K_TRASH = 8, K_CAM = 9, K_WEB = 10, K_MUSIC = 11, K_VIDEO = 12, K_WEATHER = 13, K_GAME = 14, K_INFO = 15, K_DRIVE = 16, K_ACCOUNT = 17;
         static final int W_INFO = 1, W_CALC = 2, W_NOTE = 3, W_MINE = 4, W_PAINT = 5,
                 W_SETTINGS = 6, W_CAM = 7, W_WEB = 8, W_STORE = 9, W_TRASH = 10, W_APPS = 11,
-                W_COMPUTER = 12, W_SHOP = 13, W_TASKS = 14, W_GAME = 15, W_ABOUT = 16, W_MUSICAPP = 17, W_VIDEOAPP = 18, W_WEATHERAPP = 19, W_DRIVE = 20, W_DEV = 21, W_SEARCH = 22, W_ACCOUNT = 23, W_ENGINE = 24;
+                W_COMPUTER = 12, W_SHOP = 13, W_TASKS = 14, W_GAME = 15, W_ABOUT = 16, W_MUSICAPP = 17, W_VIDEOAPP = 18, W_WEATHERAPP = 19, W_DRIVE = 20, W_DEV = 21, W_SEARCH = 22, W_ACCOUNT = 23, W_ENGINE = 24, W_EXPLORER = 25, W_DEVMODE = 26;
 
         final List<AppInfo> apps = new ArrayList<>();
         final List<Win> wins = new ArrayList<>();
@@ -696,6 +696,11 @@ public class MainActivity extends Activity {
         }
 
         boolean showLabels = true, dimWall = true;
+        boolean developerMode = false, devShowBounds = false, devTouch = false;
+        int devTapCount = 0;
+        long devTapAt = 0;
+        float lastTouchX = -1, lastTouchY = -1;
+        String explorerPath = "此电脑";
         int engineIndex = 0;
         String nativeText = "原生核心未加载";
         boolean nativeOk = false;
@@ -786,6 +791,9 @@ public class MainActivity extends Activity {
             avatarIndex = prefs.getInt("avatar", 0);
             themeIndex = Math.max(0, Math.min(3, prefs.getInt("theme", 0)));
             engineIndex = Math.max(0, Math.min(4, prefs.getInt("engine", 0)));
+            developerMode = prefs.getBoolean("developer_mode", false);
+            devShowBounds = prefs.getBoolean("dev_show_bounds", false);
+            devTouch = prefs.getBoolean("dev_touch", false);
             for (int gi = 0; gi < gameBest.length; gi++) gameBest[gi] = prefs.getInt("best_" + gi, 0);
             try {
                 java.io.File af = new java.io.File(c.getFilesDir(), "avatar.png");
@@ -1080,6 +1088,7 @@ public class MainActivity extends Activity {
             if (menuOpen && !hasMaximized()) drawStartMenu(c);
             if (!hasMaximized()) drawTaskbar(c);
             drawWindows(c);
+            if (developerMode) drawDebugOverlay(c);
             if (snapHint > 0) drawSnapHint(c);
             if (qsOpen && !hasMaximized()) drawQuickPanel(c);
             if (dragIconIdx >= 0 && dragIconIdx < apps.size() && iconDrag) {
@@ -1104,6 +1113,42 @@ public class MainActivity extends Activity {
             if (gvw != null && !gvw.minimized) postInvalidateDelayed(16);
             if (musicPlaying && lastWin(W_MUSICAPP) != null) postInvalidateDelayed(200);
             if (videoPlaying && lastWin(W_VIDEOAPP) != null) postInvalidateDelayed(200);
+        }
+
+        void drawDebugOverlay(Canvas c) {
+            if (devShowBounds) {
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(dp(1));
+                p.setColor(0x99FF5252);
+                c.drawRect(dp(2), dp(2), W - dp(2), H - dp(2), p);
+                p.setColor(0x8834D399);
+                c.drawRect(0, 0, W, taskY - dp(54), p);
+                for (Win win : wins) {
+                    p.setColor(win.kind == W_EXPLORER ? 0xCC66D9FF : 0x99FFB020);
+                    c.drawRect(win.x, win.y, win.x + win.w, win.y + win.h, p);
+                    p.setColor(0xFFB388FF);
+                    c.drawRect(win.x + dp(12), win.y + dp(40), win.x + win.w - dp(12), win.y + win.h - dp(12), p);
+                }
+                p.setStyle(Paint.Style.FILL);
+            }
+            if (devTouch && lastTouchX >= 0) {
+                p.setColor(0x99FF5252);
+                p.setStrokeWidth(dp(1.5f));
+                c.drawLine(lastTouchX - dp(14), lastTouchY, lastTouchX + dp(14), lastTouchY, p);
+                c.drawLine(lastTouchX, lastTouchY - dp(14), lastTouchX, lastTouchY + dp(14), p);
+                p.setStyle(Paint.Style.STROKE);
+                c.drawCircle(lastTouchX, lastTouchY, dp(10), p);
+                p.setStyle(Paint.Style.FILL);
+                String coord = String.format(java.util.Locale.US, "x=%.0f y=%.0f  (%.0f, %.0f dp)", lastTouchX, lastTouchY,
+                        lastTouchX / density, lastTouchY / density);
+                float tw = txt.measureText(coord);
+                p.setColor(0xCC0B1220);
+                rr(c, Math.min(W - tw - dp(30), lastTouchX + dp(18)), Math.max(dp(40), lastTouchY - dp(44)), tw + dp(20), dp(28), dp(7), p);
+                txt.setColor(0xFFFFD166);
+                txt.setTextSize(dp(11));
+                txt.setTextAlign(Paint.Align.LEFT);
+                c.drawText(coord, Math.min(W - tw - dp(20), lastTouchX + dp(28)), Math.max(dp(60), lastTouchY - dp(25)), txt);
+            }
         }
 
         void rr(Canvas c, float x, float y, float w, float h, float rad, Paint paint) {
@@ -1179,7 +1224,7 @@ public class MainActivity extends Activity {
                 c.drawText(tip, cx, by + dp(26), txt);
                 txt.setColor(0xFF5CE1A0);
                 txt.setTextSize(dp(9.5f));
-                c.drawText(Math.round(t * 100) + "%  ·  PUBLIC BETA 0.13.1", cx, by + dp(44), txt);
+                c.drawText(Math.round(t * 100) + "%  ·  RELEASE 1.0.0", cx, by + dp(44), txt);
                 txt.setTextAlign(Paint.Align.LEFT);
 
                 if (t >= 1f && el >= 6800) {
@@ -1887,7 +1932,9 @@ public class MainActivity extends Activity {
 
         boolean scrollable(int kind) {
             // 原生控件（记事本、网页）由控件自身滚动；账户/搜索窗口已加高到一屏内
-            if (kind == W_NOTE || kind == W_WEB || kind == W_ACCOUNT || kind == W_SEARCH || kind == W_ENGINE) return false;
+            if (kind == W_NOTE || kind == W_WEB || kind == W_ACCOUNT || kind == W_SEARCH
+                    || kind == W_ENGINE || kind == W_EXPLORER || kind == W_DEVMODE
+                    || kind == W_GAME) return false;
             return true;
         }
 
@@ -1896,7 +1943,9 @@ public class MainActivity extends Activity {
                 case W_APPS: return dp(54) + Math.min(apps.size(), 15) / 3f * dp(86) + dp(8);
                 case W_STORE: return dp(56) + SHOP_APPS.length * dp(66) + dp(8);
                 case W_SHOP: return dp(86) + (storeTab == 0 ? SHOP_THEMES.length : SHOP_PACKS.length) * dp(66) + dp(8);
-                case W_COMPUTER: return dp(58) + 4 * dp(54) + dp(8);
+                case W_COMPUTER: return dp(50) + dp(18) + 3 * dp(50) + dp(14) + dp(18) + 5 * dp(42) + dp(8);
+                case W_EXPLORER: return dp(430);
+                case W_DEVMODE: return dp(360);
                 case W_TRASH: return dp(52) + Math.max(1, trashApps.size()) * dp(46) + dp(8);
                 case W_DEV: return dp(58) + 78 * dp(22) + dp(8);
                 case W_ABOUT: return dp(500);
@@ -1905,7 +1954,7 @@ public class MainActivity extends Activity {
                 case W_MUSICAPP: return dp(174) + TRACKS.length * dp(54) + dp(8);
                 case W_VIDEOAPP: return dp(196) + dp(112) + dp(8);
                 case W_DRIVE: return dp(84) + DRIVE_FILES.length * dp(58) + dp(8);
-                case W_SETTINGS: return dp(220);
+                case W_SETTINGS: return dp(310);
                 case W_ENGINE: return dp(78) + 4 * dp(70) + dp(64) + dp(6);
                 default: return w.h;
             }
@@ -1960,6 +2009,8 @@ public class MainActivity extends Activity {
                 case W_SETTINGS: drawSettings(c, w); break;
                 case W_ENGINE: drawEnginePanel(c, w); break;
                 case W_COMPUTER: drawComputer(c, w); break;
+                case W_EXPLORER: drawExplorer(c, w); break;
+                case W_DEVMODE: drawDevMode(c, w); break;
                 case W_STORE: drawStore(c, w); break;
                 case W_SHOP: drawShop(c, w); break;
                 case W_TASKS: drawTasks(c, w); break;
@@ -2155,51 +2206,205 @@ public class MainActivity extends Activity {
         }
 
         void drawSettings(Canvas c, Win w) {
-            float y = w.y + dp(64);
-            label(c, "显示图标名称", w.x + dp(20), y + dp(16), 13, 0xFFDDE8F8);
+            float y0 = w.y + dp(64);
+            label(c, "显示图标名称", w.x + dp(20), y0 + dp(16), 13, 0xFFDDE8F8);
             p.setColor(showLabels ? 0x664A8DFF : 0x22FFFFFF);
-            rr(c, w.x + w.w - dp(70), y + dp(2), dp(46), dp(22), dp(11), p);
+            rr(c, w.x + w.w - dp(70), y0 + dp(2), dp(46), dp(22), dp(11), p);
             p.setColor(0xFFFFFFFF);
-            c.drawCircle(w.x + w.w - dp(70) + (showLabels ? dp(35) : dp(11)), y + dp(13), dp(8), p);
-            y += dp(46);
-            label(c, "壁纸暗化（提升可读性）", w.x + dp(20), y + dp(16), 13, 0xFFDDE8F8);
+            c.drawCircle(w.x + w.w - dp(70) + (showLabels ? dp(35) : dp(11)), y0 + dp(13), dp(8), p);
+
+            label(c, "壁纸暗化（提升可读性）", w.x + dp(20), y0 + dp(62), 13, 0xFFDDE8F8);
             p.setColor(dimWall ? 0x664A8DFF : 0x22FFFFFF);
-            rr(c, w.x + w.w - dp(70), y + dp(2), dp(46), dp(22), dp(11), p);
+            rr(c, w.x + w.w - dp(70), y0 + dp(48), dp(46), dp(22), dp(11), p);
             p.setColor(0xFFFFFFFF);
-            c.drawCircle(w.x + w.w - dp(70) + (dimWall ? dp(35) : dp(11)), y + dp(13), dp(8), p);
-            y += dp(46);
-            label(c, "系统引擎", w.x + dp(20), y + dp(16), 13, 0xFFDDE8F8);
-            label(c, ENGINE_NAMES[engineIndex], w.x + dp(20), y + dp(34), 10.5f, 0xFF8FC7FF);
+            c.drawCircle(w.x + w.w - dp(70) + (dimWall ? dp(35) : dp(11)), y0 + dp(59), dp(8), p);
+
+            label(c, "系统引擎", w.x + dp(20), y0 + dp(108), 13, 0xFFDDE8F8);
+            label(c, ENGINE_NAMES[engineIndex], w.x + dp(20), y0 + dp(126), 10.5f, 0xFF8FC7FF);
             p.setColor(0x3D6FA8FF);
-            rr(c, w.x + w.w - dp(84), y + dp(6), dp(62), dp(26), dp(7), p);
+            rr(c, w.x + w.w - dp(84), y0 + dp(98), dp(62), dp(26), dp(7), p);
             txt.setColor(0xFFDCE9FF); txt.setTextSize(dp(11)); txt.setTextAlign(Paint.Align.CENTER);
-            c.drawText("切换", w.x + w.w - dp(53), y + dp(23), txt); txt.setTextAlign(Paint.Align.LEFT);
+            c.drawText("切换", w.x + w.w - dp(53), y0 + dp(115), txt); txt.setTextAlign(Paint.Align.LEFT);
+
             if (systemExt) {
-                y += dp(46);
-                label(c, "系统扩展 · 任务管理器", w.x + dp(20), y + dp(16), 13, 0xFFDDE8F8);
+                label(c, "系统扩展 · 任务管理器", w.x + dp(20), y0 + dp(154), 13, 0xFFDDE8F8);
                 p.setColor(0x3D6FA8FF);
-                rr(c, w.x + w.w - dp(96), y + dp(2), dp(72), dp(24), dp(7), p);
+                rr(c, w.x + w.w - dp(96), y0 + dp(140), dp(72), dp(24), dp(7), p);
                 txt.setColor(0xFFDCE9FF); txt.setTextSize(dp(11));
                 txt.setTextAlign(Paint.Align.CENTER);
-                c.drawText("打开", w.x + w.w - dp(60), y + dp(18), txt);
+                c.drawText("打开", w.x + w.w - dp(60), y0 + dp(156), txt);
                 txt.setTextAlign(Paint.Align.LEFT);
             }
-            label(c, "星云 OS 0.13.1 · 公测版", w.x + dp(20), w.y + w.h - dp(18), 11, 0xFF6C7A90);
+            if (developerMode) {
+                label(c, "开发者选项", w.x + dp(20), y0 + dp(204), 13, 0xFFFFD166);
+                label(c, "布局边界 · 触摸坐标 · 原生基准", w.x + dp(20), y0 + dp(222), 10.5f, 0xFF8FA2BC);
+                p.setColor(0x3D6FA8FF);
+                rr(c, w.x + w.w - dp(96), y0 + dp(198), dp(72), dp(26), dp(7), p);
+                txt.setColor(0xFFDCE9FF); txt.setTextSize(dp(11));
+                txt.setTextAlign(Paint.Align.CENTER);
+                c.drawText("打开", w.x + w.w - dp(60), y0 + dp(216), txt);
+                txt.setTextAlign(Paint.Align.LEFT);
+            }
+            label(c, "星云 OS 1.0.0 · 正式版", w.x + dp(20), w.y + w.h - dp(18), 11, 0xFF6C7A90);
         }
 
         void drawComputer(Canvas c, Win w) {
-            String[][] rows = {{"本地磁盘 C:", "系统 · 24.6 GB 可用"}, {"本地磁盘 D:", "资料 · 108 GB 可用"},
-                    {"Nebula 云盘", "已同步 1,204 个文件"}, {"网络位置", "未连接"}};
-            float y = w.y + dp(58);
+            float y = w.y + dp(50);
+            label(c, "设备与驱动器", w.x + dp(18), y + dp(12), 10.5f, 0xFF8FA2BC);
+            y += dp(18);
+            String[][] devices = {
+                    {"本地磁盘 C:", "系统盘 · 24.6 GB 可用", "C:"},
+                    {"本地磁盘 D:", "资料盘 · 108 GB 可用", "D:"},
+                    {"Nebula 云盘", "已同步 1,204 个文件", "云盘"}};
+            for (String[] row : devices) {
+                p.setColor(0x14FFFFFF);
+                rr(c, w.x + dp(14), y, w.w - dp(28), dp(44), dp(8), p);
+                drawGlyph(c, K_DRIVE, w.x + dp(24), y + dp(8), dp(28));
+                label(c, row[0], w.x + dp(62), y + dp(18), 13, 0xFFE6EDF9);
+                label(c, row[1], w.x + dp(62), y + dp(34), 10.5f, 0xFF8FA2BC);
+                label(c, "›", w.x + w.w - dp(28), y + dp(26), 15, 0xFF8FA2BC);
+                y += dp(50);
+            }
+            y += dp(14);
+            label(c, "常用位置", w.x + dp(18), y + dp(12), 10.5f, 0xFF8FA2BC);
+            y += dp(18);
+            String[][] places = {
+                    {"桌面", "快捷方式与项目", "桌面"},
+                    {"文档", "说明、日志与旧版本", "文档"},
+                    {"下载", "安装包与素材", "下载"},
+                    {"图片", "壁纸与截图", "图片"},
+                    {"资源管理器", "浏览电脑中的文件和文件夹", "此电脑"}};
+            for (String[] row : places) {
+                p.setColor(0x14FFFFFF);
+                rr(c, w.x + dp(14), y, w.w - dp(28), dp(38), dp(8), p);
+                drawGlyph(c, K_GRID, w.x + dp(24), y + dp(7), dp(24));
+                label(c, row[0], w.x + dp(58), y + dp(16), 12.5f, 0xFFE6EDF9);
+                label(c, row[1], w.x + dp(150), y + dp(16), 10.2f, 0xFF8FA2BC);
+                label(c, "›", w.x + w.w - dp(28), y + dp(22), 15, 0xFF8FA2BC);
+                y += dp(42);
+            }
+        }
+
+        String[][] explorerRows() {
+            if ("此电脑".equals(explorerPath)) {
+                return new String[][]{{"本地磁盘 C:", "系统盘 · 24.6 GB 可用", "C:"},
+                        {"本地磁盘 D:", "资料盘 · 108 GB 可用", "D:"},
+                        {"Nebula 云盘", "已同步 1,204 个文件", "云盘"},
+                        {"网络位置", "未连接", ""}};
+            }
+            if ("C:".equals(explorerPath)) {
+                return new String[][]{{"Windows", "系统文件 · 只读", "C:/Windows"},
+                        {"Program Files", "已安装应用", "C:/Program Files"},
+                        {"Users", "用户目录", "C:/Users"},
+                        {"星云 OS", "系统源码与资源", "C:/星云OS"},
+                        {"readme.txt", "系统说明 · 2 KB", ""}};
+            }
+            if ("D:".equals(explorerPath)) {
+                return new String[][]{{"资料", "文档与素材", "D:/资料"},
+                        {"项目", "星云 OS 工程", "D:/项目"},
+                        {"备份", "历史版本与 APK", "D:/备份"}};
+            }
+            if ("桌面".equals(explorerPath)) {
+                return new String[][]{{"项目", "星云 OS 工程", "D:/项目"},
+                        {"星云壁纸.jpg", "3840 × 2160 · 3.8 MB", ""},
+                        {"说明.txt", "桌面说明 · 1 KB", ""}};
+            }
+            if ("文档".equals(explorerPath)) {
+                return new String[][]{{"公测说明.md", "版本说明 · 9 KB", ""},
+                        {"更新日志.md", "版本记录 · 19 KB", ""},
+                        {"旧版本", "0.1–0.13.3 历史包", "D:/备份"}};
+            }
+            if ("下载".equals(explorerPath)) {
+                return new String[][]{{"星云OS-0.13.3-beta-release.apk", "11.6 MB", ""},
+                        {"星云OS-1.0.0-release.apk", "安装包 · 待生成", ""},
+                        {"素材", "图标与壁纸", "D:/资料"}};
+            }
+            if ("图片".equals(explorerPath)) {
+                return new String[][]{{"星云-秋叶吉他.jpg", "1773 × 2364", ""},
+                        {"星云-绿荫白花.jpg", "1773 × 2364", ""},
+                        {"星云-雪中红发.jpg", "1661 × 2524", ""}};
+            }
+            if ("音乐".equals(explorerPath)) {
+                return new String[][]{{"星云主题曲.mp3", "原创配乐 · 2.1 MB", ""},
+                        {"开机音效.wav", "系统音效 · 180 KB", ""}};
+            }
+            if ("云盘".equals(explorerPath)) {
+                return new String[][]{{"备份", "1,204 个文件", "D:/备份"},
+                        {"共享", "团队协作目录", ""},
+                        {"回收站", "30 天内可恢复", ""}};
+            }
+            return new String[][]{{"返回此电脑", "查看设备与驱动器", "此电脑"}};
+        }
+
+        void openExplorer(String path) {
+            explorerPath = path;
+            newWin(W_EXPLORER, "资源管理器", dp(560), dp(430));
+            invalidate();
+        }
+
+        String explorerParent() {
+            if (explorerPath == null || "此电脑".equals(explorerPath)) return "此电脑";
+            if (explorerPath.startsWith("C:/")) return "C:";
+            if (explorerPath.startsWith("D:/")) return "D:";
+            return "此电脑";
+        }
+
+        void drawExplorer(Canvas c, Win w) {
+            float top = w.y + dp(48);
+            p.setColor(0x1AFFFFFF);
+            rr(c, w.x + dp(12), top, w.w - dp(24), dp(34), dp(7), p);
+            p.setColor(0x3D6FA8FF);
+            rr(c, w.x + dp(18), top + dp(5), dp(48), dp(24), dp(6), p);
+            txt.setColor(0xFFDCE9FF); txt.setTextSize(dp(11)); txt.setTextAlign(Paint.Align.CENTER);
+            c.drawText("← 返回", w.x + dp(42), top + dp(21), txt);
+            txt.setTextAlign(Paint.Align.LEFT);
+            label(c, explorerPath, w.x + dp(78), top + dp(21), 12, 0xFF9BD7FF);
+            label(c, "此电脑", w.x + w.w - dp(62), top + dp(21), 10, 0xFF8FA2BC);
+
+            String[][] rows = explorerRows();
+            float y = top + dp(44);
             for (String[] row : rows) {
                 p.setColor(0x14FFFFFF);
-                rr(c, w.x + dp(14), y, w.w - dp(28), dp(46), dp(8), p);
-                p.setColor(0xFF8FC7FF);
-                rr(c, w.x + dp(24), y + dp(13), dp(20), dp(20), dp(3), p);
-                label(c, row[0], w.x + dp(54), y + dp(20), 13, 0xFFE6EDF9);
-                label(c, row[1], w.x + dp(54), y + dp(36), 11, 0xFF8FA2BC);
-                y += dp(54);
+                rr(c, w.x + dp(12), y, w.w - dp(24), dp(46), dp(8), p);
+                boolean file = row[2].isEmpty();
+                drawGlyph(c, file ? K_NOTE : K_DRIVE, w.x + dp(22), y + dp(9), dp(28));
+                label(c, row[0], w.x + dp(60), y + dp(19), 13, 0xFFE6EDF9);
+                label(c, row[1], w.x + dp(60), y + dp(35), 10.5f, 0xFF8FA2BC);
+                if (!file) label(c, "›", w.x + w.w - dp(28), y + dp(29), 15, 0xFF8FA2BC);
+                y += dp(50);
             }
+            label(c, "资源管理器 · 双击文件夹进入 · 返回上一级", w.x + dp(16), w.y + w.h - dp(16), 10, 0xFF6C7A90);
+        }
+
+        void drawDevMode(Canvas c, Win w) {
+            label(c, "开发者选项", w.x + dp(18), w.y + dp(58), 17, 0xFFFFD166);
+            label(c, "连续点击「关于系统」的系统图标 3 次可开启", w.x + dp(18), w.y + dp(80), 10.5f, 0xFF8FA2BC);
+            float y = w.y + dp(110);
+            label(c, "显示布局边界", w.x + dp(20), y + dp(18), 13, 0xFFDDE8F8);
+            label(c, "在窗口和屏幕边缘绘制调试框", w.x + dp(20), y + dp(34), 10.2f, 0xFF7C8DA6);
+            p.setColor(devShowBounds ? 0x664A8DFF : 0x22FFFFFF);
+            rr(c, w.x + w.w - dp(70), y + dp(4), dp(46), dp(22), dp(11), p);
+            p.setColor(0xFFFFFFFF);
+            c.drawCircle(w.x + w.w - dp(70) + (devShowBounds ? dp(35) : dp(11)), y + dp(15), dp(8), p);
+            y += dp(58);
+            label(c, "显示触摸坐标", w.x + dp(20), y + dp(18), 13, 0xFFDDE8F8);
+            label(c, "显示最近一次点击的坐标十字", w.x + dp(20), y + dp(34), 10.2f, 0xFF7C8DA6);
+            p.setColor(devTouch ? 0x664A8DFF : 0x22FFFFFF);
+            rr(c, w.x + w.w - dp(70), y + dp(4), dp(46), dp(22), dp(11), p);
+            p.setColor(0xFFFFFFFF);
+            c.drawCircle(w.x + w.w - dp(70) + (devTouch ? dp(35) : dp(11)), y + dp(15), dp(8), p);
+            y += dp(62);
+
+            p.setColor(0x3D6FA8FF);
+            rr(c, w.x + dp(18), y, (w.w - dp(50)) / 2f, dp(34), dp(7), p);
+            txt.setColor(0xFFDCE9FF); txt.setTextSize(dp(11)); txt.setTextAlign(Paint.Align.CENTER);
+            c.drawText("原生基准", w.x + dp(18) + (w.w - dp(50)) / 4f, y + dp(22), txt);
+            p.setColor(0x33FF8A80);
+            rr(c, w.x + dp(32) + (w.w - dp(50)) / 2f, y, (w.w - dp(50)) / 2f, dp(34), dp(7), p);
+            txt.setColor(0xFFFFB4A9);
+            c.drawText("关闭开发者模式", w.x + dp(32) + (w.w - dp(50)) / 2f + (w.w - dp(50)) / 4f, y + dp(22), txt);
+            txt.setTextAlign(Paint.Align.LEFT);
+            label(c, "版本 1.0.0 · 调试构建会保留这些开关状态", w.x + dp(18), w.y + w.h - dp(16), 10, 0xFF6C7A90);
         }
 
         static final String[] SHOP_TABS = {"应用", "主题", "扩展包"};
@@ -2430,12 +2635,12 @@ public class MainActivity extends Activity {
         void drawAbout(Canvas c, Win w) {
             float y0 = w.y + dp(50);
             drawGlyph(c, K_INFO, w.x + dp(20), y0, dp(40));
-            label(c, "星云 OS 0.13.3", w.x + dp(74), y0 + dp(18), 16, 0xFFE6EDF9);
+            label(c, "星云 OS 1.0.0", w.x + dp(74), y0 + dp(18), 16, 0xFFE6EDF9);
             label(c, "Java 原生外壳 · 自绘界面", w.x + dp(74), y0 + dp(38), 10.5f, 0xFF8FA2BC);
             p.setColor(0x265CE1A0);
             rr(c, w.x + w.w - dp(86), y0 + dp(4), dp(70), dp(20), dp(6), p);
             txt.setColor(0xFF5CE1A0); txt.setTextSize(dp(9.5f)); txt.setTextAlign(Paint.Align.CENTER);
-            c.drawText("公测版", w.x + w.w - dp(51), y0 + dp(18), txt); txt.setTextAlign(Paint.Align.LEFT);
+            c.drawText("正式版", w.x + w.w - dp(51), y0 + dp(18), txt); txt.setTextAlign(Paint.Align.LEFT);
 
             float y = y0 + dp(60);
             p.setColor(0x14FFFFFF);
@@ -3332,6 +3537,8 @@ public class MainActivity extends Activity {
                 case W_SHOP: return K_GRID;
                 case W_TRASH: return K_TRASH;
                 case W_COMPUTER: return K_MONITOR;
+                case W_EXPLORER: return K_DRIVE;
+                case W_DEVMODE: return K_GEAR;
                 case W_APPS: return K_GRID;
                 case W_MUSICAPP: return K_MUSIC;
                 case W_VIDEOAPP: return K_VIDEO;
@@ -3478,6 +3685,7 @@ public class MainActivity extends Activity {
             switch (e.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
                     downX = x; downY = y; downTime = System.currentTimeMillis();
+                    lastTouchX = x; lastTouchY = y;
                     pressed = -1; dragWin = -1; iconDrag = false; scrolling = false;
                     pendingTap = -1; scrollWin = null; tapWin = null; ctxShown = false; dragIconIdx = -1;
                     wheelWin = null; wheelDrag = false;
@@ -4181,6 +4389,27 @@ public class MainActivity extends Activity {
                     break;
                 }
                 case W_ABOUT: {
+                    if (x >= w.x + dp(10) && x <= w.x + dp(72)
+                            && y >= w.y + dp(40) && y <= w.y + dp(102)) {
+                        if (developerMode) {
+                            toast("开发者模式已开启");
+                            break;
+                        }
+                        long now = System.currentTimeMillis();
+                        if (now - devTapAt > 900) devTapCount = 0;
+                        devTapCount++;
+                        devTapAt = now;
+                        if (devTapCount >= 3) {
+                            developerMode = true;
+                            devTapCount = 0;
+                            prefs.edit().putBoolean("developer_mode", true).apply();
+                            toast("开发者模式已开启：设置 → 开发者选项");
+                            invalidate();
+                        } else {
+                            toast("再点击 " + (3 - devTapCount) + " 次开启开发者模式");
+                        }
+                        break;
+                    }
                     float by = w.y + dp(110) + dp(112);
                     if (y >= by + dp(74) && y <= by + dp(110)) {
                         newWin(W_DEV, "关于开发者", dp(470), dp(430));
@@ -4313,13 +4542,95 @@ public class MainActivity extends Activity {
                     else if (y >= y0 + dp(46) && y <= y0 + dp(76)) { dimWall = !dimWall; buildWall(); }
                     else if (y >= y0 + dp(92) && y <= y0 + dp(126)) switchEngine();
                     else if (systemExt && y >= y0 + dp(138) && y <= y0 + dp(172)) newWin(W_TASKS, "任务管理器", dp(400), dp(300));
+                    else if (developerMode && y >= y0 + dp(190) && y <= y0 + dp(230)) {
+                        newWin(W_DEVMODE, "开发者选项", dp(480), dp(360));
+                        toast("布局边界和触摸坐标已就绪");
+                    }
                     break;
                 }
+                case W_EXPLORER: {
+                        float top = w.y + dp(48);
+                        if (y >= top + dp(5) && y <= top + dp(29)
+                                && x >= w.x + dp(18) && x <= w.x + dp(66)) {
+                            explorerPath = explorerParent();
+                            invalidate();
+                            break;
+                        }
+                        if (y >= top + dp(5) && y <= top + dp(29)
+                                && x >= w.x + w.w - dp(78) && x <= w.x + w.w - dp(18)) {
+                            explorerPath = "此电脑";
+                            invalidate();
+                            break;
+                        }
+                        float ry = top + dp(44);
+                        for (String[] row : explorerRows()) {
+                            if (y >= ry && y <= ry + dp(46)) {
+                                if (row[2].isEmpty()) toast("文件：" + row[0] + "（只读）");
+                                else { explorerPath = row[2]; invalidate(); }
+                                break;
+                            }
+                            ry += dp(50);
+                        }
+                        break;
+                    }
+                case W_DEVMODE: {
+                        float dy = w.y + dp(110);
+                        if (y >= dy && y <= dy + dp(38)) {
+                            devShowBounds = !devShowBounds;
+                            prefs.edit().putBoolean("dev_show_bounds", devShowBounds).apply();
+                            invalidate();
+                            break;
+                        }
+                        if (y >= dy + dp(58) && y <= dy + dp(96)) {
+                            devTouch = !devTouch;
+                            prefs.edit().putBoolean("dev_touch", devTouch).apply();
+                            invalidate();
+                            break;
+                        }
+                        float rowY = dy + dp(120);
+                        if (y >= rowY && y <= rowY + dp(34)) {
+                            if (x < w.x + w.w / 2f) {
+                                long t0 = System.currentTimeMillis();
+                                long v = nativeOk ? MainActivity.nativeBench(200000) : -1;
+                                toast(nativeOk ? "原生基准 " + (System.currentTimeMillis() - t0) + "ms · 校验 " + v : "原生核心未加载");
+                            } else {
+                                developerMode = false;
+                                devShowBounds = false;
+                                devTouch = false;
+                                prefs.edit().putBoolean("developer_mode", false)
+                                        .putBoolean("dev_show_bounds", false)
+                                        .putBoolean("dev_touch", false).apply();
+                                closeWinKind(W_DEVMODE);
+                                toast("开发者模式已关闭");
+                            }
+                            invalidate();
+                            break;
+                        }
+                        break;
+                    }
                 case W_CAM: {
                     if (y >= w.y + w.h - dp(50) && cameraLauncher != null) cameraLauncher.run();
                     break;
                 }
-                case W_COMPUTER:
+                case W_COMPUTER: {
+                        float devicesTop = w.y + dp(68);
+                        String[][] targets = {{"C:"}, {"D:"}, {"云盘"}};
+                        for (int i = 0; i < 3; i++) {
+                            if (y >= devicesTop + i * dp(50) && y <= devicesTop + i * dp(50) + dp(44)) {
+                                openExplorer(targets[i][0]);
+                                return;
+                            }
+                        }
+                        float placesTop = devicesTop + 3 * dp(50) + dp(32);
+                        String[][] placeTargets = {{"桌面"}, {"文档"}, {"下载"}, {"图片"}, {"此电脑"}};
+                        for (int i = 0; i < 5; i++) {
+                            if (y >= placesTop + i * dp(42) && y <= placesTop + i * dp(42) + dp(38)) {
+                                openExplorer(placeTargets[i][0]);
+                                return;
+                            }
+                        }
+                        break;
+                    }
                 case W_STORE:
                 case W_APPS:
                 case W_TRASH:
@@ -4362,13 +4673,13 @@ public class MainActivity extends Activity {
                 case K_NOTE: newWin(W_NOTE, "记事本", dp(420), dp(320)); break;
                 case K_MINE: newWin(W_MINE, "扫雷", dp(430), dp(400)); break;
                 case K_PAINT: newWin(W_PAINT, "画板", dp(440), dp(320)); break;
-                case K_GEAR: newWin(W_SETTINGS, "设置", dp(420), dp(320)); break;
+                case K_GEAR: newWin(W_SETTINGS, "设置", dp(420), dp(380)); break;
                 case K_ACCOUNT: {
                     newWin(W_ACCOUNT, "账户设置", dp(440), dp(480));
                     loadAccountFields();
                     break;
                 }
-                case K_MONITOR: newWin(W_COMPUTER, "此电脑", dp(400), dp(290)); break;
+                case K_MONITOR: newWin(W_COMPUTER, "此电脑", dp(440), dp(390)); break;
                 case K_BAG: newWin(W_STORE, "应用商店", dp(470), dp(400)); break;
                 case K_GRID: newWin(W_SHOP, "个性化中心", dp(470), dp(330)); break;
                 case K_INFO: newWin(W_ABOUT, "关于系统", dp(460), dp(340)); break;
@@ -4378,6 +4689,9 @@ public class MainActivity extends Activity {
                             : apps.get(idx).name.contains("深渊") ? 2
                             : apps.get(idx).name.contains("弹球") ? 3 : 0;
                     resetGame();
+                    gameStarted = false;
+                    gameOver = false;
+                    gamePaused = false;
                     newWin(W_GAME, apps.get(idx).name, dp(680), dp(400));
                     // 先停在开始界面，用户点“开始游戏”后才启动循环
                     break;

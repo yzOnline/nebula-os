@@ -32,3 +32,5 @@ c35c2fe2fcf5262dafff2fa51e4cd6412e7b9b6733f80e827f77987b41539605  星云OS-GitHu
 e44f5f923ff87d4b21ed5aa47b56af0f57dad5cc52a09d6653bd4ed06c5d08ad  星云OS-GitHub/releases/星云OS-0.8.1-beta-debug.apk
 eb86fa8deb12a764607a5634e6d3155ffd95db8ccab54cf86c7e2657ce0a9911  星云OS-GitHub/releases/星云OS-0.9.0-beta-debug.apk
 c038408855b7c2315a7fdd4bd7af2bfb2382f978fa0a8db1691b48ce62d15f90  星云OS-GitHub/releases/星云OS-0.9.0-beta-release.apk
+6dfaa730a9ce37a20769c83b4533c809409c2bbbd9f6291710dd35f44fd5f246  星云OS-GitHub/releases/星云OS-1.0.0-release.apk
+e9eed81790b1a57840e1e4707e59deb153788c1309706ffe12b476b8a4b526ae  星云OS-GitHub/releases/星云OS-1.0.0-debug.apk

@@ -1,30 +1,33 @@
 # 星云 OS（NebulaOS）
 
-星云 OS 是一个以 Java 自绘为主、C++ 原生层做加速插件的 Android 桌面系统外壳：自绘桌面、窗口管理、登录/账户、浏览器、输入法、四款原生小游戏，以及五档 NebulaCore 引擎。当前版本 **0.13.3-beta / versionCode 30**。
+星云 OS 是一个以 Java 自绘为主、C++ 原生层做加速插件的 Android 桌面系统外壳：自绘桌面、窗口管理、登录/账户、浏览器、输入法、四款原生小游戏，以及五档 NebulaCore 引擎。当前版本 **1.0.0 / versionCode 31**。
 
 > 本仓库用于保存星云 OS 的源代码、更新日志和历次构建 APK。仓库中的 APK 均为测试/公测构建，正式分发前请自行确认签名和内容。
 
-> **版权与使用声明（重要）**
+> **版权与使用声明（重要，自 1.0.0 起）**
 >
-> 本仓库公开源代码，是为了展示、版本存档和学习参考；**公开不等于授权抄袭，也不等于可以搬走**。
+> 从 1.0.0 开始，星云 OS 的源代码公开（source-available）。公开是为了让其他开发者阅读、修改，并把改进提交给原作者审核；**公开不等于放弃版权，也不是 OSI 认可的开源许可证**。
 >
-> - 未经作者书面许可，不得复制、搬运、修改后重新发布、上架应用商店、商用，或把源码/素材/APK 片段并入其他项目。
+> - **禁止抄袭**：不得把本项目的代码、素材、APK 片段复制、搬运、改名后当作自己的项目发布。
+> - **禁止二创和再发布**：不得基于本项目制作衍生作品、上架应用商店、商用、改名分发，或把代码/素材并入其他产品。
+> - **允许的行为**：阅读源码；fork 后修改这份代码；通过 Pull Request / Issue 把修改提交给原作者审核。只有经作者书面同意并入的修改，才可以随本项目发布。
 > - GitHub 的 fork 功能只代表平台层面的副本，不代表作者授权你二次发布或改名分发。
-> - 本仓库没有授予 OSI 开源许可证，默认保留所有权利；第三方项目仍归各自作者和许可证所有。
-> - 可以阅读、提 Issue、指出问题；要引用代码或素材，请先联系作者取得许可。
+> - 第三方项目仍归各自作者和许可证所有；本项目没有把 GPL 代码直接并入。
 
 ## 当前版本
 
 - 包名：`com.nebula.nebulaos`
 - minSdk 24 / targetSdk 33 / compileSdk 33
 - ABI：`arm64-v8a`、`armeabi-v7a`
-- 当前 APK：`releases/星云OS-0.13.3-beta-release.apk`
-- SHA-256：`94f6f44e698dcc4d8604990693639bb5455779ec3c21f668cb2400518b1a37ba`
+- 当前 APK：`releases/星云OS-1.0.0-release.apk`、`releases/星云OS-1.0.0-debug.apk`
+- 签名：V1 + V2 + V3
+- Windows 安装包：`windows/NebulaOS-1.0.0-Setup.exe`（Windows 7 / 10 / 11）
 
 ## 目录
 
 ```text
-source/Java/                当前 Java 工程（可直接导入 Android Studio）
+source/Java/                当前 1.0.0 Java 工程（可直接导入 Android Studio）
+windows/                    Windows 桌面版与 1.0.0 安装包
 source/Java/gradlew         Gradle Wrapper（8.14.3）
 legacy/Python/              早期 Python/tkinter 桌面原型
 legacy/Python-v4.4/         纯 Python 桌面版 v4.4（v4.0–v4.4 的 zip 在 archive/）
@@ -32,7 +35,7 @@ archive/java-source/        0.2.0–0.10.0 Java 源码快照（清理签名材�
 archive/hybrid-java-native/ 0.6.0 起接入的 C++ / JNI 原生层
 archive/python-pure/        纯 Python 桌面版 v4.0–v4.4
 archive/python-android/     Python/Kivy + Buildozer 的 0.1.0 Android 工程
-releases/                   0.1 至 0.13.3 的 34 个历史 APK
+releases/                   0.1 至 1.0.0 的历史 APK
 releases/docs/              公测说明与更新日志
 releases/SHA256SUMS.txt
 third_party/                参考过的 GitHub 项目与许可证说明
@@ -66,7 +69,7 @@ export NEBULA_KEY_PASSWORD=...
 
 | 版本 | versionCode | 主要内容 |
 | --- | --- | --- |
-| 0.13.3-beta | 30 | 四款游戏开始界面、游戏循环 token 修复 |
+| 1.0.0 | 31 | 开发者模式（关于图标三击）、此电脑 → 资源管理器层级、游戏触控/开始界面修复、Windows 桌面版 |
 | 0.13.2-beta | 29 | 引擎中心打开回到顶部、点击日志 |
 | 0.13.1-beta | 28 | 引擎中心滚动命中修复、高级卡片可点 |
 | 0.13.0-beta | 27 | 五引擎、动态壁纸、A/B 图标 |
@@ -87,6 +90,13 @@ export NEBULA_KEY_PASSWORD=...
 - **Java + C++ 混合版**：0.6.0 起接入 JNI；`archive/hybrid-java-native/` 单独保存了 v0.6.0 和 current 的 `Android.mk`、`Application.mk`、`nebula_native.cpp`，完整工程见同版本 `java-source/`。
 
 历史 zip 里的 keystore、`local.properties` 和明文签名密码已在上传前删除或替换，详见 `archive/README.md`。
+
+## 1.0.0 更新要点
+
+- **开发者模式**：在「关于系统」连续点击左上角系统图标 3 次开启；开启后「设置」出现「开发者选项」，可切换布局边界、触摸坐标，并运行原生基准。
+- **此电脑 / 资源管理器**：此电脑改为「设备与驱动器 + 常用位置」的电脑管理入口；资源管理器作为常用位置进入，负责浏览 C:/D:/云盘、桌面、文档、下载、图片等层级。
+- **游戏修复**：游戏窗口不再参与页面滚动，开始界面固定在窗口内，点击「开始游戏」后由独立帧循环驱动；避免拖动被页面滚动吞掉导致画面像静态图片。
+- **Windows**：从纯 Python v4.4 桌面版打包 Windows 7/10/11 安装包；安装到用户目录，不要求管理员权限。
 
 ## 第三方参考
 

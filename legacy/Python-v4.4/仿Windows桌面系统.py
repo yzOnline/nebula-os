@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-仿 Windows 可视化桌面系统 · 星云 OS 4.0
+仿 Windows 可视化桌面系统 · 星云 OS 1.0.0
 ========================================
 仅依赖 Python 标准库 tkinter；若安装了 Pillow，壁纸会以高质量方式渲染。
 
@@ -585,8 +585,70 @@ def app_calculator(desktop, taskbar):
 
 
 # ================================================================ 应用：文件管理器
+def app_computer(desktop, taskbar, shell=None):
+    """此电脑：管理电脑本身（设备、驱动器、常用位置），资源管理器只是入口之一。"""
+    win = AppWindow(desktop, taskbar, "此电脑", 640, 480)
+    tk.Label(win.body, text="设备与驱动器", bg=WIN_BG, fg="#1b2436",
+             font=(UI_FONT, px(12), "bold")).pack(anchor="w", padx=18, pady=(14, 6))
+
+    def open_path(path):
+        if path and os.path.exists(path):
+            shell.launch(lambda: app_explorer(desktop, taskbar, start_path=path, shell=shell))
+        else:
+            messagebox.showinfo("此电脑", "该位置在当前电脑上不可用。")
+
+    def drive_bar(title, desc, path):
+        row = tk.Frame(win.body, bg="white", highlightbackground="#dde4f1", highlightthickness=1)
+        row.pack(fill="x", padx=18, pady=3)
+        tk.Button(row, text="💽", relief="flat", bd=0, bg="white",
+                  command=lambda: open_path(path)).pack(side="left", padx=(10, 4), pady=6)
+        col = tk.Frame(row, bg="white")
+        col.pack(side="left", fill="x", expand=True)
+        tk.Label(col, text=title, bg="white", fg="#1b2436", anchor="w",
+                 font=(UI_FONT, px(10), "bold")).pack(anchor="w")
+        tk.Label(col, text=desc, bg="white", fg="#7d879c", anchor="w",
+                 font=(UI_FONT, px(8))).pack(anchor="w")
+        tk.Button(row, text="打开", relief="flat", bd=0, bg="#e8edf7", fg="#22314d",
+                  padx=10, font=(UI_FONT, px(9)), command=lambda: open_path(path)).pack(side="right", padx=10)
+
+    system_drive = os.environ.get("SystemDrive", "C:") + "\\"
+    drive_bar("本地磁盘 C:", "系统盘 · 管理 Windows 与程序文件", system_drive)
+    if os.path.exists("D:\\"):
+        drive_bar("本地磁盘 D:", "资料盘 · 文档、项目与备份", "D:\\")
+    else:
+        drive_bar("本地磁盘 D:", "当前电脑没有 D: 盘", "")
+    drive_bar("Nebula 云盘", "已同步的文件（演示位置）", "")
+
+    tk.Label(win.body, text="常用位置", bg=WIN_BG, fg="#1b2436",
+             font=(UI_FONT, px(12), "bold")).pack(anchor="w", padx=18, pady=(14, 6))
+    places = [
+        ("桌面", os.path.join(os.path.expanduser("~"), "Desktop")),
+        ("文档", os.path.join(os.path.expanduser("~"), "Documents")),
+        ("下载", os.path.join(os.path.expanduser("~"), "Downloads")),
+        ("图片", os.path.join(os.path.expanduser("~"), "Pictures")),
+    ]
+    for name, path in places:
+        row = tk.Frame(win.body, bg=WIN_BG)
+        row.pack(fill="x", padx=18, pady=2)
+        tk.Button(row, text="📁 " + name, relief="flat", bd=0, bg="#e8edf7", fg="#22314d",
+                  anchor="w", padx=10, font=(UI_FONT, px(9)),
+                  command=lambda p=path: open_path(p if os.path.exists(p) else os.path.expanduser("~"))
+                  ).pack(side="left", fill="x", expand=True)
+        tk.Button(row, text="打开", relief="flat", bd=0, bg="#e8edf7", fg="#22314d",
+                  padx=10, font=(UI_FONT, px(9)),
+                  command=lambda p=path: open_path(p if os.path.exists(p) else os.path.expanduser("~"))
+                  ).pack(side="left", padx=(4, 0))
+
+    tk.Frame(win.body, bg=WIN_BG, height=10).pack(fill="x")
+    tk.Button(win.body, text="🗂 资源管理器（浏览所有文件和文件夹）", relief="flat", bd=0,
+              bg=ACCENT, fg="white", padx=14, pady=7, font=(UI_FONT, px(10)),
+              command=lambda: shell.launch(lambda: app_explorer(desktop, taskbar, shell=shell))
+              ).pack(anchor="w", padx=18, pady=(2, 12))
+    return win
+
+
 def app_explorer(desktop, taskbar, start_path=None, shell=None):
-    win = AppWindow(desktop, taskbar, "文件管理器", 640, 460)
+    win = AppWindow(desktop, taskbar, "资源管理器", 640, 460)
 
     top = tk.Frame(win.body, bg="#e9ecf3")
     top.pack(fill="x")
@@ -625,7 +687,7 @@ def app_explorer(desktop, taskbar, start_path=None, shell=None):
             return
         path_var.set(p)
         # 标题只显示当前目录名，避免长路径撑坏标题栏 / 任务栏
-        win.set_title((os.path.basename(p) or p) + " - 文件管理器")
+        win.set_title((os.path.basename(p) or p) + " - 资源管理器")
         lst.delete(0, "end")
         entries.clear()
         for n in names:
@@ -962,6 +1024,29 @@ def app_settings(desktop, taskbar, os_shell):
                 bind_all(sub, a, b)
 
         bind_all(cell)
+
+    # ---------------- 开发者选项
+    if getattr(os_shell, "dev_mode", False):
+        section("开发者选项", "已通过「关于系统」图标三击开启")
+        dev = tk.Frame(page, bg="white", highlightbackground="#e0c989", highlightthickness=1)
+        dev.pack(fill="x", padx=18, pady=8)
+        tk.Label(dev, text="开发者模式已开启", bg="white", fg="#9a6b00", anchor="w",
+                 font=(UI_FONT, px(10), "bold")).pack(anchor="w", padx=12, pady=(10, 2))
+        tk.Label(dev, text="可在这里关闭；关闭后「关于系统」需要重新三击开启。",
+                 bg="white", fg="#7d879c", anchor="w", wraplength=440,
+                 font=(UI_FONT, px(8))).pack(anchor="w", padx=12)
+
+        def close_dev():
+            os_shell.dev_mode = False
+            os_shell.save_state()
+            messagebox.showinfo("开发者选项", "开发者模式已关闭。")
+            try:
+                win.destroy()
+            except Exception:
+                pass
+
+        tk.Button(dev, text="关闭开发者模式", relief="flat", bd=0, bg="#f3e3e3", fg="#9b2c2c",
+                  padx=12, pady=5, font=(UI_FONT, px(9)), command=close_dev).pack(anchor="w", padx=12, pady=(6, 12))
 
     # ---------------- 系统信息
     section("系统信息", "外观与版本")
@@ -1454,7 +1539,7 @@ def app_recycle(shell):
 # ================================================================ 系统品牌
 OS_NAME = "星云 OS"
 OS_NAME_EN = "Nebula OS"
-OS_VERSION = "v4.4"
+OS_VERSION = "1.0.0"
 LOGO_TOP = "#a9d8ff"
 LOGO_BOTTOM = "#2f6be0"
 
@@ -2451,9 +2536,26 @@ def app_about_system(shell):
 
     head = tk.Frame(page, bg=WIN_BG)
     head.pack(fill="x", padx=18, pady=(16, 6))
-    logo = tk.Canvas(head, width=84, height=84, highlightthickness=0)
+    logo = tk.Canvas(head, width=84, height=84, highlightthickness=0, cursor="hand2")
     logo.pack(side="left")
     draw_logo(logo, 84)
+    tap_state = {"n": 0, "t": 0.0}
+
+    def _logo_tap(_e=None):
+        now = time.time()
+        if now - tap_state["t"] > 0.9:
+            tap_state["n"] = 0
+        tap_state["n"] += 1
+        tap_state["t"] = now
+        if tap_state["n"] >= 3:
+            tap_state["n"] = 0
+            shell.dev_mode = True
+            shell.save_state()
+            messagebox.showinfo("开发者模式", "开发者模式已开启：设置 → 开发者选项。")
+        else:
+            messagebox.showinfo("关于此系统", f"再点击 {3 - tap_state['n']} 次系统图标可开启开发者模式。")
+
+    logo.bind("<Button-1>", _logo_tap)
     titles = tk.Frame(head, bg=WIN_BG)
     titles.pack(side="left", padx=14)
     tk.Label(titles, text=OS_NAME, bg=WIN_BG, fg="#222",
@@ -2839,7 +2941,7 @@ class WinShell:
         self._search_panel = None
         self._search_matches = []
 
-        root.title(f"{OS_NAME} · {OS_NAME_EN}")
+        root.title(f"{OS_NAME} · {OS_NAME_EN} {OS_VERSION}")
         sw, sh = root.winfo_screenwidth(), root.winfo_screenheight()
         # 先按整屏尺寸摆好，再试真全屏；安卓/Pydroid 上 -fullscreen 未必支持，
         # 但 geometry 铺满同样能占满整块屏幕，不会只开个 800 高的小窗。
@@ -2884,7 +2986,7 @@ class WinShell:
 
         # ---- 应用注册表（核心应用不可卸载）
         self.apps = [
-            ("📁", "此电脑", lambda: app_explorer(self.desktop, self.taskbar, shell=self)),
+            ("💻", "此电脑", lambda: app_computer(self.desktop, self.taskbar, shell=self)),
             ("📝", "记事本", lambda: app_notepad(self.desktop, self.taskbar)),
             ("🧮", "计算器", lambda: app_calculator(self.desktop, self.taskbar)),
             ("🎨", "画图", lambda: app_paint(self.desktop, self.taskbar)),
@@ -2900,6 +3002,7 @@ class WinShell:
         self._state_path = os.path.join(os.path.expanduser("~"), ".fang_windows_state.json")
         self.store_installed = []
         self.removed = []
+        self.dev_mode = False
         self._load_state()
         for app_id in self.store_installed:
             if app_id in STORE_CATALOG and app_id not in self.removed:
@@ -2937,6 +3040,7 @@ class WinShell:
                 data = json.load(f)
             self.store_installed = [a for a in data.get("installed", []) if a in STORE_CATALOG]
             self.removed = [a for a in data.get("removed", []) if a in STORE_CATALOG]
+            self.dev_mode = bool(data.get("dev_mode", False))
 
             w = data.get("wallpaper", DEFAULT_WALLPAPER)
             if isinstance(w, str):
@@ -2971,7 +3075,8 @@ class WinShell:
                            "wall_mode": self.wall_mode,
                            "wall_image": self.wall_image,
                            "wall_dark": self.wall_dark,
-                           "wall_blur": self.wall_blur}, f, ensure_ascii=False)
+                           "wall_blur": self.wall_blur,
+                           "dev_mode": bool(getattr(self, "dev_mode", False))}, f, ensure_ascii=False)
         except OSError:
             pass
 
@@ -3963,6 +4068,10 @@ class WinShell:
 def main():
     global EMOJI_FONT, UI_FONT, MONO_FONT, UI_SCALE, HAS_EMOJI_FONT
     root = tk.Tk()
+    try:
+        root.iconbitmap(os.path.join(_asset_dir(), "NebulaOS.ico"))
+    except Exception:
+        pass
     # 界面比例：按屏幕「长边」对 1280 放大，横竖屏都用同一套尺寸，
     # 旋转屏幕时不会突然变身；手机竖屏 1080×2160 也能拿到 1.69 倍。
     sw, sh = root.winfo_screenwidth(), root.winfo_screenheight()
