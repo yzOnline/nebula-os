@@ -48,4 +48,4 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./python-andro
 36c1f2aeb6b288bd5acfea0da4c9292607f6d5a24aba4f6966e70efb0c2359c9  ./python-pure/星云OS-v4.2.zip
 7decfc252bc24007546367a24dc5f4b1e6736f51b326c8e7aa73f7b88170828e  ./python-pure/星云OS-v4.3.zip
 9472ad9def32fc3e7f6c0cab9c00c1889e1e0dd119ee5f0affeee057f460bbcb  ./python-pure/星云OS-v4.4.zip
-ca134f221e2e7cbe7db1a39bc638e0b141694f8f7d7f17cd80861c63fc515fdd  ./README.md
+c17471f84134d1587d49dc29668fab3d17199c931d6bf0647e06bfab2f3e531a  ./README.md

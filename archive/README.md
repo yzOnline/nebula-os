@@ -23,7 +23,7 @@
 - `logs/`：当时的构建日志
 - `星云OS-构建包-锁版本与CI.zip`、`星云OS-构建日志-3.12.8成功.zip`
 
-对应的安装包是 `../releases/星云OS-0.1.0-debug.apk`。
+对应的安装包是 `../releases/星云OS-0.1.0-debug.apk`；更早的完整源码与预览在 `../legacy/星云OS-0.1-源码与预览.zip`（同样已移除 keystore）。
 
 ## 3. Java 版（0.2.0–0.10.0 源码快照）
 
