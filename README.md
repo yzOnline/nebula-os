@@ -1,4 +1,9 @@
-# 星云 OS（NebulaOS）
+<p align="center">
+  <img src="docs/assets/nebula-icon.png" width="144" height="144" alt="星云 OS 应用图标">
+</p>
+
+<h1 align="center">星云 OS（NebulaOS）</h1>
+
 
 星云 OS 是一个以 Java 自绘为主、C++ 原生层做加速插件的 Android 桌面系统外壳：自绘桌面、窗口管理、登录/账户、浏览器、输入法、四款原生小游戏，以及五档 NebulaCore 引擎。当前版本 **1.0.3 / versionCode 34**。
 
@@ -22,6 +27,7 @@
 - 当前 APK：`releases/星云OS-1.0.3-release.apk`、`releases/星云OS-1.0.3-debug.apk`
 - 签名：V1 + V2 + V3
 - Windows 安装包：`windows/NebulaOS-1.0.0-Setup.exe`（Windows 7 / 10 / 11）
+- 项目图标 / 社交预览：`docs/assets/nebula-icon.png`、`docs/assets/social-preview.png`
 
 ## 目录
 
