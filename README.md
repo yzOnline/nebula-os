@@ -5,7 +5,7 @@
 <h1 align="center">星云 OS（NebulaOS）</h1>
 
 
-星云 OS 是一个 Android 桌面系统外壳：Java 自绘界面与窗口管理，C++ 原生层做加速，2.0.0 起接入 Python 计算层。当前 Android 版本 **2.0.1 / versionCode 37**；Windows 桌面版 **2.0.0**。
+星云 OS 是一个 Android 桌面系统外壳：Java 自绘界面与窗口管理，C++ 原生层做加速，2.0.0 起接入 Python 计算层。当前 Android 版本 **2.0.2 / versionCode 38**；Windows 桌面版 **2.0.0**。
 
 > 本仓库用于保存星云 OS 的源代码、更新日志和历次构建 APK。仓库中的 APK 均为测试/公测构建，正式分发前请自行确认签名和内容。
 
@@ -24,7 +24,7 @@
 - 包名：`com.nebula.nebulaos`
 - minSdk 24 / targetSdk 33 / compileSdk 33
 - ABI：`arm64-v8a`、`armeabi-v7a`
-- 当前 APK：`releases/星云OS-2.0.1-release.apk`、`releases/星云OS-2.0.1-debug.apk`
+- 当前 APK：`releases/星云OS-2.0.2-release.apk`、`releases/星云OS-2.0.2-debug.apk`
 - 三语言：Java + C++ / NDK + Python 3.10（Chaquopy 17.2）
 - 签名：V2 + V3
 - Windows 桌面版 2.0.0：`windows/2.0.0/NebulaOS-2.0.0-Setup.exe`（C# + C++ + Java，Windows 7 SP1 / 10 / 11 x64）
@@ -77,6 +77,7 @@ export NEBULA_KEY_PASSWORD=...
 
 | 版本 | versionCode | 主要内容 |
 | --- | --- | --- |
+| 2.0.2 | 38 | 引擎卡片防连点、侧边滚轮 0.85 映射、选中态加强、账户输入框边界、更新弹窗延后 |
 | 2.0.1 | 37 | 冷启动把 Python 初始化移到后台，引擎评分异步刷新；修正 Python 3.10 标识 |
 | 2.0.0 | 36 | Android 三语言版：Java 外壳 + C++ / JNI + Python 3.10 引擎评分与目录层；引擎卡片显示 Python 评分 |
 | 2.0.0-desktop | — | Windows 桌面版重写：C# WinForms 外壳 + C++ NebulaCore.dll + Java NebulaBridge.jar，内置 JRE，Lv.1–Lv.6 权限、开发者模式、引擎中心 |
@@ -105,6 +106,11 @@ export NEBULA_KEY_PASSWORD=...
 - **Java + C++ 混合版**：0.6.0 起接入 JNI；`archive/hybrid-java-native/` 单独保存了 v0.6.0 和 current 的 `Android.mk`、`Application.mk`、`nebula_native.cpp`，完整工程见同版本 `java-source/`。
 
 历史 zip 里的 keystore、`local.properties` 和明文签名密码已在上传前删除或替换，详见 `archive/README.md`。
+
+## 2.0.2 Android 交互修复
+
+- 引擎卡片 320ms 防连点；侧边滚轮改为 0.85 映射；选中态加强。
+- 账户页输入框滚出窗口时隐藏；更新检查延后到 4.2 秒。
 
 ## 2.0.1 Android 启动优化
 

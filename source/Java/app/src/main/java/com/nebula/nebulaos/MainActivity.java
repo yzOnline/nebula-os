@@ -585,7 +585,7 @@ public class MainActivity extends Activity {
 
             p.setColor(mode == 0 ? 0xFF5CE1A0 : 0xFF9FB0C8);
             p.setTextSize(9 * d);
-            c.drawText((mode == 0 ? "启动中 " : "关机中 ") + Math.round(t * 100) + "%  ·  RELEASE 2.0.1",
+            c.drawText((mode == 0 ? "启动中 " : "关机中 ") + Math.round(t * 100) + "%  ·  RELEASE 2.0.2",
                     w / 2f, h - 22 * d, p);
             if (mode == 0) {
                 p.setTextAlign(Paint.Align.RIGHT);
@@ -724,6 +724,7 @@ public class MainActivity extends Activity {
         float lastTouchX = -1, lastTouchY = -1;
         String explorerPath = "此电脑";
         int engineIndex = 0;
+        long engineTapAt = 0;
         String nativeText = "原生核心未加载";
         boolean nativeOk = false;
         String pythonText = "Python 初始化中";
@@ -1283,7 +1284,7 @@ public class MainActivity extends Activity {
                 c.drawText(tip, cx, by + dp(26), txt);
                 txt.setColor(0xFF5CE1A0);
                 txt.setTextSize(dp(9.5f));
-                c.drawText(Math.round(t * 100) + "%  ·  RELEASE 2.0.1", cx, by + dp(44), txt);
+                c.drawText(Math.round(t * 100) + "%  ·  RELEASE 2.0.2", cx, by + dp(44), txt);
                 txt.setTextAlign(Paint.Align.LEFT);
 
                 if (t >= 1f && el >= 6800) {
@@ -2340,7 +2341,7 @@ public class MainActivity extends Activity {
                 txt.setTextAlign(Paint.Align.LEFT);
             }
             label(c, "当前权限 Lv." + userLevel + " · " + USER_LEVEL_NAMES[userLevel - 1]
-                    + "  |  星云 OS 2.0.1 · 正式版", w.x + dp(20), w.y + w.h - dp(18), 10.5f, 0xFF6C7A90);
+                    + "  |  星云 OS 2.0.2 · 正式版", w.x + dp(20), w.y + w.h - dp(18), 10.5f, 0xFF6C7A90);
         }
 
         void drawComputer(Canvas c, Win w) {
@@ -2411,7 +2412,7 @@ public class MainActivity extends Activity {
             }
             if ("下载".equals(explorerPath)) {
                 return new String[][]{{"星云OS-0.13.3-beta-release.apk", "11.6 MB", ""},
-                        {"星云OS-2.0.1-release.apk", "安装包 · 待生成", ""},
+                        {"星云OS-2.0.2-release.apk", "安装包 · 待生成", ""},
                         {"素材", "图标与壁纸", "D:/资料"}};
             }
             if ("图片".equals(explorerPath)) {
@@ -2499,7 +2500,7 @@ public class MainActivity extends Activity {
             txt.setColor(0xFFFFB4A9);
             c.drawText("关闭开发者模式", w.x + dp(32) + (w.w - dp(50)) / 2f + (w.w - dp(50)) / 4f, y + dp(22), txt);
             txt.setTextAlign(Paint.Align.LEFT);
-            label(c, "版本 2.0.1 · 调试构建会保留这些开关状态", w.x + dp(18), w.y + w.h - dp(16), 10, 0xFF6C7A90);
+            label(c, "版本 2.0.2 · 调试构建会保留这些开关状态", w.x + dp(18), w.y + w.h - dp(16), 10, 0xFF6C7A90);
         }
 
         static final String[] SHOP_TABS = {"应用", "主题", "扩展包"};
@@ -2661,6 +2662,9 @@ public class MainActivity extends Activity {
 
         void selectEngine(int idx) {
             if (idx < 0 || idx > 4) return;
+            long now = android.os.SystemClock.uptimeMillis();
+            if (now - engineTapAt < 320) return;
+            engineTapAt = now;
             if (!hasLevel(3)) { toast("需要 Lv.3 信任用户及以上权限"); return; }
             if (idx == engineIndex) {
                 Log.d("NebulaEngine", "select same idx=" + idx);
@@ -2701,10 +2705,10 @@ public class MainActivity extends Activity {
             for (int i = 0; i < 5; i++) {
                 float y = w.y + dp(78) + i * dp(70);
                 boolean act = i == engineIndex;
-                p.setColor(act ? 0x263D6FA8 : 0x14FFFFFF);
+                p.setColor(act ? 0x3D3D6FA8 : 0x14FFFFFF);
                 rr(c, w.x + dp(14), y, w.w - dp(28), dp(64), dp(9), p);
                 if (act) {
-                    p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(dp(1.2f)); p.setColor(0x887FD3FF);
+                    p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(dp(1.2f)); p.setColor(0xCC7FD3FF);
                     rr(c, w.x + dp(14), y, w.w - dp(28), dp(64), dp(9), p); p.setStyle(Paint.Style.FILL);
                 }
                 float px0 = w.x + dp(24), py0 = y + dp(8), pw0 = dp(64), ph0 = dp(48);
@@ -2734,7 +2738,7 @@ public class MainActivity extends Activity {
         void drawAbout(Canvas c, Win w) {
             float y0 = w.y + dp(50);
             drawGlyph(c, K_INFO, w.x + dp(20), y0, dp(40));
-            label(c, "星云 OS 2.0.1", w.x + dp(74), y0 + dp(18), 16, 0xFFE6EDF9);
+            label(c, "星云 OS 2.0.2", w.x + dp(74), y0 + dp(18), 16, 0xFFE6EDF9);
             label(c, "Java 原生外壳 · 自绘界面", w.x + dp(74), y0 + dp(38), 10.5f, 0xFF8FA2BC);
             p.setColor(0x265CE1A0);
             rr(c, w.x + w.w - dp(86), y0 + dp(4), dp(70), dp(20), dp(6), p);
@@ -3988,7 +3992,7 @@ public class MainActivity extends Activity {
                         float thumbH = Math.max(dp(42), trackH * (viewH / contentHeight(wheelWin)));
                         float travel = trackH - thumbH;
                         if (travel > 0 && max > 0) {
-                            float off = wheelStartOff + (y - wheelStartY) / travel * max;
+                            float off = wheelStartOff + (y - wheelStartY) / travel * max * 0.85f;
                             scroll.put(wheelWin.kind, Math.max(0, Math.min(max, off)));
                             invalidate();
                         }
@@ -4178,7 +4182,7 @@ public class MainActivity extends Activity {
                 return getContext().getPackageManager()
                         .getPackageInfo(getContext().getPackageName(), 0).versionName;
             } catch (Throwable t) {
-                return "2.0.1";
+                return "2.0.2";
             }
         }
 
@@ -4187,7 +4191,7 @@ public class MainActivity extends Activity {
             updateChecked = true;
             long last = prefs.getLong("update_check_at", 0L);
             if (System.currentTimeMillis() - last < 6L * 60 * 60 * 1000) return;
-            postDelayed(this::checkForUpdates, 2600);
+            postDelayed(this::checkForUpdates, 4200);
         }
 
         void checkForUpdates() {
@@ -5058,15 +5062,25 @@ public class MainActivity extends Activity {
             if (accNameView != null) {
                 if (aw == null || aw.minimized) accNameView.setVisibility(View.GONE);
                 else {
-                    accNameView.setVisibility(View.VISIBLE);
-                    place(accNameView, aw.x + dp(20), aw.y + dp(364) - aoff, aw.w - dp(40), dp(40));
+                    float ny = aw.y + dp(364) - aoff;
+                    if (ny < aw.y + dp(44) || ny + dp(40) > aw.y + aw.h - dp(6)) {
+                        accNameView.setVisibility(View.GONE);
+                    } else {
+                        accNameView.setVisibility(View.VISIBLE);
+                        place(accNameView, aw.x + dp(20), ny, aw.w - dp(40), dp(40));
+                    }
                 }
             }
             if (accPassView != null) {
                 if (aw == null || aw.minimized) accPassView.setVisibility(View.GONE);
                 else {
-                    accPassView.setVisibility(View.VISIBLE);
-                    place(accPassView, aw.x + dp(20), aw.y + dp(420) - aoff, aw.w - dp(40), dp(40));
+                    float py = aw.y + dp(420) - aoff;
+                    if (py < aw.y + dp(44) || py + dp(40) > aw.y + aw.h - dp(6)) {
+                        accPassView.setVisibility(View.GONE);
+                    } else {
+                        accPassView.setVisibility(View.VISIBLE);
+                        place(accPassView, aw.x + dp(20), py, aw.w - dp(40), dp(40));
+                    }
                 }
             }
             if (searchView != null) {
