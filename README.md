@@ -5,7 +5,7 @@
 <h1 align="center">星云 OS（NebulaOS）</h1>
 
 
-星云 OS 是一个以 Java 自绘为主、C++ 原生层做加速插件的 Android 桌面系统外壳：自绘桌面、窗口管理、登录/账户、浏览器、输入法、四款原生小游戏，以及五档 NebulaCore 引擎。当前版本 **1.0.3 / versionCode 34**。
+星云 OS 是一个以 Java 自绘为主、C++ 原生层做加速插件的 Android 桌面系统外壳：自绘桌面、窗口管理、登录/账户、浏览器、输入法、四款原生小游戏，以及五档 NebulaCore 引擎。当前版本 **1.0.4 / versionCode 35**。
 
 > 本仓库用于保存星云 OS 的源代码、更新日志和历次构建 APK。仓库中的 APK 均为测试/公测构建，正式分发前请自行确认签名和内容。
 
@@ -24,7 +24,7 @@
 - 包名：`com.nebula.nebulaos`
 - minSdk 24 / targetSdk 33 / compileSdk 33
 - ABI：`arm64-v8a`、`armeabi-v7a`
-- 当前 APK：`releases/星云OS-1.0.3-release.apk`、`releases/星云OS-1.0.3-debug.apk`
+- 当前 APK：`releases/星云OS-1.0.4-release.apk`、`releases/星云OS-1.0.4-debug.apk`
 - 签名：V1 + V2 + V3
 - Windows 安装包：`windows/NebulaOS-1.0.0-Setup.exe`（Windows 7 / 10 / 11）
 - 项目图标 / 社交预览：`docs/assets/nebula-icon.png`、`docs/assets/social-preview.png`
@@ -32,7 +32,7 @@
 ## 目录
 
 ```text
-source/Java/                当前 1.0.3 Java 工程（可直接导入 Android Studio）
+source/Java/                当前 1.0.4 Java 工程（可直接导入 Android Studio）
 windows/                    Windows 桌面版与 1.0.0 安装包
 source/Java/gradlew         Gradle Wrapper（8.14.3）
 legacy/Python/              早期 Python/tkinter 桌面原型
@@ -41,7 +41,7 @@ archive/java-source/        0.2.0–0.10.0 Java 源码快照（清理签名材�
 archive/hybrid-java-native/ 0.6.0 起接入的 C++ / JNI 原生层
 archive/python-pure/        纯 Python 桌面版 v4.0–v4.4
 archive/python-android/     Python/Kivy + Buildozer 的 0.1.0 Android 工程
-releases/                   0.1 至 1.0.3 的历史 APK
+releases/                   0.1 至 1.0.4 的历史 APK
 releases/docs/              公测说明与更新日志
 releases/SHA256SUMS.txt
 third_party/                参考过的 GitHub 项目与许可证说明
@@ -75,6 +75,7 @@ export NEBULA_KEY_PASSWORD=...
 
 | 版本 | versionCode | 主要内容 |
 | --- | --- | --- |
+| 1.0.4 | 35 | 六级用户权限（Lv.6 系统保留）、账户设置可滚动、搜索结果可滚动且搜索框固定置顶 |
 | 1.0.3 | 34 | Lint 0 errors、API 24–26 刘海属性兼容、Manifest debug 控制修正、无障碍 performClick |
 | 1.0.2 | 33 | GitHub Releases 新版检测、可取消更新弹窗、6 小时检查缓存 |
 | 1.0.1 | 32 | 关于系统窗口居中/不再点不开、桌面图标按压反馈、V1+V2+V3 重签 |
@@ -99,6 +100,15 @@ export NEBULA_KEY_PASSWORD=...
 - **Java + C++ 混合版**：0.6.0 起接入 JNI；`archive/hybrid-java-native/` 单独保存了 v0.6.0 和 current 的 `Android.mk`、`Application.mk`、`nebula_native.cpp`，完整工程见同版本 `java-source/`。
 
 历史 zip 里的 keystore、`local.properties` 和明文签名密码已在上传前删除或替换，详见 `archive/README.md`。
+
+## 1.0.4 用户权限与滚动修复
+
+- **六级用户权限**：Lv.1 访客、Lv.2 标准用户、Lv.3 信任用户、Lv.4 管理员、Lv.5 超级管理员、Lv.6 系统级。Lv.6 由系统保留，用户界面最多只能设置到 Lv.5。
+- **权限门槛**：Lv.3 起可切换 NebulaCore 引擎；Lv.4 起可打开任务管理器；Lv.5 起可使用开发者选项。
+- **账户设置可滚动**：账户页内容超出窗口时可上下拖动，用户名/密码输入框跟随滚动，底部保存按钮不再卡在窗口外。
+- **搜索可滚动**：搜索结果不再截断为 7 条；所有匹配应用和文件都可滚动查看、点击打开。
+- **搜索框置顶**：搜索框保持原生控件固定在标题栏下方，结果列表只在下方的独立裁剪区滚动，不会覆盖搜索框。
+- **构建**：versionCode 35 / 1.0.4；正式包 V1 + V2 + V3，另发 debug 包；Lint 0 errors / 21 warnings。
 
 ## 1.0.3 正式版审核
 

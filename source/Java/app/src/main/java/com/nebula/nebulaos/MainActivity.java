@@ -575,7 +575,7 @@ public class MainActivity extends Activity {
 
             p.setColor(mode == 0 ? 0xFF5CE1A0 : 0xFF9FB0C8);
             p.setTextSize(9 * d);
-            c.drawText((mode == 0 ? "启动中 " : "关机中 ") + Math.round(t * 100) + "%  ·  RELEASE 1.0.3",
+            c.drawText((mode == 0 ? "启动中 " : "关机中 ") + Math.round(t * 100) + "%  ·  RELEASE 1.0.4",
                     w / 2f, h - 22 * d, p);
             if (mode == 0) {
                 p.setTextAlign(Paint.Align.RIGHT);
@@ -644,6 +644,11 @@ public class MainActivity extends Activity {
         EditText accNameView, accPassView, pwView;
         String searchQuery = "";
         String userName = "YZ", userPass = "", passHash = "";
+        // Lv.1–Lv.5 可由用户设置；Lv.6 是系统保留级，用户不可设置。
+        int userLevel = 5;
+        static final int MAX_USER_LEVEL = 5, SYSTEM_LEVEL = 6;
+        static final String[] USER_LEVEL_NAMES = {"访客", "标准用户", "信任用户", "管理员", "超级管理员", "系统级"};
+        static final String[] USER_LEVEL_SHORT = {"访客", "标准", "信任", "管理", "超级", "系统"};
         int avatarIndex = 0;
         Bitmap avatarBmp;
         final int[] AVATAR_COLORS = {0xFF3D6FA8, 0xFF7C4DFF, 0xFF2E9E7E, 0xFFE08A3C, 0xFFC24B6A, 0xFF4B5AC2};
@@ -793,6 +798,7 @@ public class MainActivity extends Activity {
             density = c.getResources().getDisplayMetrics().density;
             prefs = c.getSharedPreferences("nebula_os", Context.MODE_PRIVATE);
             userName = prefs.getString("username", "YZ");
+            userLevel = Math.max(1, Math.min(MAX_USER_LEVEL, prefs.getInt("user_level", 5)));
             passHash = prefs.getString("password_hash", prefs.getString("password", ""));
             userPass = passHash.isEmpty() ? "" : "set";
             avatarIndex = prefs.getInt("avatar", 0);
@@ -926,6 +932,19 @@ public class MainActivity extends Activity {
                 return sb.toString();
             } catch (Throwable t) { return p; }
         }
+
+        void setUserLevel(int lv) {
+            if (lv >= SYSTEM_LEVEL) {
+                toast("Lv.6 系统级由系统保留，用户不可设置");
+                return;
+            }
+            userLevel = Math.max(1, Math.min(MAX_USER_LEVEL, lv));
+            prefs.edit().putInt("user_level", userLevel).apply();
+            toast("权限等级已切换为 Lv." + userLevel + " · " + USER_LEVEL_NAMES[userLevel - 1]);
+            invalidate();
+        }
+
+        boolean hasLevel(int need) { return userLevel >= need; }
 
         void saveAccount() {
             String n = accNameView == null ? userName : accNameView.getText().toString().trim();
@@ -1231,7 +1250,7 @@ public class MainActivity extends Activity {
                 c.drawText(tip, cx, by + dp(26), txt);
                 txt.setColor(0xFF5CE1A0);
                 txt.setTextSize(dp(9.5f));
-                c.drawText(Math.round(t * 100) + "%  ·  RELEASE 1.0.3", cx, by + dp(44), txt);
+                c.drawText(Math.round(t * 100) + "%  ·  RELEASE 1.0.4", cx, by + dp(44), txt);
                 txt.setTextAlign(Paint.Align.LEFT);
 
                 if (t >= 1f && el >= 6800) {
@@ -1942,9 +1961,18 @@ public class MainActivity extends Activity {
         }
 
         void drawContent(Canvas c, Win w) {
-            if (scrollable(w.kind) || w.kind == W_ENGINE) {
+            if (w.kind == W_SEARCH) {
+                // 搜索框是原生控件，固定在标题栏下方；只让结果列表滚动。
+                drawSearchHeader(c, w);
                 c.save();
-                c.clipRect(w.x + dp(1), w.y + dp(41), w.x + w.w - dp(1), w.y + w.h - dp(1));
+                c.clipRect(w.x + dp(1), w.y + viewTop(w), w.x + w.w - dp(1), w.y + w.h - dp(1));
+                c.translate(0, -scrollOff(w));
+                drawSearchResults(c, w);
+                c.restore();
+                drawScrollbar(c, w);
+            } else if (scrollable(w.kind) || w.kind == W_ENGINE) {
+                c.save();
+                c.clipRect(w.x + dp(1), w.y + viewTop(w), w.x + w.w - dp(1), w.y + w.h - dp(1));
                 c.translate(0, -scrollOff(w));
                 drawContentRaw(c, w);
                 c.restore();
@@ -1954,9 +1982,14 @@ public class MainActivity extends Activity {
             }
         }
 
+        float viewTop(Win w) {
+            // 搜索窗口顶部留出原生搜索框与结果标题，避免结果滚到搜索框上。
+            return w.kind == W_SEARCH ? dp(116) : dp(41);
+        }
+
         boolean scrollable(int kind) {
-            // 原生控件（记事本、网页）由控件自身滚动；账户/搜索窗口已加高到一屏内
-            if (kind == W_NOTE || kind == W_WEB || kind == W_ACCOUNT || kind == W_SEARCH
+            // 原生控件（记事本、网页）由控件自身滚动；账户/搜索改为窗口滚动。
+            if (kind == W_NOTE || kind == W_WEB
                     || kind == W_ENGINE || kind == W_EXPLORER || kind == W_DEVMODE
                     || kind == W_GAME || kind == W_UPDATE) return false;
             return true;
@@ -1980,13 +2013,15 @@ public class MainActivity extends Activity {
                 case W_VIDEOAPP: return dp(196) + dp(112) + dp(8);
                 case W_DRIVE: return dp(84) + DRIVE_FILES.length * dp(58) + dp(8);
                 case W_SETTINGS: return dp(310);
+                case W_ACCOUNT: return dp(560);
+                case W_SEARCH: return dp(116) + Math.max(1, searchAppHits().size() + searchFileHits().size()) * dp(46) + dp(8);
                 case W_ENGINE: return dp(78) + 4 * dp(70) + dp(64) + dp(6);
                 default: return w.h;
             }
         }
 
         float maxScroll(Win w) {
-            float viewH = w.h - dp(42);
+            float viewH = w.h - viewTop(w);
             return Math.max(0, contentHeight(w) - viewH);
         }
 
@@ -1996,7 +2031,7 @@ public class MainActivity extends Activity {
         }
 
         void drawScrollbar(Canvas c, Win w) {
-            float viewH = w.h - dp(42), max = maxScroll(w);
+            float viewH = w.h - viewTop(w), max = maxScroll(w);
             if (max <= 0) return;
             if (w.kind == W_ENGINE) {
                 float trackX = w.x + w.w - dp(14);
@@ -2016,7 +2051,7 @@ public class MainActivity extends Activity {
                 return;
             }
             float trackX = w.x + w.w - dp(9);
-            float trackY = w.y + dp(46), trackH = viewH - dp(10);
+            float trackY = w.y + viewTop(w) + dp(5), trackH = viewH - dp(10);
             p.setColor(0x33FFFFFF);
             rr(c, trackX, trackY, dp(6), trackH, dp(3), p);
             float thumbH = Math.max(dp(30), trackH * (viewH / contentHeight(w)));
@@ -2043,7 +2078,7 @@ public class MainActivity extends Activity {
                 case W_GAME: drawGame(c, w); break;
                 case W_ABOUT: drawAbout(c, w); break;
                 case W_DEV: drawDev(c, w); break;
-                case W_SEARCH: drawSearch(c, w); break;
+                case W_SEARCH: break; // 搜索窗口由 drawContent 固定标题 + 滚动结果
                 case W_ACCOUNT: drawAccount(c, w); break;
                 case W_MUSICAPP: drawMusicApp(c, w); break;
                 case W_VIDEOAPP: drawVideoApp(c, w); break;
@@ -2271,7 +2306,8 @@ public class MainActivity extends Activity {
                 c.drawText("打开", w.x + w.w - dp(60), y0 + dp(216), txt);
                 txt.setTextAlign(Paint.Align.LEFT);
             }
-            label(c, "星云 OS 1.0.3 · 正式版", w.x + dp(20), w.y + w.h - dp(18), 11, 0xFF6C7A90);
+            label(c, "当前权限 Lv." + userLevel + " · " + USER_LEVEL_NAMES[userLevel - 1]
+                    + "  |  星云 OS 1.0.4 · 正式版", w.x + dp(20), w.y + w.h - dp(18), 10.5f, 0xFF6C7A90);
         }
 
         void drawComputer(Canvas c, Win w) {
@@ -2342,7 +2378,7 @@ public class MainActivity extends Activity {
             }
             if ("下载".equals(explorerPath)) {
                 return new String[][]{{"星云OS-0.13.3-beta-release.apk", "11.6 MB", ""},
-                        {"星云OS-1.0.3-release.apk", "安装包 · 待生成", ""},
+                        {"星云OS-1.0.4-release.apk", "安装包 · 待生成", ""},
                         {"素材", "图标与壁纸", "D:/资料"}};
             }
             if ("图片".equals(explorerPath)) {
@@ -2430,7 +2466,7 @@ public class MainActivity extends Activity {
             txt.setColor(0xFFFFB4A9);
             c.drawText("关闭开发者模式", w.x + dp(32) + (w.w - dp(50)) / 2f + (w.w - dp(50)) / 4f, y + dp(22), txt);
             txt.setTextAlign(Paint.Align.LEFT);
-            label(c, "版本 1.0.3 · 调试构建会保留这些开关状态", w.x + dp(18), w.y + w.h - dp(16), 10, 0xFF6C7A90);
+            label(c, "版本 1.0.4 · 调试构建会保留这些开关状态", w.x + dp(18), w.y + w.h - dp(16), 10, 0xFF6C7A90);
         }
 
         static final String[] SHOP_TABS = {"应用", "主题", "扩展包"};
@@ -2567,6 +2603,7 @@ public class MainActivity extends Activity {
         }
 
         void switchEngine() {
+            if (!hasLevel(3)) { toast("需要 Lv.3 信任用户及以上权限"); return; }
             qsOpen = false;
             menuOpen = false;
             Win ew = lastWin(W_ENGINE);
@@ -2591,6 +2628,7 @@ public class MainActivity extends Activity {
 
         void selectEngine(int idx) {
             if (idx < 0 || idx > 4) return;
+            if (!hasLevel(3)) { toast("需要 Lv.3 信任用户及以上权限"); return; }
             if (idx == engineIndex) {
                 Log.d("NebulaEngine", "select same idx=" + idx);
                 toast("当前已是：" + ENGINE_SHORT[idx]); return;
@@ -2661,7 +2699,7 @@ public class MainActivity extends Activity {
         void drawAbout(Canvas c, Win w) {
             float y0 = w.y + dp(50);
             drawGlyph(c, K_INFO, w.x + dp(20), y0, dp(40));
-            label(c, "星云 OS 1.0.3", w.x + dp(74), y0 + dp(18), 16, 0xFFE6EDF9);
+            label(c, "星云 OS 1.0.4", w.x + dp(74), y0 + dp(18), 16, 0xFFE6EDF9);
             label(c, "Java 原生外壳 · 自绘界面", w.x + dp(74), y0 + dp(38), 10.5f, 0xFF8FA2BC);
             p.setColor(0x265CE1A0);
             rr(c, w.x + w.w - dp(86), y0 + dp(4), dp(70), dp(20), dp(6), p);
@@ -2753,15 +2791,19 @@ public class MainActivity extends Activity {
             return hits;
         }
 
-        void drawSearch(Canvas c, Win w) {
+        void drawSearchHeader(Canvas c, Win w) {
             label(c, searchQuery.isEmpty() ? "输入关键词，搜索应用或文件" : "搜索结果 · " + searchQuery,
-                    w.x + dp(18), w.y + dp(78), 10.5f, 0xFF7C8DA6);
-            float y = w.y + dp(96);
+                    w.x + dp(18), w.y + dp(103), 10.5f, 0xFF7C8DA6);
+            p.setColor(0x22FFFFFF);
+            rr(c, w.x + dp(14), w.y + dp(110), w.w - dp(28), dp(1), dp(0.5f), p);
+        }
+
+        void drawSearchResults(Canvas c, Win w) {
+            float y = w.y + dp(116);
             List<Integer> ah = searchAppHits();
             List<String> fh = searchFileHits();
             int shown = 0;
             for (int idx : ah) {
-                if (shown >= 7) break;
                 p.setColor(0x12FFFFFF);
                 rr(c, w.x + dp(14), y, w.w - dp(28), dp(42), dp(8), p);
                 drawGlyph(c, apps.get(idx).kind, w.x + dp(22), y + dp(7), dp(28));
@@ -2772,7 +2814,6 @@ public class MainActivity extends Activity {
                 y += dp(46); shown++;
             }
             for (String f : fh) {
-                if (shown >= 7) break;
                 p.setColor(0x0DFFFFFF);
                 rr(c, w.x + dp(14), y, w.w - dp(28), dp(42), dp(8), p);
                 drawGlyph(c, K_DRIVE, w.x + dp(22), y + dp(7), dp(28));
@@ -2783,13 +2824,14 @@ public class MainActivity extends Activity {
                 y += dp(46); shown++;
             }
             if (shown == 0) {
-                label(c, "没有找到匹配的应用或文件", w.x + dp(18), w.y + dp(120), 11, 0xFF8FA2BC);
+                label(c, "没有找到匹配的应用或文件", w.x + dp(18), w.y + dp(140), 11, 0xFF8FA2BC);
             }
         }
 
         void drawAccount(Canvas c, Win w) {
             label(c, "账户与登录", w.x + dp(20), w.y + dp(66), 15, 0xFFE6EDF9);
-            label(c, "修改用户名、密码和头像，保存后立即生效", w.x + dp(20), w.y + dp(84), 9.8f, 0xFF7C8DA6);
+            label(c, "系统保留 Lv.6 · 当前用户 Lv." + userLevel + " " + USER_LEVEL_NAMES[userLevel - 1],
+                    w.x + dp(20), w.y + dp(84), 9.8f, 0xFF7C8DA6);
             drawUserAvatar(c, w.x + w.w / 2f, w.y + dp(128), dp(38));
 
             float ax0 = w.x + w.w / 2f - 2.5f * dp(44);
@@ -2812,15 +2854,37 @@ public class MainActivity extends Activity {
             c.drawText(avatarBmp != null ? "已使用相册头像 · 点此更换" : "从相册选择头像", w.x + w.w / 2f, w.y + dp(220), txt);
             txt.setTextAlign(Paint.Align.LEFT);
 
-            label(c, "用户名", w.x + dp(22), w.y + dp(246), 9.5f, 0xFF7C8DA6);
-            label(c, "密码", w.x + dp(22), w.y + dp(296), 9.5f, 0xFF7C8DA6);
+            label(c, "用户权限等级", w.x + dp(20), w.y + dp(252), 10.5f, 0xFFDDE8F8);
+            float levelY = w.y + dp(264), levelW = dp(56), levelGap = dp(8);
+            for (int i = 0; i < 6; i++) {
+                float lx = w.x + dp(20) + i * (levelW + levelGap);
+                boolean active = userLevel == i + 1;
+                boolean locked = i == 5;
+                p.setColor(locked ? 0x18FFFFFF : active ? 0x664A8DFF : 0x1FFFFFFF);
+                rr(c, lx, levelY, levelW, dp(30), dp(7), p);
+                if (active) {
+                    p.setColor(0xFF7FD3FF); p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(dp(1));
+                    rr(c, lx, levelY, levelW, dp(30), dp(7), p); p.setStyle(Paint.Style.FILL);
+                }
+                txt.setColor(locked ? 0xFF6C7A90 : active ? 0xFFFFFFFF : 0xFF9FB7D0);
+                txt.setTextSize(dp(9.5f)); txt.setTextAlign(Paint.Align.CENTER);
+                c.drawText(USER_LEVEL_SHORT[i], lx + levelW / 2f, levelY + dp(19), txt);
+                txt.setTextAlign(Paint.Align.LEFT);
+            }
+            label(c, "当前：Lv." + userLevel + " · " + USER_LEVEL_NAMES[userLevel - 1],
+                    w.x + dp(20), w.y + dp(315), 10.5f, 0xFF8FC7FF);
+            label(c, "Lv.6 系统级由系统保留，用户不可设置；Lv.1–Lv.5 可在此切换。",
+                    w.x + dp(20), w.y + dp(333), 9.0f, 0xFF7C8DA6);
+
+            label(c, "用户名", w.x + dp(22), w.y + dp(358), 9.5f, 0xFF7C8DA6);
+            label(c, "密码", w.x + dp(22), w.y + dp(414), 9.5f, 0xFF7C8DA6);
             p.setColor(0x3D6FA8FF);
-            rr(c, w.x + dp(20), w.y + dp(348), w.w - dp(40), dp(40), dp(9), p);
+            rr(c, w.x + dp(20), w.y + dp(476), w.w - dp(40), dp(40), dp(9), p);
             txt.setColor(0xFFDCE9FF); txt.setTextSize(dp(13)); txt.setTextAlign(Paint.Align.CENTER);
-            c.drawText("保存账户", w.x + w.w / 2f, w.y + dp(373), txt);
+            c.drawText("保存账户", w.x + w.w / 2f, w.y + dp(501), txt);
             txt.setTextAlign(Paint.Align.LEFT);
             label(c, "密码留空表示保持原密码；头像从相册选择，不申请读取全部文件权限。",
-                    w.x + dp(20), w.y + dp(414), 9.2f, 0xFF7C8DA6);
+                    w.x + dp(20), w.y + dp(540), 9.2f, 0xFF7C8DA6);
         }
 
         void drawDev(Canvas c, Win w) {
@@ -3904,6 +3968,7 @@ public class MainActivity extends Activity {
                             float off = scrollOff(scrollWin) + (scrollStartY - y);
                             scroll.put(scrollWin.kind, Math.max(0, Math.min(maxScroll(scrollWin), off)));
                             scrollStartY = y;
+                            if (scrollWin.kind == W_ACCOUNT) syncChildren();
                             invalidate();
                             return true;
                         }
@@ -4077,7 +4142,7 @@ public class MainActivity extends Activity {
                 return getContext().getPackageManager()
                         .getPackageInfo(getContext().getPackageName(), 0).versionName;
             } catch (Throwable t) {
-                return "1.0.3";
+                return "1.0.4";
             }
         }
 
@@ -4490,6 +4555,7 @@ public class MainActivity extends Activity {
         }
 
         void handleContent(Win w, float x, float y) {
+            // 这里的 y 已经是内容坐标（滚动窗口在 ACTION_DOWN 时已加上 scrollOff）。
             switch (w.kind) {
                 case W_CALC: {
                     int k = calcHit(w, x, y);
@@ -4600,16 +4666,27 @@ public class MainActivity extends Activity {
                         break;
                     }
                     if (y >= w.y + dp(198) && y <= w.y + dp(232)) { if (avatarLauncher != null) avatarLauncher.run(); break; }
-                    if (y >= w.y + dp(348) && y <= w.y + dp(388)) { saveAccount(); break; }
+                    float levelY = w.y + dp(264), levelW = dp(56), levelGap = dp(8);
+                    if (y >= levelY && y <= levelY + dp(30)) {
+                        float lx0 = w.x + dp(20);
+                        for (int i = 0; i < 6; i++) {
+                            float lx = lx0 + i * (levelW + levelGap);
+                            if (x >= lx && x <= lx + levelW) {
+                                setUserLevel(i + 1);
+                                break;
+                            }
+                        }
+                        break;
+                    }
+                    if (y >= w.y + dp(476) && y <= w.y + dp(516)) { saveAccount(); break; }
                     break;
                 }
                 case W_SEARCH: {
-                    float y0 = w.y + dp(96);
+                    float y0 = w.y + dp(116);
                     List<Integer> ah = searchAppHits();
                     List<String> fh = searchFileHits();
                     int row = 0;
                     for (int idx : ah) {
-                        if (row >= 7) break;
                         if (y >= y0 + row * dp(46) && y <= y0 + row * dp(46) + dp(42)) {
                             closeWinKind(W_SEARCH);
                             openApp(idx);
@@ -4618,7 +4695,6 @@ public class MainActivity extends Activity {
                         row++;
                     }
                     for (String f : fh) {
-                        if (row >= 7) break;
                         if (y >= y0 + row * dp(46) && y <= y0 + row * dp(46) + dp(42)) {
                             toast("文件：" + f + "（演示索引）");
                             return;
@@ -4698,8 +4774,12 @@ public class MainActivity extends Activity {
                     if (y >= y0 && y <= y0 + dp(30)) showLabels = !showLabels;
                     else if (y >= y0 + dp(46) && y <= y0 + dp(76)) { dimWall = !dimWall; buildWall(); }
                     else if (y >= y0 + dp(92) && y <= y0 + dp(126)) switchEngine();
-                    else if (systemExt && y >= y0 + dp(138) && y <= y0 + dp(172)) newWin(W_TASKS, "任务管理器", dp(400), dp(300));
+                    else if (systemExt && y >= y0 + dp(138) && y <= y0 + dp(172)) {
+                        if (!hasLevel(4)) { toast("需要 Lv.4 管理员及以上权限"); break; }
+                        newWin(W_TASKS, "任务管理器", dp(400), dp(300));
+                    }
                     else if (developerMode && y >= y0 + dp(190) && y <= y0 + dp(230)) {
+                        if (!hasLevel(5)) { toast("需要 Lv.5 超级管理员权限"); break; }
                         newWin(W_DEVMODE, "开发者选项", dp(480), dp(360));
                         toast("布局边界和触摸坐标已就绪");
                     }
@@ -4847,6 +4927,7 @@ public class MainActivity extends Activity {
                 case K_PAINT: newWin(W_PAINT, "画板", dp(440), dp(320)); break;
                 case K_GEAR: newWin(W_SETTINGS, "设置", dp(420), dp(380)); break;
                 case K_ACCOUNT: {
+                    scroll.remove(W_ACCOUNT);
                     newWin(W_ACCOUNT, "账户设置", dp(440), dp(480));
                     loadAccountFields();
                     break;
@@ -4937,18 +5018,19 @@ public class MainActivity extends Activity {
             }
             if (pwView != null) pwView.setVisibility(View.GONE);
             Win aw = lastWin(W_ACCOUNT);
+            float aoff = aw == null ? 0 : scrollOff(aw);
             if (accNameView != null) {
                 if (aw == null || aw.minimized) accNameView.setVisibility(View.GONE);
                 else {
                     accNameView.setVisibility(View.VISIBLE);
-                    place(accNameView, aw.x + dp(20), aw.y + dp(250), aw.w - dp(40), dp(40));
+                    place(accNameView, aw.x + dp(20), aw.y + dp(364) - aoff, aw.w - dp(40), dp(40));
                 }
             }
             if (accPassView != null) {
                 if (aw == null || aw.minimized) accPassView.setVisibility(View.GONE);
                 else {
                     accPassView.setVisibility(View.VISIBLE);
-                    place(accPassView, aw.x + dp(20), aw.y + dp(300), aw.w - dp(40), dp(40));
+                    place(accPassView, aw.x + dp(20), aw.y + dp(420) - aoff, aw.w - dp(40), dp(40));
                 }
             }
             if (searchView != null) {
