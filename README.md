@@ -5,7 +5,7 @@
 <h1 align="center">星云 OS（NebulaOS）</h1>
 
 
-星云 OS 是一个以 Java 自绘为主、C++ 原生层做加速插件的 Android 桌面系统外壳：自绘桌面、窗口管理、登录/账户、浏览器、输入法、四款原生小游戏，以及五档 NebulaCore 引擎。当前版本 **1.0.4 / versionCode 35**。
+星云 OS 是一个以 Java 自绘为主、C++ 原生层做加速插件的 Android 桌面系统外壳：自绘桌面、窗口管理、登录/账户、浏览器、输入法、四款原生小游戏，以及五档 NebulaCore 引擎。当前 Android 版本 **1.0.4 / versionCode 35**；Windows 桌面版 **2.0.0**。
 
 > 本仓库用于保存星云 OS 的源代码、更新日志和历次构建 APK。仓库中的 APK 均为测试/公测构建，正式分发前请自行确认签名和内容。
 
@@ -26,14 +26,15 @@
 - ABI：`arm64-v8a`、`armeabi-v7a`
 - 当前 APK：`releases/星云OS-1.0.4-release.apk`、`releases/星云OS-1.0.4-debug.apk`
 - 签名：V1 + V2 + V3
-- Windows 安装包：`windows/NebulaOS-1.0.0-Setup.exe`（Windows 7 / 10 / 11）
+- Windows 桌面版 2.0.0：`windows/2.0.0/NebulaOS-2.0.0-Setup.exe`（C# + C++ + Java，Windows 7 SP1 / 10 / 11 x64）
+- Windows 1.0.0 旧版：`windows/NebulaOS-1.0.0-Setup.exe`（Python + tkinter，32 位）
 - 项目图标 / 社交预览：`docs/assets/nebula-icon.png`、`docs/assets/social-preview.png`
 
 ## 目录
 
 ```text
 source/Java/                当前 1.0.4 Java 工程（可直接导入 Android Studio）
-windows/                    Windows 桌面版与 1.0.0 安装包
+windows/                    Windows 桌面版；2.0.0 三语言版在 windows/2.0.0/，1.0.0 Python 版保留在根目录
 source/Java/gradlew         Gradle Wrapper（8.14.3）
 legacy/Python/              早期 Python/tkinter 桌面原型
 legacy/Python-v4.4/         纯 Python 桌面版 v4.4（v4.0–v4.4 的 zip 在 archive/）
@@ -75,6 +76,7 @@ export NEBULA_KEY_PASSWORD=...
 
 | 版本 | versionCode | 主要内容 |
 | --- | --- | --- |
+| 2.0.0-desktop | — | Windows 桌面版重写：C# WinForms 外壳 + C++ NebulaCore.dll + Java NebulaBridge.jar，内置 JRE，Lv.1–Lv.6 权限、开发者模式、引擎中心 |
 | 1.0.4 | 35 | 六级用户权限（Lv.6 系统保留）、账户设置可滚动、搜索结果可滚动且搜索框固定置顶 |
 | 1.0.3 | 34 | Lint 0 errors、API 24–26 刘海属性兼容、Manifest debug 控制修正、无障碍 performClick |
 | 1.0.2 | 33 | GitHub Releases 新版检测、可取消更新弹窗、6 小时检查缓存 |
@@ -100,6 +102,15 @@ export NEBULA_KEY_PASSWORD=...
 - **Java + C++ 混合版**：0.6.0 起接入 JNI；`archive/hybrid-java-native/` 单独保存了 v0.6.0 和 current 的 `Android.mk`、`Application.mk`、`nebula_native.cpp`，完整工程见同版本 `java-source/`。
 
 历史 zip 里的 keystore、`local.properties` 和明文签名密码已在上传前删除或替换，详见 `archive/README.md`。
+
+## 2.0.0 Windows 桌面版
+
+- **语言栈**：C# WinForms 负责桌面外壳、任务栏、开始菜单、设置、此电脑/资源管理器、记事本、计算器、搜索；C++ `NebulaCore.dll` 提供版本、五档引擎评分与 FNV-1a 哈希；Java `NebulaBridge.jar` 提供应用目录与引擎元数据。
+- **系统要求**：Windows 7 SP1 / 10 / 11，x64；.NET Framework 4.8；安装包内置 Java 8 JRE。
+- **权限**：Lv.1–Lv.5 用户可设置，Lv.6 系统保留；Lv.3 起可切换引擎，Lv.5 起可用开发者选项。
+- **开发者模式**：关于系统图标连续点击 3 次开启，设置中出现开发者选项。
+- **安装**：`windows/2.0.0/NebulaOS-2.0.0-Setup.exe`，安装到 `%LOCALAPPDATA%\NebulaOS`；另有 Portable ZIP 和 Source ZIP。
+- **构建说明**：`windows/2.0.0/source/BUILD.md`。
 
 ## 1.0.4 用户权限与滚动修复
 

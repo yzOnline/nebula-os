@@ -1,39 +1,41 @@
-# 星云 OS Windows 桌面版 1.0.0
+# 星云 OS Windows 桌面版
 
-这是星云 OS 的 Windows 版本，基于纯 Python + tkinter 的 v4.4 桌面版移植，打包为单文件安装包。
+## 2.0.0（当前）
 
-## 安装包
+星云 OS 2.0.0 使用 **C# + C++ + Java** 三种语言构建，安装包内置 Java 8 JRE，支持 Windows 7 SP1 / 10 / 11 64 位。
 
-- 文件：`NebulaOS-1.0.0-Setup.exe`
-- 大小：约 13 MB
-- 安装位置：`%LOCALAPPDATA%\NebulaOS`（当前用户目录，不需要管理员权限）
-- 快捷方式：桌面「星云 OS」、开始菜单「星云 OS」、开始菜单「卸载星云 OS」
-- 卸载：开始菜单「卸载星云 OS」，或控制面板 → 程序和功能 → 星云 OS 1.0.0
-- SHA-256：`14299c0be8ff499045f5e19982f45301a6c8ca41a5085ffd720512394c4e4e59`
+- 目录：`windows/2.0.0/`
+- 安装包：`windows/2.0.0/NebulaOS-2.0.0-Setup.exe`（约 27 MB）
+- 便携包：`windows/2.0.0/NebulaOS-2.0.0-Portable.zip`（约 39 MB）
+- 源码包：`windows/2.0.0/NebulaOS-2.0.0-Source.zip`（约 1.3 MB）
+- 源码目录：`windows/2.0.0/source/`
+- 说明：`windows/2.0.0/RELEASE.md`
+- SHA-256：`windows/2.0.0/SHA256SUMS.txt`
 
-## 系统要求
+语言分工：
 
-| 项目 | 要求 |
-| --- | --- |
-| 系统 | Windows 7 SP1 / Windows 10 / Windows 11 |
-| 架构 | 32 位安装包，可在 32/64 位 Windows 上运行 |
-| 运行时 | 已内置 Python 3.8.10 x86 + Tcl/Tk 8.6；无需单独安装 Python |
-| 依赖 | Windows 7 需要已安装通用 C 运行库（KB2999226，通常随 Windows Update 安装） |
+- **C# / WinForms**：桌面外壳、任务栏、开始菜单、设置、此电脑 → 资源管理器、记事本、计算器、搜索
+- **C++ / NebulaCore.dll**：版本信息、五档引擎评分、FNV-1a 哈希
+- **Java / NebulaBridge.jar**：应用目录与引擎元数据桥
 
-## 1.0.0 桌面版改动
+主要功能：
 
-- 「此电脑」改为管理电脑本身：设备与驱动器（C:/D:/云盘）+ 常用位置；资源管理器是其中入口，不再和此电脑混为一层。
-- 「关于系统」左上角系统图标连续点击 3 次开启开发者模式；开启后「设置」出现「开发者选项」，可关闭开发者模式。
-- 版本号统一为 1.0.0。
+- 全屏星云壁纸桌面、底部任务栏、开始菜单、搜索
+- 此电脑管理设备与驱动器，资源管理器作为入口
+- 引擎中心：五档引擎，C++ 核心评分，Lv.3 起可切换
+- 设置：壁纸、Lv.1–Lv.5 用户权限、开发者选项；Lv.6 系统保留
+- 关于系统：连续点击图标 3 次开启开发者模式
+- 记事本、计算器、应用/文件搜索
 
-## 从源码运行
+> 构建环境为 Linux，安装包与 PE 产物已完成编译、归档校验，但尚未在真实 Windows 机器上做点击/拖动/窗口验收。仅提供 x64；Windows exe/dll 未签名。
 
-```bat
-python app.py
-```
+## 1.0.0（旧版，保留）
 
-只需要 Python 3.8+ 与 tkinter；`wallpapers/` 目录内是内置壁纸，`Pillow` 可选（不装则使用 tkinter 原生渲染）。
+1.0.0 是纯 Python + tkinter 桌面版，32 位安装包，内置 Python 3.8.10 x86 + Tcl/Tk 8.6。
 
-## 构建安装包
+- 安装包：`windows/NebulaOS-1.0.0-Setup.exe`
+- 源码：`windows/source/`
+- 构建说明：`windows/BUILD.md`
+- SHA-256：`windows/SHA256SUMS.txt`
 
-见 `BUILD.md`。安装包使用 7-Zip SFX 模块 + `install.bat`，不依赖 NSIS 或 PyInstaller。
+1.0.0 的「此电脑」是设备与驱动器管理入口，「资源管理器」是其中常用位置；「关于系统」图标三击开启开发者模式。

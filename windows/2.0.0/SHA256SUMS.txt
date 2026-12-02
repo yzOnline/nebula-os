@@ -1,0 +1,3 @@
+4bc84a40f058a49032b93cfa8228e853523597a5f9e5e9f36aaae8480e0ed74b  dist/NebulaOS-2.0.0-Setup.exe
+5f9bfcd5b7c8b236190e0d2ca5b96616e470b8fc471adf0287678db43445d21c  dist/NebulaOS-2.0.0-Portable.zip
+74bdae666dd978b7087f8ebd4dd8e861364798ce54e901de1e605a1af62591a6  dist/NebulaOS-2.0.0-Source.zip
