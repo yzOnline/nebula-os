@@ -585,7 +585,7 @@ public class MainActivity extends Activity {
 
             p.setColor(mode == 0 ? 0xFF5CE1A0 : 0xFF9FB0C8);
             p.setTextSize(9 * d);
-            c.drawText((mode == 0 ? "启动中 " : "关机中 ") + Math.round(t * 100) + "%  ·  RELEASE 2.0.2",
+            c.drawText((mode == 0 ? "启动中 " : "关机中 ") + Math.round(t * 100) + "%  ·  RELEASE 2.0.3",
                     w / 2f, h - 22 * d, p);
             if (mode == 0) {
                 p.setTextAlign(Paint.Align.RIGHT);
@@ -1284,7 +1284,7 @@ public class MainActivity extends Activity {
                 c.drawText(tip, cx, by + dp(26), txt);
                 txt.setColor(0xFF5CE1A0);
                 txt.setTextSize(dp(9.5f));
-                c.drawText(Math.round(t * 100) + "%  ·  RELEASE 2.0.2", cx, by + dp(44), txt);
+                c.drawText(Math.round(t * 100) + "%  ·  RELEASE 2.0.3", cx, by + dp(44), txt);
                 txt.setTextAlign(Paint.Align.LEFT);
 
                 if (t >= 1f && el >= 6800) {
@@ -1496,6 +1496,7 @@ public class MainActivity extends Activity {
                 float pressT = 0f;
                 if (sel) {
                     pressT = Math.min(1f, (System.currentTimeMillis() - pressStart) / 110f);
+                    if (pressT < 1f) postInvalidateOnAnimation();
                 }
                 float scale = 1f - 0.10f * pressT;
                 float cx = x + iconTile / 2f, cy = y + iconTile / 2f;
@@ -2341,7 +2342,7 @@ public class MainActivity extends Activity {
                 txt.setTextAlign(Paint.Align.LEFT);
             }
             label(c, "当前权限 Lv." + userLevel + " · " + USER_LEVEL_NAMES[userLevel - 1]
-                    + "  |  星云 OS 2.0.2 · 正式版", w.x + dp(20), w.y + w.h - dp(18), 10.5f, 0xFF6C7A90);
+                    + "  |  星云 OS 2.0.3 · 正式版", w.x + dp(20), w.y + w.h - dp(18), 10.5f, 0xFF6C7A90);
         }
 
         void drawComputer(Canvas c, Win w) {
@@ -2412,7 +2413,7 @@ public class MainActivity extends Activity {
             }
             if ("下载".equals(explorerPath)) {
                 return new String[][]{{"星云OS-0.13.3-beta-release.apk", "11.6 MB", ""},
-                        {"星云OS-2.0.2-release.apk", "安装包 · 待生成", ""},
+                        {"星云OS-2.0.3-release.apk", "安装包 · 待生成", ""},
                         {"素材", "图标与壁纸", "D:/资料"}};
             }
             if ("图片".equals(explorerPath)) {
@@ -2500,7 +2501,7 @@ public class MainActivity extends Activity {
             txt.setColor(0xFFFFB4A9);
             c.drawText("关闭开发者模式", w.x + dp(32) + (w.w - dp(50)) / 2f + (w.w - dp(50)) / 4f, y + dp(22), txt);
             txt.setTextAlign(Paint.Align.LEFT);
-            label(c, "版本 2.0.2 · 调试构建会保留这些开关状态", w.x + dp(18), w.y + w.h - dp(16), 10, 0xFF6C7A90);
+            label(c, "版本 2.0.3 · 调试构建会保留这些开关状态", w.x + dp(18), w.y + w.h - dp(16), 10, 0xFF6C7A90);
         }
 
         static final String[] SHOP_TABS = {"应用", "主题", "扩展包"};
@@ -2738,7 +2739,7 @@ public class MainActivity extends Activity {
         void drawAbout(Canvas c, Win w) {
             float y0 = w.y + dp(50);
             drawGlyph(c, K_INFO, w.x + dp(20), y0, dp(40));
-            label(c, "星云 OS 2.0.2", w.x + dp(74), y0 + dp(18), 16, 0xFFE6EDF9);
+            label(c, "星云 OS 2.0.3", w.x + dp(74), y0 + dp(18), 16, 0xFFE6EDF9);
             label(c, "Java 原生外壳 · 自绘界面", w.x + dp(74), y0 + dp(38), 10.5f, 0xFF8FA2BC);
             p.setColor(0x265CE1A0);
             rr(c, w.x + w.w - dp(86), y0 + dp(4), dp(70), dp(20), dp(6), p);
@@ -4182,7 +4183,7 @@ public class MainActivity extends Activity {
                 return getContext().getPackageManager()
                         .getPackageInfo(getContext().getPackageName(), 0).versionName;
             } catch (Throwable t) {
-                return "2.0.2";
+                return "2.0.3";
             }
         }
 
@@ -5003,12 +5004,12 @@ public class MainActivity extends Activity {
             int ww = (int) Math.min(w, W - dp(24));
             int hh = (int) Math.min(h, taskY - dp(30));
             // 防止窗口初始 x 超出屏幕右侧；小屏上“关于系统”只露出左半边的根因就在这里。
-            int xx = (int) Math.min(dp(120), Math.max(dp(8), W - ww - dp(8)));
-            int yy = (int) Math.min(dp(56), Math.max(dp(8), taskY - hh - dp(8)));
-            if (kind == W_ABOUT || kind == W_UPDATE) {
-                xx = (int) Math.max(dp(8), (W - ww) / 2f);
-                yy = (int) Math.max(dp(8), (taskY - hh) / 2f);
-            }
+            // 新窗口统一居中；多个窗口按 18dp 阶梯错开，避免完全重叠。
+            int offset = (int) ((wins.size() % 4) * dp(18));
+            int xx = (int) Math.max(dp(8), (W - ww) / 2f + offset);
+            int yy = (int) Math.max(dp(8), (taskY - hh) / 2f + offset);
+            if (xx + ww > W - dp(8)) xx = (int) (W - ww - dp(8));
+            if (yy + hh > taskY - dp(8)) yy = (int) (taskY - hh - dp(8));
             scroll.remove(kind);
             wins.add(new Win(xx, yy, ww, hh, kind, title));
             if (kind == W_NOTE && noteView != null) noteView.setText(noteText);
