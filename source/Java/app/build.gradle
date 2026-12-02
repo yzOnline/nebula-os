@@ -10,8 +10,8 @@ android {
         applicationId "com.nebula.nebulaos"
         minSdk 24
         targetSdk 33
-        versionCode 36
-        versionName "2.0.0"
+        versionCode 37
+        versionName "2.0.1"
         ndk {
             abiFilters "arm64-v8a", "armeabi-v7a"
         }

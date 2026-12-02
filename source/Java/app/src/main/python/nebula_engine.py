@@ -1,4 +1,4 @@
-"""星云 OS Android 2.0.0 Python 引擎层。
+"""星云 OS Android 2.0.1 Python 引擎层。
 
 这一层不负责绘制，只提供可由 Java 直接调用的纯计算与目录数据：
 - 五档引擎的实时评分
@@ -33,7 +33,7 @@ def score(engine, load):
 
 
 def info():
-    return "Python 3.12 · 引擎评分与目录层已接管"
+    return "Python 3.10 · 引擎评分与目录层已接管"
 
 
 def catalog():
