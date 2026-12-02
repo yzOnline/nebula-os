@@ -1,3 +1,3 @@
-fb067c3a9f089e4d53f922b1bd7956947ffc8ff0c5843503d7ec1d1defbbba0b  NebulaOS-2.0.0-Setup.exe
-9b7f5745ac82ced7ce0f02752704f31208f4f012f2b609b772478159050d40a0  NebulaOS-2.0.0-Portable.zip
-2134a55816b37e6dafd107d546d9047b404bc330194c8acb9a7bd536714563f1  NebulaOS-2.0.0-Source.zip
+ff2be833888ea42b3a455b1edec7806fd2c08c61fded11bc01d4d4ab4bd84efa  NebulaOS-2.0.0-Setup.exe
+a8a7f5c44c5157f8de5c137f8d6adc858c4802cfaebbf3343614f12db251f2a1  NebulaOS-2.0.0-Portable.zip
+28fa0b8f27e77a2490b152a64fd5bd9e24d851c681473ea810f1d26830f0329d  NebulaOS-2.0.0-Source.zip
