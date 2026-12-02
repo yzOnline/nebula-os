@@ -1,4 +1,7 @@
 buildscript {
     repositories { google(); mavenCentral() }
-    dependencies { classpath 'com.android.tools.build:gradle:8.11.0' }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.11.0'
+        classpath 'com.chaquo.python:gradle:17.2.0'
+    }
 }

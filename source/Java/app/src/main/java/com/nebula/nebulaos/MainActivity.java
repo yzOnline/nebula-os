@@ -80,6 +80,11 @@ public class MainActivity extends Activity {
             skipVideoThisBoot = guard.getBoolean("boot_in_progress", false);
             guard.edit().putBoolean("boot_in_progress", false).apply();
         } catch (Throwable ignored) {}
+        try {
+            PythonBridge.init(this);
+        } catch (Throwable t) {
+            android.util.Log.w("NebulaPython", "Python 初始化失败", t);
+        }
         desk = new NebulaView(this);
         root.addView(desk, new FrameLayout.LayoutParams(-1, -1));
 
@@ -575,7 +580,7 @@ public class MainActivity extends Activity {
 
             p.setColor(mode == 0 ? 0xFF5CE1A0 : 0xFF9FB0C8);
             p.setTextSize(9 * d);
-            c.drawText((mode == 0 ? "启动中 " : "关机中 ") + Math.round(t * 100) + "%  ·  RELEASE 1.0.4",
+            c.drawText((mode == 0 ? "启动中 " : "关机中 ") + Math.round(t * 100) + "%  ·  RELEASE 2.0.0",
                     w / 2f, h - 22 * d, p);
             if (mode == 0) {
                 p.setTextAlign(Paint.Align.RIGHT);
@@ -716,6 +721,8 @@ public class MainActivity extends Activity {
         int engineIndex = 0;
         String nativeText = "原生核心未加载";
         boolean nativeOk = false;
+        String pythonText = "Python 未启动";
+        final int[] engineScores = {-1, -1, -1, -1, -1};
         static final String[] ENGINE_NAMES = {
                 "NebulaCore 轻核引擎",
                 "NebulaCore 流光引擎",
@@ -815,6 +822,14 @@ public class MainActivity extends Activity {
             try {
                 if (MainActivity.nativeReady) { nativeText = MainActivity.nativeInfo(); nativeOk = true; }
             } catch (Throwable t) { nativeOk = false; }
+            try {
+                pythonText = PythonBridge.info();
+                for (int i = 0; i < engineScores.length; i++) {
+                    engineScores[i] = PythonBridge.score(i, 35);
+                }
+            } catch (Throwable t) {
+                pythonText = "Python 调用失败 · " + t.getClass().getSimpleName();
+            }
             apps.add(new AppInfo("此电脑", K_MONITOR));
             apps.add(new AppInfo("应用商店", K_BAG));
             apps.add(new AppInfo("个性化中心", K_GRID));
@@ -1250,7 +1265,7 @@ public class MainActivity extends Activity {
                 c.drawText(tip, cx, by + dp(26), txt);
                 txt.setColor(0xFF5CE1A0);
                 txt.setTextSize(dp(9.5f));
-                c.drawText(Math.round(t * 100) + "%  ·  RELEASE 1.0.4", cx, by + dp(44), txt);
+                c.drawText(Math.round(t * 100) + "%  ·  RELEASE 2.0.0", cx, by + dp(44), txt);
                 txt.setTextAlign(Paint.Align.LEFT);
 
                 if (t >= 1f && el >= 6800) {
@@ -2307,7 +2322,7 @@ public class MainActivity extends Activity {
                 txt.setTextAlign(Paint.Align.LEFT);
             }
             label(c, "当前权限 Lv." + userLevel + " · " + USER_LEVEL_NAMES[userLevel - 1]
-                    + "  |  星云 OS 1.0.4 · 正式版", w.x + dp(20), w.y + w.h - dp(18), 10.5f, 0xFF6C7A90);
+                    + "  |  星云 OS 2.0.0 · 正式版", w.x + dp(20), w.y + w.h - dp(18), 10.5f, 0xFF6C7A90);
         }
 
         void drawComputer(Canvas c, Win w) {
@@ -2378,7 +2393,7 @@ public class MainActivity extends Activity {
             }
             if ("下载".equals(explorerPath)) {
                 return new String[][]{{"星云OS-0.13.3-beta-release.apk", "11.6 MB", ""},
-                        {"星云OS-1.0.4-release.apk", "安装包 · 待生成", ""},
+                        {"星云OS-2.0.0-release.apk", "安装包 · 待生成", ""},
                         {"素材", "图标与壁纸", "D:/资料"}};
             }
             if ("图片".equals(explorerPath)) {
@@ -2466,7 +2481,7 @@ public class MainActivity extends Activity {
             txt.setColor(0xFFFFB4A9);
             c.drawText("关闭开发者模式", w.x + dp(32) + (w.w - dp(50)) / 2f + (w.w - dp(50)) / 4f, y + dp(22), txt);
             txt.setTextAlign(Paint.Align.LEFT);
-            label(c, "版本 1.0.4 · 调试构建会保留这些开关状态", w.x + dp(18), w.y + w.h - dp(16), 10, 0xFF6C7A90);
+            label(c, "版本 2.0.0 · 调试构建会保留这些开关状态", w.x + dp(18), w.y + w.h - dp(16), 10, 0xFF6C7A90);
         }
 
         static final String[] SHOP_TABS = {"应用", "主题", "扩展包"};
@@ -2690,6 +2705,8 @@ public class MainActivity extends Activity {
                 label(c, ENGINE_TIER[i], px0 + dp(5), py0 + ph0 - dp(3), 8.5f, i >= 3 ? 0xFFFFD166 : 0xFFB7C7E8);
                 label(c, ENGINE_NAMES[i], w.x + dp(100), y + dp(22), 12.5f, 0xFFE6EDF9);
                 label(c, ENGINE_DESC[i], w.x + dp(100), y + dp(40), 9.3f, 0xFF8FA2BC);
+                label(c, "Python 评分 " + (engineScores[i] >= 0 ? engineScores[i] : "--"),
+                        w.x + dp(100), y + dp(56), 8.8f, 0xFF7FD3FF);
                 String tag = i == 0 ? "静态" : i >= 3 ? "动态壁纸 + 图片图标" : "仅桌面动态背景";
                 label(c, tag, w.x + w.w - dp(130), y + dp(22), 9.2f, act ? 0xFF9BD7FF : 0xFF7C8DA6);
                 if (act) label(c, "使用中", w.x + w.w - dp(58), y + dp(42), 9.2f, 0xFF5CE1A0);
@@ -2699,7 +2716,7 @@ public class MainActivity extends Activity {
         void drawAbout(Canvas c, Win w) {
             float y0 = w.y + dp(50);
             drawGlyph(c, K_INFO, w.x + dp(20), y0, dp(40));
-            label(c, "星云 OS 1.0.4", w.x + dp(74), y0 + dp(18), 16, 0xFFE6EDF9);
+            label(c, "星云 OS 2.0.0", w.x + dp(74), y0 + dp(18), 16, 0xFFE6EDF9);
             label(c, "Java 原生外壳 · 自绘界面", w.x + dp(74), y0 + dp(38), 10.5f, 0xFF8FA2BC);
             p.setColor(0x265CE1A0);
             rr(c, w.x + w.w - dp(86), y0 + dp(4), dp(70), dp(20), dp(6), p);
@@ -2739,10 +2756,11 @@ public class MainActivity extends Activity {
             float ty = by + dp(126);
             label(c, "设备适配", w.x + dp(18), ty, 10.5f, 0xFF8FA2BC);
             label(c, "轻核适配 2GB；流光/静海适配 3GB；极光/星云适配 4GB+ 与高刷屏。", w.x + dp(18), ty + dp(18), 9.8f, 0xFF7C8DA6);
-            label(c, "原生核心：Java 主导 + C++ 加速插件（NDK r25b · 双 ABI）", w.x + dp(18), ty + dp(36), 9.8f, 0xFF7C8DA6);
-            label(c, "界面与交互：自绘 Canvas · 无第三方 UI 依赖 · 离线构建", w.x + dp(18), ty + dp(54), 9.8f, 0xFF7C8DA6);
-            label(c, "开机 / 关机动画：即梦生成 · 7s / 5s · 内置原创配乐", w.x + dp(18), ty + dp(72), 9.8f, 0xFF7C8DA6);
-            label(c, "窗口管理：拖到边缘贴靠分屏 · 双击标题栏最大化", w.x + dp(18), ty + dp(90), 9.8f, 0xFF7C8DA6);
+            label(c, "三语言核心：Java 外壳 + C++ 加速 + Python 引擎评分（NDK r25b · 双 ABI）", w.x + dp(18), ty + dp(36), 9.8f, 0xFF7C8DA6);
+            label(c, pythonText, w.x + dp(18), ty + dp(54), 9.8f, PythonBridge.isReady() ? 0xFF5CE1A0 : 0xFF8FA2BC);
+            label(c, "界面与交互：自绘 Canvas · 无第三方 UI 依赖 · 离线构建", w.x + dp(18), ty + dp(72), 9.8f, 0xFF7C8DA6);
+            label(c, "开机 / 关机动画：即梦生成 · 7s / 5s · 内置原创配乐", w.x + dp(18), ty + dp(90), 9.8f, 0xFF7C8DA6);
+            label(c, "窗口管理：拖到边缘贴靠分屏 · 双击标题栏最大化", w.x + dp(18), ty + dp(108), 9.8f, 0xFF7C8DA6);
         }
 
         final String[] SEARCH_FILES = {"星云壁纸.jpg", "星云 OS 公测说明.md", "更新日志.md", "星云音乐.mp3", "云盘备份.zip"};
@@ -4142,7 +4160,7 @@ public class MainActivity extends Activity {
                 return getContext().getPackageManager()
                         .getPackageInfo(getContext().getPackageName(), 0).versionName;
             } catch (Throwable t) {
-                return "1.0.4";
+                return "2.0.0";
             }
         }
 

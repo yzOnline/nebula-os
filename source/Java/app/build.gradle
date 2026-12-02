@@ -1,11 +1,5 @@
 apply plugin: 'com.android.application'
-
-def nebulaProps = new Properties()
-def nebulaPropsFile = rootProject.file("keystore.properties")
-if (nebulaPropsFile.exists()) {
-    nebulaProps.load(new FileInputStream(nebulaPropsFile))
-}
-
+apply plugin: 'com.chaquo.python'
 
 android {
     namespace 'com.nebula.nebulaos'
@@ -16,8 +10,8 @@ android {
         applicationId "com.nebula.nebulaos"
         minSdk 24
         targetSdk 33
-        versionCode 35
-        versionName "1.0.4"
+        versionCode 36
+        versionName "2.0.0"
         ndk {
             abiFilters "arm64-v8a", "armeabi-v7a"
         }
@@ -34,11 +28,10 @@ android {
     }
     signingConfigs {
         release {
-            // 仓库不提交 keystore 和密码；构建前设置环境变量，或使用本地 keystore.properties
-            storeFile rootProject.file(System.getenv("NEBULA_KEYSTORE") ?: nebulaProps.getProperty("storeFile", "../keystore/nebula-release.jks"))
-            storePassword System.getenv("NEBULA_STORE_PASSWORD") ?: nebulaProps.getProperty("storePassword", "")
-            keyAlias System.getenv("NEBULA_KEY_ALIAS") ?: nebulaProps.getProperty("keyAlias", "nebula")
-            keyPassword System.getenv("NEBULA_KEY_PASSWORD") ?: nebulaProps.getProperty("keyPassword", "")
+            storeFile file("../keystore/nebula-release.jks")
+            storePassword "NebulaOS2026"
+            keyAlias "nebula"
+            keyPassword "NebulaOS2026"
             enableV1Signing true
             enableV2Signing true
             enableV3Signing true
@@ -58,4 +51,10 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
     lint { abortOnError false; checkReleaseBuilds false }
+}
+
+chaquopy {
+    defaultConfig {
+        buildPython "python3"
+    }
 }
