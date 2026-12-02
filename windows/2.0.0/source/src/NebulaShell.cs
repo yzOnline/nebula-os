@@ -21,6 +21,7 @@ namespace NebulaOS
         private readonly Label cppStatus;
         private readonly Label javaStatus;
         private readonly List<NebulaWindow> windows = new List<NebulaWindow>();
+        private readonly List<DesktopIcon> desktopIcons = new List<DesktopIcon>();
         private readonly List<AppInfo> catalog;
         private int currentLevel = 5;
         private bool developerMode;
@@ -54,7 +55,6 @@ namespace NebulaOS
             surface = new DesktopSurface { Dock = DockStyle.Fill, WallpaperIndex = wallpaperIndex, Wallpaper = LoadWallpaper() };
             surface.MouseDown += (s, e) => { if (startMenu.Visible) startMenu.Visible = false; };
             Controls.Add(surface);
-
             taskbar = new Panel { Dock = DockStyle.Bottom, Height = 58, BackColor = Color.FromArgb(10, 18, 32) };
             taskbar.Paint += Taskbar_Paint;
             Controls.Add(taskbar);
@@ -134,6 +134,7 @@ namespace NebulaOS
             sub.BringToFront();
 
             AddDesktopIcons();
+            surface.Resize += (s, e) => LayoutDesktopIcons();
 
             startMenu = new Panel
             {
@@ -252,16 +253,32 @@ namespace NebulaOS
 
         private void AddDesktopIcons()
         {
-            int y = 96;
             foreach (var app in catalog)
             {
-                string glyph = app.Glyph;
-                var icon = new DesktopIcon { Glyph = glyph, Caption = app.Name, Location = new Point(26, y) };
+                var icon = new DesktopIcon { Glyph = app.Glyph, Caption = app.Name };
                 icon.Open += (s, e) => OpenApp(app.Kind);
                 surface.Controls.Add(icon);
                 icon.BringToFront();
-                y += 94;
-                if (y > Height - 180) y = 96; // 极端小屏时回环，避免跑出屏幕
+                desktopIcons.Add(icon);
+            }
+            LayoutDesktopIcons();
+        }
+
+        private void LayoutDesktopIcons()
+        {
+            if (surface == null) return;
+            int x = 26;
+            int y = 96;
+            int maxY = Math.Max(240, surface.ClientSize.Height - 112);
+            foreach (var icon in desktopIcons)
+            {
+                if (y + icon.Height > maxY)
+                {
+                    x += 100;
+                    y = 96;
+                }
+                icon.Location = new Point(x, y);
+                y += icon.Height + 4;
             }
         }
 

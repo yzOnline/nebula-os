@@ -94,6 +94,7 @@ namespace NebulaOS
                 BackColor = Color.Transparent
             };
             Body.Controls.Add(list);
+            list.SendToBack();
 
             try
             {
@@ -167,6 +168,7 @@ namespace NebulaOS
             list.Columns.Add("大小", 110);
             list.DoubleClick += (s, e) => OpenSelected();
             Body.Controls.Add(list);
+            list.SendToBack();
             Navigate(current);
         }
 
@@ -232,7 +234,7 @@ namespace NebulaOS
         public SettingsWindow(NebulaShell shell) : base("设置")
         {
             Body.AutoScroll = true;
-            var panel = new Panel { Dock = DockStyle.Top, Height = 760, BackColor = Color.Transparent };
+            var panel = new Panel { Dock = DockStyle.Top, Height = 760, Width = Math.Max(400, Body.ClientSize.Width), BackColor = Color.Transparent };
             Body.Controls.Add(panel);
 
             Ui.Section(panel, "个性化", "壁纸与桌面外观", 0);
@@ -383,6 +385,7 @@ namespace NebulaOS
                 BackColor = Color.Transparent
             };
             Body.Controls.Add(list);
+            list.SendToBack();
 
             var engines = JavaBridge.Engines.Count > 0 ? JavaBridge.Engines : FallbackEngines();
             for (int i = 0; i < engines.Count; i++)
@@ -451,6 +454,7 @@ namespace NebulaOS
                 BorderStyle = BorderStyle.FixedSingle
             };
             Body.Controls.Add(editor);
+            editor.SendToBack();
         }
 
         private void OpenFile()
@@ -503,6 +507,7 @@ namespace NebulaOS
             for (int i = 0; i < 4; i++) grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25f));
             for (int i = 0; i < 5; i++) grid.RowStyles.Add(new RowStyle(SizeType.Percent, 20f));
             Body.Controls.Add(grid);
+            grid.SendToBack();
 
             string[] keys = { "C", "⌫", "(", ")", "7", "8", "9", "/", "4", "5", "6", "*", "1", "2", "3", "-", "0", ".", "=", "+" };
             foreach (string k in keys)
@@ -567,6 +572,7 @@ namespace NebulaOS
             results.Columns.Add("位置 / 说明", 300);
             results.DoubleClick += (s, e) => OpenSelected(shell);
             Body.Controls.Add(results);
+            results.SendToBack();
             RefreshResults(shell);
         }
 
