@@ -1,4 +1,4 @@
-param([string]$Dest)
+﻿param([string]$Dest)
 $ws = New-Object -ComObject WScript.Shell
 $exe = Join-Path $Dest 'NebulaOS.exe'
 $icon = Join-Path $Dest 'assets\NebulaOS.ico'
