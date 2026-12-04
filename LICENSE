@@ -1,35 +1,21 @@
-星云 OS（NebulaOS）源码公开许可（Nebula Source-Available License）
-Copyright (c) 2026 Yotta Zero Studio. All rights reserved.
+MIT License
 
-生效版本：自 1.0.0 起。
-适用范围：本仓库的源代码、素材、文档、APK、Windows 安装包及其片段。
+Copyright (c) 2026 Yotta Zero Studio
 
-1. 源码公开
-   本项目源代码公开可见，供阅读、学习、审查和修改。公开源码不代表放弃版权，也不构成 OSI 认可的开源许可证。本许可证优先于仓库内任何旧版说明。
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-2. 允许的行为
-   - 阅读、编译、运行本项目，用于个人学习或测试；
-   - fork 本仓库后修改这份代码；
-   - 通过 Pull Request、Issue 或邮件把修改提交给原作者审核；
-   - 在注明来源且不改变授权条件的前提下，引用少量代码用于评论、教学或技术讨论。
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-3. 禁止的行为（未经版权所有者书面许可）
-   - 抄袭：复制、搬运、改名、洗稿，把本项目的代码、素材、APK 或片段当作自己的项目发布；
-   - 二创：基于本项目制作衍生作品、换皮版本、改名发行版；
-   - 再发布：把本项目的代码、素材、APK、安装包上传到其他仓库、网盘、应用商店、论坛或社交平台；
-   - 商用：出售、出租、捆绑收费、广告变现，或用于商业产品；
-   - 移除或修改版权声明、LICENSE、来源标识。
-
-4. 修改与合并
-   允许修改这份代码，但修改后的版本不得自行发布。若希望改进被本项目采用，必须提交原作者审核；只有经作者书面同意并入的修改，才可以随本项目发布。作者没有必须接受修改的义务。
-
-5. GitHub fork
-   GitHub 的 fork 只产生平台层面的副本，不代表作者授权二次发布、改名分发或商用。
-
-6. 第三方内容
-   第三方项目、字体、图片、音频、代码片段仍归各自作者和许可证所有，详见 third_party/REFERENCES.md。本仓库没有把 GPL 代码直接并入。
-
-7. 终止
-   违反本许可证的任何行为立即终止本许可证授予的全部权利。版权所有者保留追究责任的权利。
-
-如需合作、授权或提交修改，请先联系版权所有者。
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

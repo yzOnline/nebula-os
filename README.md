@@ -5,29 +5,25 @@
 <h1 align="center">星云 OS（NebulaOS）</h1>
 
 
-星云 OS 是一个 Android 桌面系统外壳：Java 自绘界面与窗口管理，C++ 原生层做加速，2.0.0 起接入 Python 计算层。当前 Android 版本 **2.0.2 / versionCode 38**；Windows 桌面版 **2.0.0**。
+星云 OS 是一个 Android 桌面系统外壳：Java 自绘界面与窗口管理，C++ 原生层做加速，2.0.0 起接入 Python 计算层。当前为最终版：Android **3.0.0 / versionCode 40**；Windows 桌面版 **3.0.0**。
 
 > 本仓库用于保存星云 OS 的源代码、更新日志和历次构建 APK。仓库中的 APK 均为测试/公测构建，正式分发前请自行确认签名和内容。
 
-> **版权与使用声明（重要，自 1.0.0 起）**
+> **开源许可**
 >
-> 从 1.0.0 开始，星云 OS 的源代码公开（source-available）。公开是为了让其他开发者阅读、修改，并把改进提交给原作者审核；**公开不等于放弃版权，也不是 OSI 认可的开源许可证**。
+> 从 3.0.0 最终版起，星云 OS 的代码、构建脚本和文档以 **MIT License** 完全开源，允许自由使用、复制、修改、合并、发布、再发布、商用和分发，只需保留版权声明与许可证文本。完整条款见根目录 `LICENSE`。
 >
-> - **禁止抄袭**：不得把本项目的代码、素材、APK 片段复制、搬运、改名后当作自己的项目发布。
-> - **禁止二创和再发布**：不得基于本项目制作衍生作品、上架应用商店、商用、改名分发，或把代码/素材并入其他产品。
-> - **允许的行为**：阅读源码；fork 后修改这份代码；通过 Pull Request / Issue 把修改提交给原作者审核。只有经作者书面同意并入的修改，才可以随本项目发布。
-> - GitHub 的 fork 功能只代表平台层面的副本，不代表作者授权你二次发布或改名分发。
-> - 第三方项目仍归各自作者和许可证所有；本项目没有把 GPL 代码直接并入。
+> 第三方组件、字体、JRE、第三方图片/素材仍归各自作者和原许可证所有，不因本项目的 MIT 许可证而改变授权。
 
 ## 当前版本
 
 - 包名：`com.nebula.nebulaos`
 - minSdk 24 / targetSdk 33 / compileSdk 33
 - ABI：`arm64-v8a`、`armeabi-v7a`
-- 当前 APK：`releases/星云OS-2.0.2-release.apk`、`releases/星云OS-2.0.2-debug.apk`
+- 最终 APK：`releases/星云OS-3.0.0-release.apk`、`releases/星云OS-3.0.0-debug.apk`
 - 三语言：Java + C++ / NDK + Python 3.10（Chaquopy 17.2）
 - 签名：V2 + V3
-- Windows 桌面版 2.0.0：`windows/2.0.0/NebulaOS-2.0.0-Setup.exe`（C# + C++ + Java，Windows 7 SP1 / 10 / 11 x64）
+- Windows 桌面版 3.0.0：`windows/3.0.0/NebulaOS-3.0.0-Setup.exe`（C# + C++ + Java，Windows 7 SP1 / 10 / 11 x64）
 - Windows 1.0.0 旧版：`windows/NebulaOS-1.0.0-Setup.exe`（Python + tkinter，32 位）
 - 项目图标 / 社交预览：`docs/assets/nebula-icon.png`、`docs/assets/social-preview.png`
 
@@ -176,4 +172,4 @@ export NEBULA_KEY_PASSWORD=...
 
 ## 许可证
 
-本仓库**不是** OSI 定义的开源许可项目：源代码公开可见，但未授予复制、修改、再分发或商用许可，默认保留所有权利（All rights reserved）。完整声明见根目录 `LICENSE`。第三方项目代码/素材仍归其各自作者和许可证所有。
+本项目采用 **MIT License**，是 OSI 认可的开源许可证：允许使用、复制、修改、发布、再发布、商用和分发，只需在所有副本或重要部分中保留版权声明和许可证文本。完整条款见根目录 `LICENSE`。第三方项目代码、字体、JRE 和图片素材仍归其各自作者与许可证所有。
