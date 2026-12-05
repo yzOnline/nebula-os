@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <queries>
+        <package android:name="com.nebula.guard"/>
+    </queries>
     <application android:label="星云 OS" android:icon="@mipmap/icon" android:theme="@style/NebulaTheme" android:hardwareAccelerated="true" android:allowBackup="false"
         android:fullBackupContent="false" android:usesCleartextTraffic="false"
        >

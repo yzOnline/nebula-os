@@ -509,6 +509,10 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         hideSystemUi();
+        if (desk != null) {
+            desk.syncGuardApp();
+            desk.invalidate();
+        }
         if (animPlaying && animVideo != null) {
             try { if (!animVideo.isPlaying()) animVideo.start(); } catch (Throwable ignored) {}
         }
@@ -585,7 +589,7 @@ public class MainActivity extends Activity {
 
             p.setColor(mode == 0 ? 0xFF5CE1A0 : 0xFF9FB0C8);
             p.setTextSize(9 * d);
-            c.drawText((mode == 0 ? "启动中 " : "关机中 ") + Math.round(t * 100) + "%  ·  RELEASE 3.0.0",
+            c.drawText((mode == 0 ? "启动中 " : "关机中 ") + Math.round(t * 100) + "%  ·  RELEASE 4.0.0",
                     w / 2f, h - 22 * d, p);
             if (mode == 0) {
                 p.setTextAlign(Paint.Align.RIGHT);
@@ -619,7 +623,7 @@ public class MainActivity extends Activity {
 
     public static class NebulaView extends View {
         static final int K_MONITOR = 0, K_GRID = 1, K_MINE = 2, K_BAG = 3, K_CAL = 4,
-                K_NOTE = 5, K_PAINT = 6, K_GEAR = 7, K_TRASH = 8, K_CAM = 9, K_WEB = 10, K_MUSIC = 11, K_VIDEO = 12, K_WEATHER = 13, K_GAME = 14, K_INFO = 15, K_DRIVE = 16, K_ACCOUNT = 17;
+                K_NOTE = 5, K_PAINT = 6, K_GEAR = 7, K_TRASH = 8, K_CAM = 9, K_WEB = 10, K_MUSIC = 11, K_VIDEO = 12, K_WEATHER = 13, K_GAME = 14, K_INFO = 15, K_DRIVE = 16, K_ACCOUNT = 17, K_GUARD = 18;
         static final int W_INFO = 1, W_CALC = 2, W_NOTE = 3, W_MINE = 4, W_PAINT = 5,
                 W_SETTINGS = 6, W_CAM = 7, W_WEB = 8, W_STORE = 9, W_TRASH = 10, W_APPS = 11,
                 W_COMPUTER = 12, W_SHOP = 13, W_TASKS = 14, W_GAME = 15, W_ABOUT = 16, W_MUSICAPP = 17, W_VIDEOAPP = 18, W_WEATHERAPP = 19, W_DRIVE = 20, W_DEV = 21, W_SEARCH = 22, W_ACCOUNT = 23, W_ENGINE = 24, W_EXPLORER = 25, W_DEVMODE = 26, W_UPDATE = 27;
@@ -841,6 +845,7 @@ public class MainActivity extends Activity {
             apps.add(new AppInfo("回收站", K_TRASH));
             apps.add(new AppInfo("相机", K_CAM));
             apps.add(new AppInfo("浏览器", K_WEB));
+            syncGuardApp();
             txt.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
             setFocusable(true);
             setFocusableInTouchMode(true);
@@ -861,6 +866,44 @@ public class MainActivity extends Activity {
             } catch (Throwable t) {
                 return 35;
             }
+        }
+
+        static final String GUARD_PKG = "com.nebula.guard";
+
+        boolean guardInstalled() {
+            try {
+                return getContext().getPackageManager().getLaunchIntentForPackage(GUARD_PKG) != null;
+            } catch (Throwable ignored) {
+                return false;
+            }
+        }
+
+        /** 星云安全管家只在已安装 com.nebula.guard 时出现在桌面。 */
+        void syncGuardApp() {
+            boolean installed = guardInstalled();
+            int existing = -1;
+            for (int i = 0; i < apps.size(); i++) {
+                if (apps.get(i).kind == K_GUARD) { existing = i; break; }
+            }
+            if (installed && existing < 0) {
+                apps.add(Math.min(1, apps.size()), new AppInfo("星云安全管家", K_GUARD));
+            } else if (!installed && existing >= 0) {
+                apps.remove(existing);
+            }
+        }
+
+        void launchGuard() {
+            try {
+                Intent i = getContext().getPackageManager().getLaunchIntentForPackage(GUARD_PKG);
+                if (i != null) {
+                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    getContext().startActivity(i);
+                    return;
+                }
+            } catch (Throwable ignored) {}
+            syncGuardApp();
+            toast("未检测到星云安全，请先安装星云安全 APK");
+            invalidate();
         }
 
         void refreshPython() {
@@ -1284,7 +1327,7 @@ public class MainActivity extends Activity {
                 c.drawText(tip, cx, by + dp(26), txt);
                 txt.setColor(0xFF5CE1A0);
                 txt.setTextSize(dp(9.5f));
-                c.drawText(Math.round(t * 100) + "%  ·  RELEASE 3.0.0", cx, by + dp(44), txt);
+                c.drawText(Math.round(t * 100) + "%  ·  RELEASE 4.0.0", cx, by + dp(44), txt);
                 txt.setTextAlign(Paint.Align.LEFT);
 
                 if (t >= 1f && el >= 6800) {
@@ -1572,6 +1615,30 @@ public class MainActivity extends Activity {
                     q.setColor(0xFF7FC8FF);
                     rr(c, cx - 5 * u, cy + 11 * u, 10 * u, 4 * u, 1 * u, q);
                     rr(c, cx - 11 * u, cy + 15 * u, 22 * u, 3 * u, 1.5f * u, q);
+                    break;
+                }
+                case K_GUARD: {
+                    Path sh = new Path();
+                    sh.moveTo(cx, cy - 19 * u);
+                    sh.lineTo(cx + 15 * u, cy - 11 * u);
+                    sh.lineTo(cx + 13 * u, cy + 7 * u);
+                    sh.lineTo(cx, cy + 20 * u);
+                    sh.lineTo(cx - 13 * u, cy + 7 * u);
+                    sh.lineTo(cx - 15 * u, cy - 11 * u);
+                    sh.close();
+                    q.setColor(0xFF66E3C4);
+                    c.drawPath(sh, q);
+                    q.setColor(0xFF0E2A24);
+                    c.drawCircle(cx, cy - 1 * u, 7 * u, q);
+                    q.setColor(0xFF66E3C4);
+                    q.setStyle(Paint.Style.STROKE);
+                    q.setStrokeWidth(2.4f * u);
+                    Path ck = new Path();
+                    ck.moveTo(cx - 4 * u, cy);
+                    ck.lineTo(cx - 1 * u, cy + 3 * u);
+                    ck.lineTo(cx + 5 * u, cy - 4 * u);
+                    c.drawPath(ck, q);
+                    q.setStyle(Paint.Style.FILL);
                     break;
                 }
                 case K_DRIVE: {
@@ -2342,7 +2409,7 @@ public class MainActivity extends Activity {
                 txt.setTextAlign(Paint.Align.LEFT);
             }
             label(c, "当前权限 Lv." + userLevel + " · " + USER_LEVEL_NAMES[userLevel - 1]
-                    + "  |  星云 OS 3.0.0 · 正式版", w.x + dp(20), w.y + w.h - dp(18), 10.5f, 0xFF6C7A90);
+                    + "  |  星云 OS 4.0.0 · 正式版", w.x + dp(20), w.y + w.h - dp(18), 10.5f, 0xFF6C7A90);
         }
 
         void drawComputer(Canvas c, Win w) {
@@ -2413,7 +2480,7 @@ public class MainActivity extends Activity {
             }
             if ("下载".equals(explorerPath)) {
                 return new String[][]{{"星云OS-0.13.3-beta-release.apk", "11.6 MB", ""},
-                        {"星云OS-3.0.0-release.apk", "安装包 · 待生成", ""},
+                        {"星云OS-4.0.0-release.apk", "安装包 · 待生成", ""},
                         {"素材", "图标与壁纸", "D:/资料"}};
             }
             if ("图片".equals(explorerPath)) {
@@ -2501,7 +2568,7 @@ public class MainActivity extends Activity {
             txt.setColor(0xFFFFB4A9);
             c.drawText("关闭开发者模式", w.x + dp(32) + (w.w - dp(50)) / 2f + (w.w - dp(50)) / 4f, y + dp(22), txt);
             txt.setTextAlign(Paint.Align.LEFT);
-            label(c, "版本 3.0.0 · 调试构建会保留这些开关状态", w.x + dp(18), w.y + w.h - dp(16), 10, 0xFF6C7A90);
+            label(c, "版本 4.0.0 · 调试构建会保留这些开关状态", w.x + dp(18), w.y + w.h - dp(16), 10, 0xFF6C7A90);
         }
 
         static final String[] SHOP_TABS = {"应用", "主题", "扩展包"};
@@ -2739,7 +2806,7 @@ public class MainActivity extends Activity {
         void drawAbout(Canvas c, Win w) {
             float y0 = w.y + dp(50);
             drawGlyph(c, K_INFO, w.x + dp(20), y0, dp(40));
-            label(c, "星云 OS 3.0.0", w.x + dp(74), y0 + dp(18), 16, 0xFFE6EDF9);
+            label(c, "星云 OS 4.0.0", w.x + dp(74), y0 + dp(18), 16, 0xFFE6EDF9);
             label(c, "Java 原生外壳 · 自绘界面", w.x + dp(74), y0 + dp(38), 10.5f, 0xFF8FA2BC);
             p.setColor(0x265CE1A0);
             rr(c, w.x + w.w - dp(86), y0 + dp(4), dp(70), dp(20), dp(6), p);
@@ -4171,7 +4238,7 @@ public class MainActivity extends Activity {
             }
             state = ST_DESK; stateAt = System.currentTimeMillis();
             menuOpen = false; wins.clear();
-            // 3.0.0 Final：功能冻结，不再检查或提示后续版本。
+            // 4.0.0 Final：功能冻结，不再检查或提示后续版本。
             if (pwView != null) pwView.setText("");
             syncChildren();
             if (deskEntered != null) deskEntered.run();
@@ -4183,7 +4250,7 @@ public class MainActivity extends Activity {
                 return getContext().getPackageManager()
                         .getPackageInfo(getContext().getPackageName(), 0).versionName;
             } catch (Throwable t) {
-                return "3.0.0";
+                return "4.0.0";
             }
         }
 
@@ -4957,6 +5024,7 @@ public class MainActivity extends Activity {
             String nm = apps.get(idx).name;
             if (nm.equals("云盘助手")) { newWin(W_DRIVE, "云盘助手", dp(460), dp(360)); return; }
             int kind = apps.get(idx).kind;
+            if (kind == K_GUARD) { launchGuard(); return; }
             switch (kind) {
                 case K_DRIVE: newWin(W_DRIVE, "云盘助手", dp(460), dp(360)); break;
                 case K_MUSIC: newWin(W_MUSICAPP, "星云音乐", dp(480), dp(400)); break;

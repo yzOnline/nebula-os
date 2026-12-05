@@ -5,7 +5,7 @@
 <h1 align="center">星云 OS（NebulaOS）</h1>
 
 
-星云 OS 是一个 Android 桌面系统外壳：Java 自绘界面与窗口管理，C++ 原生层做加速，2.0.0 起接入 Python 计算层。当前为最终版：Android **3.0.0 / versionCode 40**；Windows 桌面版 **3.0.0**。
+星云 OS 是一个 Android 桌面系统外壳：Java 自绘界面与窗口管理，C++ 原生层做加速，2.0.0 起接入 Python 计算层。当前版本：Android **4.0.0 / versionCode 41**；Windows 桌面版 **3.0.0**。
 
 > 本仓库用于保存星云 OS 的源代码、更新日志和历次构建 APK。仓库中的 APK 均为测试/公测构建，正式分发前请自行确认签名和内容。
 
@@ -15,12 +15,19 @@
 >
 > 第三方组件、字体、JRE、第三方图片/素材仍归各自作者和原许可证所有，不因本项目的 MIT 许可证而改变授权。
 
+## 4.0.0 更新：星云安全管家联动
+
+- **安装检测**：星云 OS 启动、回到桌面时检查 `com.nebula.guard` 是否已安装，并通过 Android 11+ 的 `<queries>` 声明获得包可见性。
+- **桌面图标**：检测到星云安全后，桌面和开始菜单自动增加“星云安全管家”，使用薄荷绿盾牌图标；未安装时不显示。
+- **点击联动**：点击图标通过 `getLaunchIntentForPackage("com.nebula.guard")` 直接打开星云安全，不在星云 OS 内另开空窗口。
+- **动态刷新**：安装或卸载星云安全后回到星云 OS，图标会自动出现或移除，不需要重启系统。
+
 ## 当前版本
 
 - 包名：`com.nebula.nebulaos`
 - minSdk 24 / targetSdk 33 / compileSdk 33
 - ABI：`arm64-v8a`、`armeabi-v7a`
-- 最终 APK：`releases/星云OS-3.0.0-release.apk`、`releases/星云OS-3.0.0-debug.apk`
+- 4.0.0 APK：`releases/星云OS-4.0.0-release.apk`（GitHub Release 同步提供）
 - 三语言：Java + C++ / NDK + Python 3.10（Chaquopy 17.2）
 - 签名：V2 + V3
 - Windows 桌面版 3.0.0：`windows/3.0.0/NebulaOS-3.0.0-Setup.exe`（C# + C++ + Java，Windows 7 SP1 / 10 / 11 x64）
@@ -30,7 +37,7 @@
 ## 目录
 
 ```text
-source/Java/                当前 2.0.0 Android 工程（Java + C++ + Python，可直接导入 Android Studio）
+source/Java/                当前 4.0.0 Android 工程（Java + C++ + Python，可直接导入 Android Studio）
 windows/                    Windows 桌面版；2.0.0 三语言版在 windows/2.0.0/，1.0.0 Python 版保留在根目录
 source/Java/gradlew         Gradle Wrapper（8.14.3）
 legacy/Python/              早期 Python/tkinter 桌面原型
@@ -73,6 +80,8 @@ export NEBULA_KEY_PASSWORD=...
 
 | 版本 | versionCode | 主要内容 |
 | --- | --- | --- |
+| 4.0.0 | 41 | 星云安全管家联动：检测 `com.nebula.guard`，桌面/开始菜单动态显示并直接启动 |
+| 3.0.0 | 40 | 三语言最终版：Java + C++ / NDK + Python，窗口管理、五引擎与权限等级 |
 | 2.0.2 | 38 | 引擎卡片防连点、侧边滚轮 0.85 映射、选中态加强、账户输入框边界、更新弹窗延后 |
 | 2.0.1 | 37 | 冷启动把 Python 初始化移到后台，引擎评分异步刷新；修正 Python 3.10 标识 |
 | 2.0.0 | 36 | Android 三语言版：Java 外壳 + C++ / JNI + Python 3.10 引擎评分与目录层；引擎卡片显示 Python 评分 |
